@@ -1,0 +1,13 @@
+{% extends "oscar/dashboard/layout.html" %}
+{% block title %}Email notifications | Dashboard{% endblock %}
+{% block headertext %}Email notifications{% endblock %}
+{% block dashboard_content %}
+<p>Track order notifications and retry failed messages. Local messages are captured by Mailpit; SMTP acceptance does not confirm inbox delivery.</p>
+<p>Configured mode: <strong>{{ mode }}</strong> · <a href="http://127.0.0.1:8025/" target="_blank" rel="noopener noreferrer">Open local Mailpit inbox</a></p>
+<p>Worker: {% if worker_recent %}running{% else %}<strong>no recent heartbeat — check the startup window and email-worker logs</strong>{% endif %}. Last checked: {{ health.checked_at|default:'No heartbeat yet' }}{% if health.error %} · {{ health.error }}{% endif %}</p>
+<form method="get" class="mb-3"><label for="order-query">Order number</label> <input id="order-query" name="q" value="{{ request.GET.q }}"> <button class="btn btn-secondary">Filter</button></form>
+<div class="table-responsive"><table class="table"><thead><tr><th>Created</th><th>Order</th><th>Event</th><th>Recipient</th><th>Transport</th><th>Status</th></tr></thead><tbody>
+{% for notice in page %}<tr><td>{{ notice.created_at }}</td><td><a href="{% url 'fulfilment-order' number=notice.order.number %}">{{ notice.order.number }}</a></td><td><a href="{% url 'email-detail' pk=notice.pk %}">{{ notice.payload.title }}</a></td><td>{{ notice.recipient|default:'Missing' }}</td><td>{{ notice.get_delivery_mode_display }}</td><td>{{ notice.delivery_status }}</td></tr>{% empty %}<tr><td colspan="6">No order notifications yet. Existing historical orders are not emailed automatically.</td></tr>{% endfor %}
+</tbody></table></div>
+<nav aria-label="Notification pages">{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&amp;q={{ request.GET.q|urlencode }}">Previous</a>{% endif %} Page {{ page.number }} of {{ page.paginator.num_pages }} {% if page.has_next %}<a href="?page={{ page.next_page_number }}&amp;q={{ request.GET.q|urlencode }}">Next</a>{% endif %}</nav>
+{% endblock %}

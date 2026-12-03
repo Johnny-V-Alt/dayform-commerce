@@ -1,0 +1,9 @@
+{% extends "oscar/dashboard/layout.html" %}{% load currency_filters %}
+{% block title %}Fulfilment & returns | Dashboard{% endblock %}
+{% block headertext %}Fulfilment &amp; returns{% endblock %}
+{% block dashboard_content %}
+<p>Record parcels, dispatched quantities, tracking and inspected returns. Carrier labels and return postage are arranged separately.</p>
+<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Order</th><th>Placed</th><th>Order status</th><th>Total</th><th>Payment</th></tr></thead><tbody>{% for order in page %}<tr><td><a href="{% url 'fulfilment-order' number=order.number %}">{{ order.number }}</a></td><td>{{ order.date_placed }}</td><td>{{ order.status }}</td><td>{{ order.total_incl_tax|currency:order.currency }}</td><td>{% if order.paypal_payment %}PayPal: {{ order.paypal_payment.status_label }}{% else %}Local demo / no PayPal capture{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<nav aria-label="Order pages">{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Previous</a>{% endif %} Page {{ page.number }} of {{ page.paginator.num_pages }} {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next</a>{% endif %}</nav>
+{% if perms.store.view_returnrequest %}<h2>Recent return requests</h2><table class="table"><thead><tr><th>Return</th><th>Order</th><th>Status</th><th>Requested</th></tr></thead><tbody>{% for claim in returns %}<tr><td><a href="{% url 'fulfilment-return' pk=claim.pk %}">{{ claim.pk|stringformat:'s'|slice:':8' }}</a></td><td>{{ claim.order.number }}</td><td>{{ claim.get_status_display }}</td><td>{{ claim.created_at }}</td></tr>{% empty %}<tr><td colspan="4">No return requests yet.</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% endblock %}

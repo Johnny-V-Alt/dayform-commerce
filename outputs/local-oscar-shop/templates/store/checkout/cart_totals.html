@@ -1,0 +1,5 @@
+{% extends "oscar/basket/partials/basket_totals.html" %}
+{% block basket_header %}<tr><th colspan="2"><h3>Items before destination tax</h3></th></tr>{% endblock %}
+{% block shipping_totals %}<tr><td colspan="2"><p style="margin:16px 0 0">Delivery and tax are calculated after you confirm your address and delivery method.</p></td></tr>{% endblock %}
+{% block tax_totals %}{% endblock %}
+{% block order_total %}<tr><td colspan="2"><p style="margin:8px 0">The final order total appears at checkout.</p></td></tr>{% endblock %}

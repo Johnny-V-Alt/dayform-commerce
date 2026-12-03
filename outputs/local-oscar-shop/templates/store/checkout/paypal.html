@@ -1,0 +1,23 @@
+{% extends "store/checkout/base.html" %}{% load currency_filters %}
+{% block title %}Payment for {{ payment.order.number }} | {{ store_brand }}{% endblock %}
+{% block checkout_content %}
+<div class="checkout-title"><p class="eyebrow">PAYPAL {% if payment.environment == 'sandbox' %}SANDBOX{% endif %}</p><h1>{% if payment.status == 'paid' %}Payment confirmed.{% elif payment.status == 'refunded' %}Payment refunded.{% elif payment.status == 'partially_refunded' %}Partially refunded.{% elif payment.status == 'cancelled' or payment.status == 'expired' or payment.status == 'failed' %}This order is closed.{% elif payment.status == 'review' %}Payment needs review.{% else %}Complete your payment.{% endif %}</h1><p>Order <strong>{{ payment.order.number }}</strong> · {{ payment.order.total_incl_tax|currency:payment.order.currency }}</p></div>
+<div class="checkout-grid"><section class="checkout-panel">
+<p><strong>Payment status:</strong> {{ payment.status_label }}<br><strong>Order status:</strong> {{ payment.order.status }}</p>
+{% if refunded_amount %}<p><strong>Refunded:</strong> {{ refunded_amount|currency:payment.order.currency }}</p>{% endif %}
+{% if payment.environment == 'sandbox' %}<p>These are PayPal test transactions. No real money is collected and no parcel is dispatched.</p>{% endif %}
+{% if payment.last_error %}<p role="status">{{ payment.last_error }}</p>{% endif %}
+{% if payment.status == 'paid' %}<p>Your PayPal capture has been confirmed by the server. Payment and the ordered items have been recorded together.</p>
+{% elif payment.status == 'created' or payment.status == 'creating' or payment.status == 'approval_required' or payment.status == 'capturing' or payment.status == 'pending' %}
+<p>Items are reserved until {{ payment.expires_at|date:"Y-m-d H:i T" }}. If PayPal is still processing, check this order before placing another one.</p>
+<form method="post">{% csrf_token %}
+{% if payment.status == 'created' or payment.status == 'creating' or payment.status == 'approval_required' %}<button class="btn btn-primary" name="action" value="start"{% if paypal_configuration_error %} disabled{% endif %}>Continue to PayPal{% if payment.environment == 'sandbox' %} sandbox{% endif %}</button>{% endif %}
+{% if payment.provider_order_id %}<button class="btn btn-primary" name="action" value="capture">Confirm PayPal payment</button><button class="btn btn-outline-dark" name="action" value="refresh">Check payment status</button>{% endif %}
+<button class="btn btn-outline-dark" name="action" value="cancel">Cancel unpaid order</button></form>
+{% elif payment.status == 'review' %}<p>Please contact the store owner before trying another payment. This order must be reviewed before dispatch.</p>{% endif %}
+{% if payment.capture_id %}<p class="checkout-small">PayPal capture: {{ payment.capture_id }}</p>{% endif %}
+{% if user.is_authenticated %}<p><a href="{% url 'customer:order' order_number=payment.order.number %}">View order details</a></p>{% endif %}
+<p><a href="{% url 'guest-fulfilment' number=payment.order.number hash=payment.order.verification_hash %}">Track parcels &amp; request a return</a></p>
+<p><a href="{% url 'catalogue:index' %}">Continue shopping</a></p>
+</section>{% include "store/checkout/summary.html" %}</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "oscar/communication/emails/base.html" %}
+{% block body %}
+<h1>{{ notice.title }}</h1>
+<p>Order {{ notice.number }} · {{ notice.currency }} {{ notice.total }}</p>
+{% if notice.amount %}<p>Confirmed amount: <strong>{{ notice.currency }} {{ notice.amount }}</strong></p>{% endif %}
+{% if notice.review %}<p>Your payment was recorded, but this order requires manual review before fulfilment.</p>{% endif %}
+{% if notice.carrier %}<p>{{ notice.carrier }} · tracking number: {{ notice.tracking_number }}</p>{% endif %}
+{% if notice.tracking_url %}<p><a href="{{ notice.tracking_url }}">Track with the carrier</a></p>{% endif %}
+{% if notice.parcel_items %}<p>This parcel contains:</p><ul>{% for item in notice.parcel_items %}<li>{{ item.title }} · {{ item.sku }} × {{ item.quantity }}</li>{% endfor %}</ul>{% endif %}
+{% if notice.return_id %}<p>Return reference: {{ notice.return_id }}</p>{% endif %}
+{% if notice.reason %}<p>Your reason: {{ notice.reason }}</p><p>Wait for approval and return instructions before posting goods. Requesting a return does not refund payment.</p>{% endif %}
+{% if notice.instructions %}<p>Store instructions:</p><p>{{ notice.instructions|linebreaksbr }}</p>{% endif %}
+{% if notice.received_items %}<ul>{% for item in notice.received_items %}<li>{{ item.title }} · {{ item.sku }}: received {{ item.quantity }}, sellable/restocked {{ item.restocked }}</li>{% endfor %}</ul><p>Goods inspection and payment refunds are separate. A confirmed refund is notified separately.</p>{% endif %}
+{% if notice.refund_reference %}<p>Refund reference: {{ notice.refund_reference }}. Your payment provider may take additional time to show the credit.</p>{% endif %}
+<p><a href="{{ order_url }}">View order, tracking and returns</a></p><p>This private link is intended only for this order's customer.</p>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "store/checkout/base.html" %}
+{% block title %}Address | Checkout | {{ store_brand }}{% endblock %}
+{% block checkout_content %}
+<div class="checkout-title"><p class="eyebrow">THE FIRST STEP</p><h1>Where to?</h1><p>Choose your destination to see available delivery and tax.</p></div>
+<div class="checkout-grid"><section>
+{% if addresses %}<details class="checkout-address-book"><summary>Use a saved address</summary><div class="checkout-saved-addresses">{% for address in addresses %}<article><address>{% for field in address.active_address_fields %}{{ field }}<br>{% endfor %}</address><form method="post">{% csrf_token %}<input type="hidden" name="address_id" value="{{ address.pk }}"><input type="hidden" name="action" value="ship_to"><button type="submit" class="btn btn-outline-secondary">Use this address</button></form><a href="{% url 'checkout:user-address-update' pk=address.pk %}">Edit saved address</a></article>{% endfor %}</div></details>{% endif %}
+<form method="post" class="checkout-panel checkout-address-form" novalidate>
+{% csrf_token %}
+{% if form.errors %}<div class="checkout-error checkout-error-summary" role="alert" tabindex="-1"><h2>Please check the address.</h2>{{ form.non_field_errors }}<ul>{% for field in form %}{% if field.errors %}<li><a href="#{{ field.id_for_label }}">{{ field.label }}: {{ field.errors|striptags }}</a></li>{% endif %}{% endfor %}</ul></div>{% endif %}
+<div class="checkout-fields"><div class="checkout-field checkout-field-wide"><label for="{{ form.country.id_for_label }}">Country <span aria-hidden="true">*</span></label>{{ form.country }}{{ form.country.errors }}<button class="checkout-country-refresh" type="submit" name="refresh_country" value="1" formnovalidate>Update country fields</button><p class="checkout-small">The country determines region options, postal rules and available delivery. Your entered details stay in the form.</p></div>
+{% for field in form %}{% if field.name != 'country' %}<div class="checkout-field{% if field.name == 'line1' or field.name == 'line2' or field.name == 'line3' or field.name == 'notes' %} checkout-field-wide{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span aria-hidden="true">*</span>{% endif %}</label>{{ field }}{% if field.help_text %}<p class="checkout-field-help">{{ field.help_text }}</p>{% endif %}{{ field.errors }}</div>{% endif %}{% endfor %}</div>
+<p class="checkout-small">* Required for this destination. Billing address is the same as the destination in this test flow.</p><button type="submit" class="btn btn-primary checkout-primary">Continue to delivery</button>
+</form></section>{% include "store/checkout/summary.html" %}</div>{% endblock %}

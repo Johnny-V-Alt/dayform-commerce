@@ -1,0 +1,172 @@
+# Adapted from Cookiecutter Django, BSD-3-Clause; pinned source in vendor/.
+name: dayform
+x-app-environment: &app-environment
+  DJANGO_SETTINGS_MODULE: shop.settings_production
+  STOREFRONT_DATA_DIR: /app/data
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
+  DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:?Set DJANGO_ALLOWED_HOSTS}
+  DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:?Set CSRF origins}
+  DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: '5432'
+  POSTGRES_USER: dayform
+  PRODUCTION_REHEARSAL: ${PRODUCTION_REHEARSAL:-0}
+  STOREFRONT_CHECKOUT_MODE: ${STOREFRONT_CHECKOUT_MODE:-live}
+  PAYPAL_ENVIRONMENT: ${PAYPAL_ENVIRONMENT:-sandbox}
+  PAYPAL_CLIENT_ID: ${PAYPAL_CLIENT_ID:-}
+  PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET:-}
+  PAYPAL_WEBHOOK_ID: ${PAYPAL_WEBHOOK_ID:-}
+  PAYPAL_MERCHANT_ID: ${PAYPAL_MERCHANT_ID:-}
+  PAYPAL_BASE_URL: https://${SHOP_DOMAIN:?Set SHOP_DOMAIN}
+  STOREFRONT_EMAIL_BASE_URL: https://${SHOP_DOMAIN}
+  STOREFRONT_EMAIL_MODE: ${STOREFRONT_EMAIL_MODE:-smtp}
+  STOREFRONT_FROM_EMAIL: ${STOREFRONT_FROM_EMAIL:-}
+  STOREFRONT_SMTP_HOST: ${STOREFRONT_SMTP_HOST:-}
+  STOREFRONT_SMTP_PORT: ${STOREFRONT_SMTP_PORT:-587}
+  STOREFRONT_SMTP_USER: ${STOREFRONT_SMTP_USER:-}
+  STOREFRONT_SMTP_PASSWORD: ${STOREFRONT_SMTP_PASSWORD:-}
+  STOREFRONT_SMTP_TLS: ${STOREFRONT_SMTP_TLS:-1}
+  STOREFRONT_SMTP_SSL: ${STOREFRONT_SMTP_SSL:-0}
+  EASYPOST_API_KEY: ${EASYPOST_API_KEY:-}
+  SENTRY_DSN: ${SENTRY_DSN:-}
+  HEALTHCHECKS_EMAIL_URL: ${HEALTHCHECKS_EMAIL_URL:-}
+  HEALTHCHECKS_PAYPAL_URL: ${HEALTHCHECKS_PAYPAL_URL:-}
+x-app: &app
+  image: dayform-shop:local
+  build:
+    context: ..
+    dockerfile: deploy/linux/Dockerfile
+  environment: *app-environment
+  restart: unless-stopped
+  init: true
+  stop_grace_period: 40s
+  volumes:
+    - app_data:/app/data
+  depends_on:
+    postgres:
+      condition: service_healthy
+  logging: &logging
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: '3'
+services:
+  postgres:
+    image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB}
+      APP_DATABASE_PASSWORD: ${APP_DATABASE_PASSWORD:?Set APP_DATABASE_PASSWORD}
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./linux/init-app-db.sh:/docker-entrypoint-initdb.d/10-app-db.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    logging: *logging
+  migrate:
+    <<: *app
+    restart: 'no'
+    command: [python, manage.py, migrate, --noinput]
+    profiles: [tools]
+  web:
+    <<: *app
+    command: /start
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:5000/health/ready/", headers={"Host": "localhost"}), timeout=5)']
+      interval: 30s
+      timeout: 8s
+      start_period: 60s
+      retries: 3
+  email:
+    <<: *app
+    command: [python, manage.py, run_email_worker]
+    healthcheck:
+      test: [CMD, python, /app/deploy/worker_health.py, email]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  paypal:
+    <<: *app
+    command: [python, manage.py, run_payment_worker]
+    healthcheck:
+      test: [CMD, python, /app/deploy/worker_health.py, paypal]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  media:
+    image: nginx:1.30.8-alpine@sha256:6437a63b5c529f0e06162b3f593c0154cff6fa2ea0f94fd7c27928cb399e022d
+    restart: unless-stopped
+    volumes:
+      - app_data:/usr/share/nginx/data:ro
+      - ./config/nginx.conf:/etc/nginx/nginx.conf:ro
+    logging: *logging
+  traefik:
+    image: traefik:v3.8.0@sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17
+    restart: unless-stopped
+    ports: ['80:80', '443:443']
+    volumes:
+      - ./config/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./config/dynamic.yml:/etc/traefik/dynamic.yml:ro
+      - acme_data:/etc/traefik/acme
+    depends_on: [web, media]
+    logging: *logging
+  backup:
+    image: dayform-backup:local
+    build:
+      context: .
+      dockerfile: linux/backup.Dockerfile
+    environment:
+      <<: *app-environment
+      POSTGRES_USER: dayform
+      POSTGRES_PASSWORD: ${APP_DATABASE_PASSWORD:?Set APP_DATABASE_PASSWORD}
+      POSTGRES_DB: dayform
+      RESTIC_REPOSITORY: ${RESTIC_REPOSITORY:-/repository}
+      RESTIC_PASSWORD: ${RESTIC_PASSWORD:?Set RESTIC_PASSWORD}
+      HEALTHCHECKS_BACKUP_URL: ${HEALTHCHECKS_BACKUP_URL:-}
+      BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-}
+    restart: unless-stopped
+    volumes:
+      - app_data:/app-data:ro
+      - restic_data:/repository
+    depends_on:
+      postgres:
+        condition: service_healthy
+    logging: *logging
+  restore:
+    image: dayform-backup:local
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB}
+      APP_DATABASE_PASSWORD: ${APP_DATABASE_PASSWORD:?Set APP_DATABASE_PASSWORD}
+      RESTIC_REPOSITORY: ${RESTIC_REPOSITORY:-/repository}
+      RESTIC_PASSWORD: ${RESTIC_PASSWORD:?Set RESTIC_PASSWORD}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-}
+    profiles: [tools]
+    entrypoint: [python3, /usr/local/bin/restore_to_new.py]
+    restart: 'no'
+    volumes:
+      - restic_data:/repository
+      - recovery_data:/recovery
+    depends_on:
+      postgres:
+        condition: service_healthy
+    logging: *logging
+volumes:
+  postgres_data:
+  app_data:
+  acme_data:
+  restic_data:
+  recovery_data:

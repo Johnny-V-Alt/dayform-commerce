@@ -1,0 +1,27 @@
+{% load i18n %}
+<div class="announcement">A store in the making. <a href="{% url 'store-information' %}">Explore the demo collection</a></div>
+<header class="store-header">
+    <div class="store-header-inner">
+        <a class="wordmark" href="{% url 'home' %}" aria-label="{{ store_brand }} home">{{ store_brand }}<span class="wordmark-symbol" aria-hidden="true">✳</span></a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+            <a href="{% url 'catalogue:index' %}"{% if '/catalogue/' in request.path %} aria-current="page"{% endif %}>Shop all</a>
+            <a href="{% url 'home' %}#the-edit">The everyday edit</a>
+            <a href="{% url 'store-about' %}"{% if request.path == '/about/' %} aria-current="page"{% endif %}>Our story</a>
+        </nav>
+        <div class="header-actions">
+            <a class="icon-link search-link" href="{% url 'search:search' %}" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="action-label">Search</span></a>
+            <a class="icon-link account-link" href="{% url 'customer:summary' %}" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span class="action-label">Account</span></a>
+            <a class="icon-link basket-link" href="{% url 'basket:summary' %}" aria-label="Your basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span class="action-label">Bag</span></a>
+            <button class="menu-toggle" aria-expanded="true" aria-controls="mobile-navigation" aria-label="Open menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        </div>
+    </div>
+    <nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation">
+        <a href="{% url 'catalogue:index' %}">Shop all</a>
+        {% for category in store_categories %}<a href="{{ category.get_absolute_url }}">{{ category.name }}</a>{% endfor %}
+        <a href="{% url 'home' %}#the-edit">The everyday edit</a>
+        <a href="{% url 'store-about' %}">Our story</a>
+        <a href="{% url 'store-faq' %}">Questions & answers</a>
+        <a href="{% url 'customer:summary' %}">Your account</a>
+        <form action="{% url 'search:search' %}" method="get" class="mobile-search"><label class="sr-only" for="mobile-search-input">Search products</label><input id="mobile-search-input" type="search" name="q" placeholder="Find your everyday essential"><button type="submit">Search</button></form>
+    </nav>
+</header>

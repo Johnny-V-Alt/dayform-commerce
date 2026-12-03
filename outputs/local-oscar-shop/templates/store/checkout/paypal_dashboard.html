@@ -1,0 +1,8 @@
+{% extends "oscar/dashboard/layout.html" %}{% load currency_filters %}
+{% block title %}PayPal payments | Dashboard{% endblock %}
+{% block dashboard_content %}<h1>PayPal payments</h1>
+{% if paypal_configuration_error %}<div class="alert alert-warning">{{ paypal_configuration_error }} Configure <code>data/paypal.env</code> and restart the store. See <code>PAYPAL_SETUP.md</code>. Never enter secrets into this page.</div>{% endif %}
+<p>Payment status is separate from fulfilment. Unpaid and held PayPal orders cannot be dispatched. Latest 100 payments.</p>
+<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Order</th><th>Environment</th><th>Total</th><th>Payment</th><th>Order status</th><th>Created</th></tr></thead><tbody>
+{% for payment in payments %}<tr><td><a href="{% url 'paypal-dashboard-detail' pk=payment.pk %}">{{ payment.order.number }}</a></td><td>{{ payment.environment }}</td><td>{{ payment.order.total_incl_tax|currency:payment.order.currency }}</td><td>{{ payment.status }}</td><td>{{ payment.order.status }}</td><td>{{ payment.created_at }}</td></tr>{% empty %}<tr><td colspan="6">No PayPal payment attempts yet. Local demonstration orders do not create PayPal transactions.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

@@ -1,0 +1,13 @@
+{% load image_tags %}
+{% with images=product.get_all_images %}
+<section class="pdp-gallery" aria-label="{{ product.get_title }} images" data-product-gallery>
+    {% if images %}
+    {% with image=images.0 %}{% oscar_thumbnail image.original "1000x1000" upscale=False as main %}
+    <figure class="pdp-figure"><a class="pdp-main-image" href="{{ image.original.url }}" data-gallery-open aria-label="Enlarge {{ product.get_title }} image"><img src="{{ main.url }}" alt="{{ image.caption|default:product.get_title }}" width="{{ main.width }}" height="{{ main.height }}" fetchpriority="high" data-gallery-main><span class="pdp-zoom-label" data-zoom-label hidden>Enlarge image <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></span></a><figcaption data-gallery-caption>{{ image.caption|default:product.get_title }}</figcaption></figure>
+    {% endwith %}
+    {% if images|length > 1 %}<div class="pdp-thumbnails" aria-label="Choose product image">{% for image in images %}{% oscar_thumbnail image.original "1000x1000" upscale=False as large %}{% oscar_thumbnail image.original "120x120" crop="center" as thumb %}<a href="{{ image.original.url }}" class="pdp-thumbnail" aria-label="View image {{ forloop.counter }}: {{ image.caption|default:product.get_title }}"{% if forloop.first %} aria-current="true"{% endif %} data-gallery-thumb data-src="{{ large.url }}" data-caption="{{ image.caption|default:product.get_title }}"><img src="{{ thumb.url }}" alt="" width="120" height="120"></a>{% endfor %}</div><p class="pdp-gallery-position" aria-live="polite" data-gallery-position>Image 1 of {{ images|length }}</p>{% endif %}
+    {% if detail.image_note %}<p class="pdp-image-note">{{ detail.image_note }}</p>{% endif %}
+    <dialog class="pdp-image-dialog" aria-labelledby="pdp-zoom-title"><div class="pdp-dialog-header"><h2 id="pdp-zoom-title">{{ product.get_title }}</h2><button type="button" class="pdp-dialog-close" aria-label="Close enlarged image" autofocus>Close <span aria-hidden="true">×</span></button></div><img data-gallery-zoom alt=""><p data-gallery-zoom-caption></p></dialog>
+    {% else %}<div class="pdp-no-image"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="m40 10 26 15v30L40 70 14 55V25L40 10Zm0 30v30M14 25l26 15 26-15M27 17l26 16"/></svg><p>Product image coming soon</p></div>{% endif %}
+</section>
+{% endwith %}

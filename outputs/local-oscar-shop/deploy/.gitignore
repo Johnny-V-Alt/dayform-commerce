@@ -1,0 +1,6 @@
+.runtime/
+.staging/
+.linux-lab/
+.env
+*.env
+!*.env.example

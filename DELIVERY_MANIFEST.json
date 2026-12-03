@@ -1,0 +1,41 @@
+{
+  "version": "2026-11-26",
+  "target": "Windows x64 / Python 3.11 x64",
+  "catalogue": {
+    "models": [
+      "address.country",
+      "catalogue.category",
+      "catalogue.product",
+      "catalogue.productattribute",
+      "catalogue.productattributevalue",
+      "catalogue.productcategory",
+      "catalogue.productclass",
+      "catalogue.productimage",
+      "partner.partner",
+      "partner.stockrecord",
+      "shipping.orderanditemcharges",
+      "sites.site",
+      "store.deliveryservice",
+      "store.taxrule"
+    ],
+    "rows": 328,
+    "media": 8,
+    "fixture_sha256": "d8679dbbbf63e5c7854f1c0ae631309e9618816b56204418e9a3dc0da4beba08",
+    "excluded": "accounts, passwords, sessions, orders, payments, mail, notifications, shipping/return transactions, private runtime configuration",
+    "stock_allocations_reset": true
+  },
+  "wheels": 56,
+  "original_database_included": false,
+  "runtime_secrets_included": false,
+  "historical_orders_included": false,
+  "source": "Complete app code copied; private runtime state excluded",
+  "validation": "HANDOVER_VALIDATION.md",
+  "checks": {
+    "django_tests": 150,
+    "shopping_http": 59,
+    "restart_http": 44,
+    "original_data_preserved": true,
+    "recipient_machine_tested": false,
+    "offline_package_install": true
+  }
+}

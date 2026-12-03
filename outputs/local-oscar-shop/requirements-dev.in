@@ -1,0 +1,3 @@
+-r requirements.in
+requests
+beautifulsoup4

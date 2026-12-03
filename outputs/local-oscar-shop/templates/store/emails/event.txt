@@ -1,0 +1,17 @@
+{{ brand }} — {{ notice.title }}
+{% if notice.demo %}LOCAL TEST ONLY. No real payment, shipment or refund is performed by this demonstration.
+{% endif %}Order {{ notice.number }} · {{ notice.currency }} {{ notice.total }}
+{% if notice.amount %}Confirmed amount: {{ notice.currency }} {{ notice.amount }}{% endif %}
+{% if notice.review %}Payment was recorded, but this order requires manual review before fulfilment.{% endif %}
+{% if notice.carrier %}{{ notice.carrier }} · tracking number: {{ notice.tracking_number }}{% endif %}
+{% if notice.tracking_url %}Track with the carrier: {{ notice.tracking_url }}{% endif %}
+{% for item in notice.parcel_items %}Parcel item: {{ item.title }} · {{ item.sku }} × {{ item.quantity }}
+{% endfor %}{% if notice.return_id %}Return reference: {{ notice.return_id }}{% endif %}
+{% if notice.reason %}Your reason: {{ notice.reason }}
+Wait for approval and return instructions before posting goods. A return request does not refund payment.{% endif %}
+{% if notice.instructions %}Store instructions: {{ notice.instructions }}{% endif %}
+{% for item in notice.received_items %}{{ item.title }} · {{ item.sku }}: received {{ item.quantity }}, sellable/restocked {{ item.restocked }}
+{% endfor %}{% if notice.received_items %}Goods inspection and payment refunds are separate actions.{% endif %}
+{% if notice.refund_reference %}Refund reference: {{ notice.refund_reference }}. Your provider may take additional time to show the credit.{% endif %}
+View order, tracking and returns (private customer link):
+{{ order_url }}

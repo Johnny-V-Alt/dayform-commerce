@@ -1,0 +1,15 @@
+{% extends "oscar/layout.html" %}
+{% load static %}
+{% block title %}Your basket | {{ store_brand }}{% endblock %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'store/css/cart.css' %}">{% endblock %}
+{% block content_wrapper %}
+<div class="cart-shell">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li><li class="breadcrumb-item"><a href="{% url 'catalogue:index' %}">Shop all</a></li><li class="breadcrumb-item active" aria-current="page">Basket</li></ol></nav>
+    <header class="cart-intro"><div><p class="eyebrow">YOUR EVERYDAY FINDS</p><h1>Your basket.</h1></div><a class="text-link" href="{% url 'catalogue:index' %}">Continue shopping</a></header>
+    {% include "oscar/partials/alert_messages.html" %}
+    <div id="cart-feedback" class="cart-feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    <div id="cart-recovery" class="cart-recovery" hidden><button type="submit" form="basket_formset" class="btn btn-outline-secondary">Try again</button><a href="{% url 'basket:summary' %}" class="text-link">Refresh saved basket</a></div>
+    <div id="content_inner">{% include "oscar/basket/partials/basket_content.html" %}</div>
+</div>
+{% endblock %}
+{% block extrascripts %}{{ block.super }}<script src="{% static 'store/js/cart.js' %}" defer></script>{% endblock %}

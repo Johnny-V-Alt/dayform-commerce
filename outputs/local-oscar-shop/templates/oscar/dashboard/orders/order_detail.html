@@ -1,0 +1,18 @@
+{% extends "oscar/dashboard/orders/order_detail.html" %}
+{% block dashboard_content %}
+<p><a class="btn btn-primary" href="{% url 'fulfilment-order' number=order.number %}">Parcels, tracking &amp; returns</a>{% if order.paypal_payment %} <a class="btn btn-secondary" href="{% url 'paypal-dashboard-detail' pk=order.paypal_payment.pk %}">PayPal payment &amp; refunds</a>{% endif %}</p>
+{{ block.super }}
+{% endblock %}
+{% block onbodyload %}
+    {# Preserve dashboard/tab initialization; Oscar 4.2.1 no longer defines initTable. #}
+    var url = document.location.toString();
+    if (url.match('#')) {
+        $('.bs-docs-sidenav a[href="#' + url.split('#')[1] + '"]').tab('show');
+    }
+    $('.nav-list a').on('shown.bs.tab', function (e) {
+        window.location.hash = e.target.hash;
+    });
+    var options = {'languageCode': '{{ LANGUAGE_CODE }}'};
+    oscar.dashboard.init(options);
+    oscar.dashboard.orders.initTabs();
+{% endblock %}

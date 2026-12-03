@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/axllent/mailpit",
+  "version": "v1.34.0",
+  "url": "https://github.com/axllent/mailpit/releases/download/v1.34.0/mailpit-windows-amd64.zip",
+  "sha256": "8f080d41374bf22686606374a0a483c8563c1bf29ae078179792392ff8c911d7",
+  "executable": "work/tools/mailpit/mailpit.exe",
+  "executable_sha256": "0408a79287f5fbd5a87f9c8b609b6aa7f262e497f8320cf73322273ac40edfef"
+}

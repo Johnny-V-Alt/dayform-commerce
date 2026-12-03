@@ -1,0 +1,4 @@
+{% extends "oscar/dashboard/layout.html" %}
+{% block title %}{{ page_title }} | {{ block.super }}{% endblock %}
+{% block headertext %}{{ page_title }}{% endblock %}
+{% block dashboard_content %}<p><a href="{% url 'checkout-settings' %}">Back to delivery &amp; tax settings</a></p><form method="post" class="card card-body" novalidate>{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="form-group"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>{{ field }}{% if field.help_text %}<small class="form-text text-muted">{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}<button type="submit" class="btn btn-primary">Save configuration</button></form>{% endblock %}

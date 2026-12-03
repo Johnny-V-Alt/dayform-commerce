@@ -1,0 +1,9 @@
+{% load currency_filters %}
+<section class="pdp-variant-selector" aria-labelledby="variant-options-title">
+    <div class="pdp-variant-heading"><h2 id="variant-options-title">{{ variants.label }}</h2>{% if product.is_child %}<a href="{{ variants.family.get_absolute_url }}#product-title">View collection</a>{% endif %}</div>
+    <div class="pdp-variant-options">{% for item in variants.items %}<a class="pdp-variant-option{% if not item.buyable %} is-sold-out{% endif %}" href="{{ item.product.get_absolute_url }}#product-title"{% if item.selected %} aria-current="page"{% endif %}>
+        <span class="pdp-variant-label">{% if item.hex %}<span class="pdp-colour-swatch" style="--variant-colour:{{ item.hex }}" aria-hidden="true"></span>{% endif %}<span>{{ item.label }}</span>{% if item.selected %}<span class="pdp-variant-check" aria-hidden="true">✓</span><span class="sr-only">Selected</span>{% endif %}</span>
+        <span class="pdp-variant-price">{% if item.purchase.price.exists %}{% if item.purchase.price.is_tax_known %}{{ item.purchase.price.incl_tax|currency:item.purchase.price.currency }}{% else %}{{ item.purchase.price.excl_tax|currency:item.purchase.price.currency }}{% endif %} {{ item.purchase.price.currency }}{% else %}Price unavailable{% endif %}</span>
+        {% if not item.buyable %}<span class="pdp-variant-unavailable">Unavailable</span>{% endif %}
+    </a>{% empty %}<p>No public options are currently listed.</p>{% endfor %}</div>
+</section>

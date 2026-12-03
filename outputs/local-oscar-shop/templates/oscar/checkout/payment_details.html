@@ -1,0 +1,7 @@
+{% extends "oscar/checkout/payment_details.html" %}
+{% load i18n %}
+{% block checkout_title %}Test checkout{% endblock %}
+{% block payment_details_content %}
+    <p>This is a local demo store. No real payment will be collected.</p>
+    <a id="view_preview" href="{% url 'checkout:preview' %}" class="btn btn-primary btn-lg">Review order</a>
+{% endblock %}

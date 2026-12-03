@@ -1,0 +1,16 @@
+{% extends "oscar/dashboard/layout.html" %}
+{% block title %}Notification {{ notice.order.number }} | Dashboard{% endblock %}
+{% block headertext %}{{ notice.payload.title }} · {{ notice.order.number }}{% endblock %}
+{% block dashboard_content %}
+<p><a href="{% url 'email-dashboard' %}">All notifications</a> · <a href="{% url 'fulfilment-order' number=notice.order.number %}">Order fulfilment</a></p>
+<p><strong>{{ notice.delivery_status }}</strong> · {{ notice.get_delivery_mode_display }} · {{ notice.recipient }}</p>
+<p>Business event: {{ notice.event_key }} · rendering attempts: {{ notice.attempts }}</p>
+{% if notice.last_error %}<p class="alert alert-warning">{{ notice.last_error }}</p>{% endif %}
+{% if notice.email_id %}<p>Queue record {{ notice.email_id }} · retries: {{ notice.email.number_of_retries|default:0 }} · next attempt: {{ notice.email.scheduled_time|default:'When worker processes queue' }}</p>
+<h2>{{ notice.email.subject }}</h2>
+<details open><summary>Plain text</summary><pre style="white-space:pre-wrap">{{ notice.email.message }}</pre></details>
+<details><summary>HTML preview</summary><iframe title="Email preview" sandbox="" referrerpolicy="no-referrer" srcdoc="{{ notice.email.html_message }}" style="border:1px solid #ddd;width:100%;height:620px"></iframe></details>
+<h2>Delivery history</h2><table class="table"><thead><tr><th>Time</th><th>Status</th><th>Detail</th></tr></thead><tbody>{% for log in logs %}<tr><td>{{ log.date }}</td><td>{{ log.get_status_display }}</td><td>{{ log.exception_type }} {{ log.message }}</td></tr>{% empty %}<tr><td colspan="3">No delivery attempt yet.</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% if perms.store.retry_ordernotification %}<form method="post">{% csrf_token %}<button name="action" value="retry" class="btn btn-secondary">Retry only if failed</button></form>{% endif %}
+<p>Local capture is a test inbox result. External SMTP acceptance does not prove delivery to the customer's inbox. Successful messages cannot be resent from this action.</p>
+{% endblock %}

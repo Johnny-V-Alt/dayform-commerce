@@ -1,0 +1,26 @@
+# DAYFORM Commerce
+
+基于 Django / django-oscar 的本地网页商城，Windows 完整源码与演示交付版（2026-11-26）。
+
+## 快速开始
+
+1. 下载仓库 ZIP 并完整解压到短路径，例如 `C:/DAYFORM`；不要只复制商城子文件夹。
+2. 安装 Python 3.11 x64。
+3. 双击 `01-setup.cmd`，安装包内离线依赖并初始化示例商品。
+4. 双击 `02-start.cmd`，再打开 http://127.0.0.1:8001/ 。
+5. 后台：http://127.0.0.1:8001/dashboard/ 。管理员用户名 `localadmin`，密码在安装后生成的 `outputs/local-oscar-shop/data/local-admin.json`。
+6. 停止：双击 `03-stop.cmd`。
+
+完整安装说明：[00-READ-FIRST.md](00-READ-FIRST.md)。使用手册位于 `outputs/local-oscar-shop/docs/`。
+
+## 源码与功能
+
+应用源码：`outputs/local-oscar-shop/`。包含商品、规格和库存、购物车、测试结算、订单、履约和售后、邮件，以及支付和部署相关源码。
+
+默认演示使用真实本地 SQLite 数据库，不收取真实款项。仓库不含原开发机的账户、订单、密钥或运行数据库；安装时生成独立本机数据。生产支付、邮件、物流和公网部署仍需配置和验收。
+
+多智能体与 New API 额度调配尚未实现。
+
+为保持现有安装及校验脚本可用，本仓库保留 Windows 离线依赖与 Mailpit 工具。`SHA256SUMS.txt` 校验原交付文件，不包括本 GitHub README。
+
+第三方许可与复用说明：`outputs/local-oscar-shop/licenses/`、`THIRD_PARTY_NOTICES.md` 及各阶段 REUSE 文档。本说明不变更第三方许可证。

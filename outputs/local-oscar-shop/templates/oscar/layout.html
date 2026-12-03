@@ -1,0 +1,36 @@
+{% extends "oscar/base.html" %}
+{% load static %}
+{% block body_class %}storefront{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'oscar/css/styles.css' %}">
+<link rel="stylesheet" href="{% static 'store/css/theme.css' %}">
+{% endblock %}
+{% block layout %}
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {% include "store/partials/header.html" %}
+    <main id="main-content" class="store-main" tabindex="-1">
+        {% block content_wrapper %}
+        <div class="container page">
+            <div class="page_inner">
+                {% block breadcrumbs %}{% endblock %}
+                {% block header %}<div class="page-header"><h1>{% block headertext %}{% endblock %}</h1></div>{% endblock %}
+                {% include "oscar/partials/alert_messages.html" %}
+                {% block subnavigation %}{% endblock %}
+                <div class="content">
+                    {% block subheader %}{% endblock %}
+                    <div id="content_inner">{% block content %}{% endblock %}</div>
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+    </main>
+    {% include "store/partials/footer.html" %}
+{% endblock %}
+{% block scripts %}
+{{ block.super }}
+<script src="{% static 'oscar/js/bootstrap4/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'oscar/js/oscar/ui.js' %}"></script>
+<script src="{% static 'store/js/storefront.js' %}" defer></script>
+{% endblock %}
+{% block extrascripts %}{% include "oscar/partials/extrascripts.html" %}{{ block.super }}{% endblock %}
+{% block onbodyload %}{{ block.super }}oscar.init();{% endblock %}

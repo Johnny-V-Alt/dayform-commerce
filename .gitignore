@@ -1,0 +1,10 @@
+work/.venv/
+outputs/local-oscar-shop/data/
+outputs/local-oscar-shop/logs/
+outputs/local-oscar-shop/staticfiles/
+**/__pycache__/
+**/*.pyc
+**/.runtime/
+**/.staging/
+**/.linux-lab/
+*.log

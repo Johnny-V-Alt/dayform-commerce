@@ -1,0 +1,12 @@
+{% load basket_tags widget_tweaks %}
+{% if purchase.availability.is_available_to_buy and purchase.price.exists %}
+{% if product.is_child %}{% basket_form request variants.family quantity_type='multiple' as purchase_form %}{% else %}{% basket_form request product quantity_type='multiple' as purchase_form %}{% endif %}
+<form id="add_to_basket_form" action="{% if product.is_child %}{% url 'basket:add' pk=variants.family.pk %}{% else %}{% url 'basket:add' pk=product.pk %}{% endif %}" method="post" class="pdp-purchase-form">
+    {% csrf_token %}
+    {% if product.is_child %}<input type="hidden" name="child_id" value="{{ product.pk }}">{% endif %}
+    {% if purchase_form.errors %}<div class="pdp-form-errors" role="alert"><p>Please check your selection.</p>{{ purchase_form.non_field_errors }}{% for field in purchase_form %}{% if field.errors %}<p>{{ field.label }}: {{ field.errors|striptags }}</p>{% endif %}{% endfor %}</div>{% endif %}
+    {% for field in purchase_form %}{% if field.name != 'quantity' and field.name != 'child_id' %}{% include "oscar/partials/form_field.html" %}{% endif %}{% endfor %}
+    <div class="pdp-buy-row"><div class="pdp-quantity"><label for="{{ purchase_form.quantity.id_for_label }}">Quantity</label>{% render_field purchase_form.quantity class+="form-control" aria-describedby="pdp-quantity-help" %}</div><button type="submit" class="btn btn-primary pdp-add-button">Add to basket</button></div>
+    <p id="pdp-quantity-help" class="pdp-quantity-help">Choose the quantity to add. Stock is checked when you submit.</p>
+</form>
+{% else %}<div class="pdp-unavailable"><button type="button" class="btn btn-primary" disabled>{% if purchase.price.exists %}Out of stock{% else %}Currently unavailable{% endif %}</button><p>This item cannot be added to your basket right now.</p></div>{% endif %}

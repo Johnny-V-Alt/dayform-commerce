@@ -1,0 +1,8 @@
+<footer class="store-footer">
+    <div class="store-footer-inner">
+        <div class="footer-brand"><a class="wordmark" href="{% url 'home' %}">{{ store_brand }}<span class="wordmark-symbol" aria-hidden="true">✳</span></a><p>Everyday, considered.</p><p class="footer-note">A concept store for the little things<br>that make up a day.</p></div>
+        <div><h2>Explore</h2><a href="{% url 'catalogue:index' %}">Shop all</a>{% for category in store_categories %}<a href="{{ category.get_absolute_url }}">{{ category.name }}</a>{% endfor %}<a href="{% url 'store-about' %}">Our story</a></div>
+        <div><h2>Good to know</h2><a href="{% url 'store-faq' %}">Questions & answers</a><a href="{% url 'store-information' %}">Store information</a><a href="{% url 'customer:summary' %}">Your account</a><a href="{% url 'customer:order-list' %}">Your orders</a>{% if user.is_staff %}<a href="{% url 'dashboard:index' %}">Manage store</a>{% endif %}</div>
+    </div>
+    <div class="footer-bottom"><span>© {% now "Y" %} {{ store_brand }} · Demo brand</span><span>Sample prices in {{ store_currency|default:'CNY' }} · {% if store_offline_qa %}Simulated payment responses · Read-only QA{% elif store_paypal_staging %}PayPal sandbox only · No real funds{% else %}Test orders only · No payment collected{% endif %}</span></div>
+</footer>

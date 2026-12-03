@@ -1,0 +1,23 @@
+{
+  "models": [
+    "address.country",
+    "catalogue.category",
+    "catalogue.product",
+    "catalogue.productattribute",
+    "catalogue.productattributevalue",
+    "catalogue.productcategory",
+    "catalogue.productclass",
+    "catalogue.productimage",
+    "partner.partner",
+    "partner.stockrecord",
+    "shipping.orderanditemcharges",
+    "sites.site",
+    "store.deliveryservice",
+    "store.taxrule"
+  ],
+  "rows": 328,
+  "media": 8,
+  "fixture_sha256": "d8679dbbbf63e5c7854f1c0ae631309e9618816b56204418e9a3dc0da4beba08",
+  "excluded": "accounts, passwords, sessions, orders, payments, mail, notifications, shipping/return transactions, private runtime configuration",
+  "stock_allocations_reset": true
+}

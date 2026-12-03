@@ -1,0 +1,46 @@
+{% extends "oscar/layout.html" %}
+{% load static i18n currency_filters purchase_info_tags reviews_tags history_tags store_product_tags display_tags %}
+{% block title %}{{ product.get_meta_title }} | {{ block.super }}{% endblock %}
+{% block description %}{% firstof product.get_meta_description product.parent.get_meta_description %}{% endblock %}
+{% block styles %}{{ block.super }}<link rel="stylesheet" href="{% static 'store/css/product-detail.css' %}">{% endblock %}
+{% block header %}{% endblock %}
+{% block breadcrumbs %}
+<nav aria-label="Breadcrumb"><ol class="breadcrumb pdp-breadcrumb"><li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li><li class="breadcrumb-item"><a href="{% url 'catalogue:index' %}">Shop all</a></li>{% with category=product.get_categories.first %}{% if category %}<li class="breadcrumb-item"><a href="{{ category.get_absolute_url }}">{{ category.name }}</a></li>{% endif %}{% endwith %}<li class="breadcrumb-item active" aria-current="page">{{ product.get_title }}</li></ol></nav>
+{% endblock %}
+{% block content %}
+{% product_detail_content product as detail %}
+{% store_purchase_info request product as purchase %}
+{% product_variant_options request product as variants %}
+<article class="product_page pdp" aria-labelledby="product-title">
+    <div class="pdp-layout">
+        <div class="pdp-gallery-column">{% include "store/partials/product_gallery.html" %}</div>
+        <div class="pdp-summary">
+            <p class="eyebrow">THE EVERYDAY COLLECTION</p>
+            <h1 id="product-title">{{ product.get_title }}</h1>
+            <div class="pdp-price-row">
+                {% if purchase.price.exists %}<p class="pdp-price">{% if product.is_parent %}<span class="pdp-from">From</span> {% endif %}{% if purchase.price.is_tax_known %}{{ purchase.price.incl_tax|currency:purchase.price.currency }}{% else %}{{ purchase.price.excl_tax|currency:purchase.price.currency }}{% endif %}<span>{{ purchase.price.currency }}</span></p>{% else %}<p class="pdp-price-unavailable">{% if product.is_parent %}Select an option for its price{% else %}Price currently unavailable{% endif %}</p>{% endif %}
+                <p class="pdp-stock{% if not purchase.availability.is_available_to_buy %} pdp-stock-unavailable{% endif %}">{% if product.is_parent %}{{ variants.items|length }} option{{ variants.items|length|pluralize }}{% else %}{{ purchase.availability.message }}{% endif %}</p>
+            </div>
+            {% if detail.summary %}<p class="pdp-intro">{{ detail.summary|linebreaksbr }}</p>{% endif %}
+            {% if variants.family %}{% include "store/partials/product_variants.html" %}{% endif %}
+            {% if product.is_parent %}<div class="pdp-select-prompt"><p>Choose an option to see its exact price and stock.</p><button type="button" class="btn btn-primary" disabled>Select an option first</button></div>{% else %}{% if purchase.stockrecord %}<p class="pdp-sku">SKU: <span>{{ purchase.stockrecord.partner_sku }}</span></p>{% endif %}{% include "store/partials/product_purchase.html" %}{% endif %}
+            <p class="pdp-test-note">Preview collection · Test orders only.<br>No payment collected. No physical orders shipped.</p>
+            <div class="pdp-accordions">
+                <details open><summary>Details & dimensions</summary><div class="pdp-accordion-content"><dl class="pdp-specifications">
+                    {% if detail.materials %}<div><dt>Materials</dt><dd>{{ detail.materials|linebreaksbr }}</dd></div>{% endif %}
+                    {% if detail.dimensions %}<div><dt>Dimensions</dt><dd>{{ detail.dimensions|linebreaksbr }}</dd></div>{% endif %}
+                    {% for item in detail.other %}<div><dt>{{ item.name }}</dt><dd>{{ item.value|linebreaksbr }}</dd></div>{% endfor %}
+                    {% if product.upc %}<div><dt>Product code</dt><dd>{{ product.upc }}</dd></div>{% endif %}
+                    <div><dt>Product type</dt><dd>{{ product.get_product_class.name }}</dd></div>
+                </dl></div></details>
+                {% if detail.care %}<details><summary>Care & use</summary><div class="pdp-accordion-content"><p>{{ detail.care|linebreaksbr }}</p></div></details>{% endif %}
+                <details><summary>Delivery & returns</summary><div class="pdp-accordion-content"><p>This preview is for test orders. Nothing is shipped, and the zero delivery charge shown at checkout is a testing setting.</p><a class="text-link" href="{% url 'store-information' %}">Read the store information</a></div></details>
+            </div>
+            {% if user.is_staff %}<a class="pdp-edit-link" href="{% url 'dashboard:catalogue-product' pk=product.id %}">Edit product in dashboard</a>{% endif %}
+        </div>
+    </div>
+    {% if detail.description %}<section class="pdp-description" aria-labelledby="product-description-title"><div><p class="eyebrow">A CLOSER LOOK</p><h2 id="product-description-title">Made for the<br><em>everyday moments.</em></h2></div><div class="pdp-description-copy">{{ detail.description|safe }}</div></section>{% endif %}
+    {% iffeature "reviews" %}<section class="pdp-reviews" aria-labelledby="reviews-title"><div class="pdp-section-heading"><h2 id="reviews-title">Customer reviews</h2><span>{{ product.num_approved_reviews }} review{{ product.num_approved_reviews|pluralize }}</span></div>{% if product.num_approved_reviews %}<ol class="list-unstyled review-list">{% for review in product.reviews.approved.all|slice:":3" %}<li>{% include 'oscar/catalogue/partials/review.html' %}</li>{% endfor %}</ol><a class="text-link" href="{% url 'catalogue:reviews-list' product_slug=product.slug product_pk=product.id %}">Read all reviews</a>{% else %}<p>No reviews yet.</p>{% endif %}{% if product|is_review_permitted:user %}<a class="text-link pdp-review-link" href="{% url 'catalogue:reviews-add' product_slug=product.slug product_pk=product.id %}#addreview">Write a review</a>{% endif %}</section>{% endiffeature %}
+</article>
+{% endblock %}
+{% block extrascripts %}{{ block.super }}<script src="{% static 'store/js/product-detail.js' %}" defer></script>{% endblock %}

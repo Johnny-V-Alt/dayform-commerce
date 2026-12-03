@@ -1,0 +1,2 @@
+{% extends "oscar/customer/anon_order.html" %}
+{% block content %}<p><a class="btn btn-primary" href="{% url 'guest-fulfilment' number=order.number hash=order.verification_hash %}">Track parcels &amp; request a return</a></p>{{ block.super }}{% endblock %}

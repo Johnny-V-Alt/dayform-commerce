@@ -1,0 +1,16 @@
+{% extends "oscar/base.html" %}{% load static %}
+{% block title %}Checkout | {{ store_brand }}{% endblock %}
+{% block body_class %}storefront checkout-page{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'oscar/css/styles.css' %}"><link rel="stylesheet" href="{% static 'store/css/theme.css' %}"><link rel="stylesheet" href="{% static 'store/css/checkout.css' %}">{% endblock %}
+{% block layout %}
+<a class="skip-link" href="#checkout-main">Skip to checkout</a>
+<header class="checkout-header"><a class="wordmark" href="{% url 'home' %}">{{ store_brand }}<span class="wordmark-symbol" aria-hidden="true">✳</span></a><span>{% if checkout_demo %}LOCAL TEST CHECKOUT{% else %}CHECKOUT{% endif %}</span><a href="{% url 'basket:summary' %}">Back to basket</a></header>
+<main id="checkout-main" class="checkout-shell" tabindex="-1">
+<nav class="checkout-progress" aria-label="Checkout progress"><a href="{% url 'checkout:shipping-address' %}"{% if checkout_step == 'address' %} aria-current="step"{% endif %}>1 <span>Address</span></a><span aria-hidden="true">—</span><a href="{% url 'checkout:shipping-method' %}"{% if checkout_step == 'delivery' %} aria-current="step"{% endif %}>2 <span>Delivery</span></a><span aria-hidden="true">—</span><span{% if checkout_step == 'review' %} aria-current="step"{% endif %}>3 Review</span></nav>
+{% if checkout_demo %}<p class="checkout-test-note">Test rates and illustrative delivery times. No real payment is collected and no parcel is dispatched.</p>{% endif %}
+{% include "oscar/partials/alert_messages.html" %}
+{% block checkout_content %}{% endblock %}
+</main><footer class="checkout-footer"><a href="{% url 'home' %}">Back to {{ store_brand }}</a><span>Prices and charges in {% firstof checkout_quote.currency basket.currency store_currency 'CNY' %} · {% if checkout_demo %}Test orders only{% else %}Live payments are not connected{% endif %}</span><a href="{% url 'store-information' %}">Store information</a></footer>
+{% endblock %}
+{% block scripts %}<script src="{% static 'oscar/js/bootstrap4/bootstrap.bundle.min.js' %}"></script><script src="{% static 'store/js/checkout.js' %}" defer></script>{% endblock %}
+{% block onbodyload %}{% endblock %}

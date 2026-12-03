@@ -1,0 +1,1 @@
+{% autoescape off %}{{ notice_subject }}{% endautoescape %}

@@ -1,0 +1,94 @@
+{
+  "repository": "https://github.com/cookiecutter/cookiecutter-django",
+  "commit": "45baa3dc901c81fc9981e1759be74c4df6f65345",
+  "files": [
+    {
+      "path": "vendor\\cookiecutter-django\\LICENSE",
+      "sha256": "90c2362fde5fa2992fc1932a31dc8c097f0b6bc56eb715fafd1d4a39e89c860d"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\django\\Dockerfile",
+      "sha256": "cabf124da276aa01f5e60e126caa574dad0cbeaf117525f48a06678af440cb4e"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\django\\celery\\beat\\start",
+      "sha256": "1fcc0ed3e51b4bb7cfadcd1e29f8bdd600decfa91475fcaa6f02f3944f63afd5"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\django\\celery\\flower\\start",
+      "sha256": "9c3ecd1c1a4e2fec3cc432dd7747fbcc508e99897d11805ff3c92be4dcd9cc5b"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\django\\celery\\worker\\start",
+      "sha256": "359d0bb1b59fc311e950c400e6e38a51328fb89035e3c8df43cfab712f028610"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\django\\entrypoint",
+      "sha256": "a5c7ef1ecb5c90d651ad75601feeb041f9404a266d45a925fa302bb9ec2436ee"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\django\\start",
+      "sha256": "04aea5b89f896ffd33797a273e48a6d6ecb7130f69f847372128e80aa83455b5"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\nginx\\Dockerfile",
+      "sha256": "2bcff7802e533fc357730d506be76fa90a4a526e0c55000e87ee7742bf6733b0"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\nginx\\default.conf",
+      "sha256": "3779df98f86b3a56ffb482b7be69c162ec9a0d7c8f2ce3fd39191975cd347aef"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\postgres\\Dockerfile",
+      "sha256": "6bf76e4b87d690ab26f9b0ce18245ed523c22f8eb701d5bbe642f928b7ea62d7"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\postgres\\maintenance\\_sourced\\constants.sh",
+      "sha256": "8506620159574d1275d689fec2bd5edd64564d82ac66b0ac703b36ae4d43329e"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\postgres\\maintenance\\_sourced\\countdown.sh",
+      "sha256": "1842678f1238e48917b8bbf868362bb6a779786e41318a0d973ae7813cf6ef39"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\postgres\\maintenance\\_sourced\\messages.sh",
+      "sha256": "c5e9e4604f86230da7b68a69d5dc428ea1552a8e8fd564a88b64ef022e6441d6"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\postgres\\maintenance\\_sourced\\yes_no.sh",
+      "sha256": "050d70641dacb26e2f9ea708adb04235e74e37c56936edf9673f63847aaa7c71"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\postgres\\maintenance\\backup",
+      "sha256": "bfd281ec084e18377ab21da5c8a07ccb1ac6faad6f209873934407a0bca93050"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\postgres\\maintenance\\backups",
+      "sha256": "25f7cb3a5932d7e67e779da948c2880e526a3cc373e76438bd810c2ef8a2a30e"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\postgres\\maintenance\\restore",
+      "sha256": "d2f8f17292b114cd97ce31a35ed3acef32c1a0ad6f351fe2f3ddc0d7218ec3d1"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\postgres\\maintenance\\rmbackup",
+      "sha256": "9f56aab69191c1ac4dc1dbf6aee071102b9a9f5bb292c71a802ac8d7a098f3ee"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\traefik\\Dockerfile",
+      "sha256": "950dc4dbf317974e8ac89465658971146e13c331b054c7c123e9dee1dbb5b9d1"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\compose\\production\\traefik\\traefik.yml",
+      "sha256": "67b43910109c7dc28ae0a9f03c462cc32764a2f586280d15d4eaaf95a47848c4"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\config\\settings\\production.py",
+      "sha256": "03216f4e810eb2dcdf7bf080b5242a635bd09e7769fc28a7f256e2e15ffd42d6"
+    },
+    {
+      "path": "vendor\\cookiecutter-django\\template\\docker-compose.production.yml",
+      "sha256": "2cab5416e0d680e72a6bbf46c40db2d6f1912cd047c7eeef228641f5e671f130"
+    }
+  ]
+}
