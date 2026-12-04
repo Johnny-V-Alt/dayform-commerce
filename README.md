@@ -19,8 +19,8 @@
 
 默认演示使用真实本地 SQLite 数据库，不收取真实款项。仓库不含原开发机的账户、订单、密钥或运行数据库；安装时生成独立本机数据。生产支付、邮件、物流和公网部署仍需配置和验收。
 
-多智能体与 New API 额度调配尚未实现。
+`feature/praisonai-product-pilot` 分支加入可选的商品内容三 Agent 试点，安装及验收边界见 [AGENT_PILOT.md](outputs/local-oscar-shop/AGENT_PILOT.md)。真实 New API 账户联调尚待本机配置；默认安装不会调用模型。
 
-为保持现有安装及校验脚本可用，本仓库保留 Windows 离线依赖与 Mailpit 工具。`SHA256SUMS.txt` 校验原交付文件，不包括本 GitHub README。
+为保持现有安装及校验脚本可用，本仓库保留 Windows 离线依赖与 Mailpit 工具。此分支的 `SHA256SUMS.txt` 覆盖当前源码和交付文件；可选 Agent 依赖需要额外联网安装。
 
 第三方许可与复用说明：`outputs/local-oscar-shop/licenses/`、`THIRD_PARTY_NOTICES.md` 及各阶段 REUSE 文档。本说明不变更第三方许可证。

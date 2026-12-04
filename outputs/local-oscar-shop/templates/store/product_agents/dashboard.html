@@ -1,0 +1,11 @@
+{% extends "oscar/dashboard/layout.html" %}
+{% block title %}AI product assistant | Dashboard{% endblock %}
+{% block headertext %}AI product assistant{% endblock %}
+{% block dashboard_content %}
+<p>Prepare English product content from your existing product facts. Three specialists organise facts, write a draft and check the result. You review every change before publication.</p>
+{% if not configured %}<div class="alert alert-warning" role="status">Model connection is not ready ({{ config_error }}). Ask your administrator to configure the service. Existing products are unchanged.</div>{% endif %}
+<form method="post" class="card card-body mb-4">{% csrf_token %}{{ form.as_p }}<button type="submit" class="btn btn-primary"{% if not configured %} disabled{% endif %}>Prepare English content</button></form>
+<p>Tasks run in the background. This page shows your own tasks. Publishing requires product editing permission.</p>
+<table class="table"><thead><tr><th>Product</th><th>Status</th><th>Created</th></tr></thead><tbody>{% for run in page %}<tr><td><a href="{% url 'product-agent-detail' pk=run.pk %}">{{ run.product.get_title }}</a>{% if run.review.fixture_only %} <span class="badge badge-warning">Local test fixture</span>{% endif %}</td><td>{{ run.status }}</td><td>{{ run.created_at }}</td></tr>{% empty %}<tr><td colspan="3">No tasks yet.</td></tr>{% endfor %}</tbody></table>
+<nav>{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Previous</a>{% endif %} Page {{ page.number }} of {{ page.paginator.num_pages }} {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next</a>{% endif %}</nav>
+{% endblock %}

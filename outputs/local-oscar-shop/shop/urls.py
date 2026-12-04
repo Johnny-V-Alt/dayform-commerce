@@ -8,6 +8,7 @@ from store import paypal_views
 from store import fulfilment_views
 from store import notification_views
 from store import operations
+from store import product_agent_views
 
 oscar_urls = [
     pattern for pattern in apps.get_app_config("oscar").urls[0]
@@ -15,6 +16,8 @@ oscar_urls = [
 ]
 
 urlpatterns = [
+    path("dashboard/product-agents/", product_agent_views.dashboard, name="product-agents"),
+    path("dashboard/product-agents/<uuid:pk>/", product_agent_views.detail, name="product-agent-detail"),
     path("health/live/", operations.live, name="health-live"),
     path("health/ready/", operations.ready, name="health-ready"),
     path("dashboard/notifications/", notification_views.dashboard, name="email-dashboard"),

@@ -13,6 +13,7 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 load_dotenv(DATA_DIR / "paypal.env", override=False)
 load_dotenv(DATA_DIR / "logistics.env", override=False)
 load_dotenv(DATA_DIR / "email.env", override=False)
+load_dotenv(DATA_DIR / "product-agents.env", override=False)
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
 if not SECRET_KEY:
     if os.environ.get("DJANGO_SETTINGS_MODULE") == "shop.settings_production":
@@ -196,3 +197,17 @@ from store.dashboard_access import fulfilment_access
 OSCAR_DASHBOARD_NAVIGATION += [{"label": "Fulfilment & returns", "icon": "fas fa-box", "url_name": "fulfilment-dashboard", "access_fn": fulfilment_access}]
 from store.dashboard_access import notifications_access
 OSCAR_DASHBOARD_NAVIGATION += [{"label": "Email notifications", "icon": "fas fa-envelope", "url_name": "email-dashboard", "access_fn": notifications_access}]
+
+# Optional feature: model credentials stay server-side, outside Git.
+PRODUCT_AGENT_CONFIG = {
+    "enabled": os.environ.get("PRODUCT_AGENTS_ENABLED", "0") == "1",
+    "base_url": os.environ.get("PRODUCT_AGENTS_BASE_URL", ""),
+    "agents": {stage: {
+        "model": os.environ.get("PRODUCT_AGENT_" + stage.upper() + "_MODEL", ""),
+        "api_key": os.environ.get("PRODUCT_AGENT_" + stage.upper() + "_KEY", ""),
+        "input_usd_per_million": os.environ.get("PRODUCT_AGENT_" + stage.upper() + "_INPUT_PRICE"),
+        "output_usd_per_million": os.environ.get("PRODUCT_AGENT_" + stage.upper() + "_OUTPUT_PRICE"),
+    } for stage in ("facts", "writer", "checker")},
+}
+from store.dashboard_access import product_agents_access
+OSCAR_DASHBOARD_NAVIGATION += [{"label": "AI product assistant", "icon": "fas fa-robot", "url_name": "product-agents", "access_fn": product_agents_access}]

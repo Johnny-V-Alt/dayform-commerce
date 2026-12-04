@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-26",
+  "version": "2026-12-04-agent-pilot",
   "target": "Windows x64 / Python 3.11 x64",
   "catalogue": {
     "models": [
@@ -37,5 +37,16 @@
     "original_data_preserved": true,
     "recipient_machine_tested": false,
     "offline_package_install": true
+  },
+  "agent_pilot": {
+    "branch": "feature/praisonai-product-pilot",
+    "django_tests_final": 162,
+    "five_product_sdk_fixture_calls": 15,
+    "restart_tasks_retained": 5,
+    "real_model_verified": false,
+    "new_api_billing_verified": false,
+    "agent_dependencies_in_offline_wheelhouse": false,
+    "framework": "praisonaiagents[llm]==1.8.5",
+    "instructions": "outputs/local-oscar-shop/AGENT_PILOT.md"
   }
 }
