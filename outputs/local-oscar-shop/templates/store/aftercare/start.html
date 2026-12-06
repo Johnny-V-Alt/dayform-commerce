@@ -1,0 +1,6 @@
+{% extends "oscar/layout.html" %}
+{% block content %}<h1>Order &amp; returns assistant</h1>
+<p>Order {{ order.number }}. Query parcels and prepare a return for your review.</p>
+<p>This assistant cannot issue refunds. Your order summary and messages may be sent to the configured AI provider when you send a message.</p>
+<form method="post">{% csrf_token %}<button class="btn btn-primary">Open assistant for this order</button></form>
+{% endblock %}

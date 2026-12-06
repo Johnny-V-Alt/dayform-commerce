@@ -183,4 +183,5 @@ def customer_order(request, number, hash=None):
     elif request.method != "GET":
         return HttpResponseNotAllowed(["GET", "POST"])
     claims = [{"claim": claim, "rows": service.received_rows(claim), "refunds": claim.refunds.all()} for claim in order.return_requests.order_by("-created_at")]
-    return private(render(request, "store/fulfilment/customer.html", {"order": order, "rows": rows, "form": form, "claims": claims, "shipments": order.fulfilment_shipments.prefetch_related("updates", "event__line_quantities__line"), "demo_order": service.demo_order(order)}))
+    care_url = reverse('care-start', kwargs={'number': number}) if owner else reverse('care-guest', kwargs={'number': number, 'verification': hash})
+    return private(render(request, "store/fulfilment/customer.html", {"order": order, "rows": rows, "form": form, "claims": claims, "shipments": order.fulfilment_shipments.prefetch_related("updates", "event__line_quantities__line"), "demo_order": service.demo_order(order), "care_url": care_url}))

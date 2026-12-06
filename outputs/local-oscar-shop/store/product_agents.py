@@ -186,9 +186,11 @@ def run_one():
     if not candidate:
         return None
     token = uuid.uuid4()
-    if not ProductAgentRun.objects.filter(pk=candidate.pk, status="queued").update(status="running", lease=token, lease_until=now + timedelta(minutes=15), attempts=candidate.attempts + 1, updated_at=now):
+    if not ProductAgentRun.objects.filter(pk=candidate.pk, status="queued").update(status="running", lease=token, lease_until=now + timedelta(minutes=15), attempts=F("attempts") + 1, updated_at=now):
         return None
-    run = ProductAgentRun.objects.get(pk=candidate.pk)
+    run = ProductAgentRun.objects.filter(pk=candidate.pk, status="running", lease=token).first()
+    if not run:
+        return candidate.pk
     try:
         cfg = configuration()
         for stage in STAGES:

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04-agent-pilot",
+  "version": "2026-12-06-aftercare-agent",
   "target": "Windows x64 / Python 3.11 x64",
   "catalogue": {
     "models": [
@@ -48,5 +48,26 @@
     "agent_dependencies_in_offline_wheelhouse": false,
     "framework": "praisonaiagents[llm]==1.8.5",
     "instructions": "outputs/local-oscar-shop/AGENT_PILOT.md"
+  },
+  "aftercare_agent": {
+    "branch": "feature/order-aftercare-agent",
+    "base_commit": "58d8987",
+    "source_distribution": "feature branch; runtime data and credentials excluded",
+    "agents": [
+      "Order_query_agent",
+      "Policy_retrieval_agent",
+      "Aftercare_coordinator_agent"
+    ],
+    "passed_tests": 224,
+    "aftercare_tests": 60,
+    "local_fixture_only": true,
+    "real_model_quality_verified": false,
+    "pgvector_runtime_verified": false,
+    "new_migrations": [
+      "0006_order_aftercare",
+      "0007_aftercare_pgvector",
+      "0008_aftercare_specialists"
+    ],
+    "validation": "outputs/local-oscar-shop/eval/evidence/push-acceptance.json"
   }
 }

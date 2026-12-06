@@ -1,0 +1,11 @@
+{
+  "transport": "actual stdio subprocess",
+  "discovered_tools": [
+    "get_order_summary",
+    "get_shipment_status",
+    "search_policy",
+    "preview_return"
+  ],
+  "structured_result": true,
+  "authentication": "existing server Django session, credential not logged"
+}

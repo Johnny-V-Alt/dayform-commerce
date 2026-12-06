@@ -1,5 +1,9 @@
 # Third-party checkout components
 
+## Order and aftercare Agent (2026-12-05)
+
+New project-specific adapters reuse the existing Django/Oscar order, shipment, return and transactional email implementations. PraisonAI Agents 1.8.5 (MIT), LiteLLM 1.105.7, OpenAI Python 2.54.0 and official MCP Python SDK 1.30.0 are installed dependencies; no upstream functional source file was copied. PostgreSQL/pgvector is the sole optional vector store. Original notices and licenses remain in place. See AFTERCARE_DESIGN.md for actual integration and verification boundaries. ask-matt/codebase-design were local design workflows, not runtime dependencies or remote reviewers.
+
 ## PayPal staging phase (2026-11-25)
 
 Existing Oscar, official PayPal Server SDK, Post Office, PostgreSQL, Waitress, Traefik and NGINX implementations are reused as listed in `STAGING_REUSE.md`. No new upstream functional source file is copied. The added official cloudflared 2026.11.2 binary is verified against the publisher SHA256; its Apache-2.0 license is retained in `licenses/cloudflared-2026.11.2.txt`. The binary is private runtime state, excluded from source/Docker context. Its version was checked; no public tunnel was started in this phase.

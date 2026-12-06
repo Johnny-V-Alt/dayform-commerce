@@ -142,6 +142,47 @@ class ProductAgentTests(IsolatedStoreTestCase):
         self.assertEqual(len(FixtureHandler.events), 15)
         self.assertTrue(all(e["key_matches"] and e["path"] in ("/v1/chat/completions", "/v1/responses") for e in FixtureHandler.events))
 
+    # Value: protects=worker retries are counted atomically despite a stale candidate;
+    # fails_when=claim overwrites a newer attempts counter; why_new=serial retry test has no interleaving;
+    # seam=none; no_claim=live multi-process database scheduling (forced interleaving).
+    def test_stale_queue_candidate_cannot_reset_attempt_count(self):
+        from django.db.models.query import QuerySet
+        run = self.make_run()
+        first = QuerySet.first
+        interleaved = []
+        def select(queryset):
+            candidate = first(queryset)
+            if queryset.model is ProductAgentRun and candidate and not interleaved:
+                interleaved.append(True)
+                ProductAgentRun.objects.filter(pk=run.pk).update(attempts=2)
+            return candidate
+        with patch.object(QuerySet, 'first', new=select), patch.object(service, 'praison_call', side_effect=fixture_call):
+            service.run_one()
+        run.refresh_from_db()
+        self.assertEqual(run.attempts, 3)
+        self.assertEqual(run.status, 'review')
+
+    # Value: protects=a stale worker cannot adopt a successor's lease or spend its budget;
+    # fails_when=post-claim reload uses only the task id; why_new=lease-loss tests start after reload;
+    # seam=none; no_claim=live concurrent worker timing (forced interleaving).
+    def test_claim_reload_cannot_adopt_successor_lease(self):
+        from django.db.models.query import QuerySet
+        run = self.make_run()
+        update = QuerySet.update
+        successor = uuid.uuid4()
+        def claim(queryset, **values):
+            changed = update(queryset, **values)
+            if queryset.model is ProductAgentRun and values.get('status') == 'running' and 'attempts' in values:
+                update(ProductAgentRun.objects.filter(pk=run.pk), lease=successor)
+            return changed
+        with patch.object(QuerySet, 'update', new=claim), patch.object(service, 'praison_call', side_effect=fixture_call) as model:
+            service.run_one()
+        run.refresh_from_db()
+        self.assertEqual(run.lease, successor)
+        self.assertEqual(run.status, 'running')
+        self.assertEqual(run.calls, [])
+        self.assertFalse(model.called)
+
     def test_review_edit_persist_apply_and_no_second_application(self):
         run = self.complete()
         path = f"/dashboard/product-agents/{run.pk}/"

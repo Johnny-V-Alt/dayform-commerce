@@ -1,0 +1,14 @@
+{
+  "session_id": "3482d0b3-07ca-409d-8cbb-ecc4ad6cf5ff",
+  "return_id": "4227571b-f8b2-4d72-b407-924f7c5000e9",
+  "task_status": "completed",
+  "return_count": 1,
+  "available_return_quantity": 1,
+  "return_notification_count": 1,
+  "refund_count": 0,
+  "replayed_confirmation_http_status": 302,
+  "protocol_fixture_only": true,
+  "browser_confirmation_completed": true,
+  "web_restarted_while_waiting": true,
+  "data_checked_in_new_process": true
+}

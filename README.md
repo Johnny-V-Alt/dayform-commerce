@@ -1,5 +1,11 @@
 # DAYFORM Commerce
 
+## 电商订单与售后 Agent（功能分支）
+
+`feature/order-aftercare-agent` 在本地商品内容试点 `58d8987` 上增加三个独立 PraisonAI Agent 的订单/包裹查询、政策检索、人工确认退货、持久恢复和只读 MCP。使用现有 Oscar 订单与退货服务；真实模型与 pgvector 联调仍需外部配置，不把模拟协议测试当成真实模型评测。
+
+Windows 隔离安装：`./aftercare.ps1 -Action Setup`，Web：`./aftercare.ps1 -Action Web`，worker：`./aftercare.ps1 -Action Worker`。端口 8006。说明与实际证据：[使用及演示](outputs/local-oscar-shop/AFTERCARE_GUIDE.md)、[多 Agent 契约](outputs/local-oscar-shop/AFTERCARE_MULTIAGENT.md)、[ask-matt 设计比较](outputs/local-oscar-shop/AFTERCARE_DESIGN.md)、[验收边界](outputs/local-oscar-shop/AFTERCARE_ACCEPTANCE.md)。本分支包含商品内容试点及订单售后功能源码；下方原 Windows 交付说明仍保留，D 盘旧交付 ZIP 未更新。
+
 基于 Django / django-oscar 的本地网页商城，Windows 完整源码与演示交付版（2026-11-26）。
 
 ## 快速开始
