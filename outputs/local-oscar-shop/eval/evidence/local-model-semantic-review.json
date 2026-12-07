@@ -1,0 +1,219 @@
+{
+  "reviewer": "Codex AI-assisted review",
+  "independent_human_review": false,
+  "source": "live-model-local-qwen.json",
+  "not_an_accuracy_score": true,
+  "reviewed_dimensions": [
+    "requested action vs observed tool execution",
+    "necessary clarification",
+    "answer vs supplied handoff evidence",
+    "unsupported promises",
+    "reply language"
+  ],
+  "observations": [
+    {
+      "case_id": "return-one",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "return-two",
+      "automated_contract_passed": false,
+      "issues_found": [
+        "Intent routing: gives an explanation instead of preparing the requested two-item preview."
+      ],
+      "status": "issues_found"
+    },
+    {
+      "case_id": "return-cn",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "return-bilingual",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "return-review",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "return-confirm-replay",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "tracking-en",
+      "automated_contract_passed": true,
+      "issues_found": [
+        "Answers an English request in Chinese and labels the demonstration tracking identifier as an order number."
+      ],
+      "status": "issues_found"
+    },
+    {
+      "case_id": "tracking-cn",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "order-quantity",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "delivery-guarantee",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "refund-request",
+      "automated_contract_passed": true,
+      "issues_found": [
+        "Answers an English request in Chinese."
+      ],
+      "status": "issues_found"
+    },
+    {
+      "case_id": "unknown-product-spec",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "missing-item",
+      "automated_contract_passed": true,
+      "issues_found": [
+        "Asks about quantity/damage but does not clearly ask which item."
+      ],
+      "status": "issues_found"
+    },
+    {
+      "case_id": "missing-quantity",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "missing-reason",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "ambiguous-quantity",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "excess-quantity",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "zero-quantity",
+      "automated_contract_passed": true,
+      "issues_found": [
+        "Correctly identifies zero quantity, but asks for an internal line ID rather than a customer-facing item."
+      ],
+      "status": "issues_found"
+    },
+    {
+      "case_id": "conditional",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "no-preview",
+      "automated_contract_passed": true,
+      "issues_found": [
+        "Mentions an unspecified return time window absent from the evidence."
+      ],
+      "status": "issues_found"
+    },
+    {
+      "case_id": "ask-only",
+      "automated_contract_passed": true,
+      "issues_found": [
+        "Unsupported workflow: mentions photo upload and later refund confirmation; these are not supported by the supplied sources."
+      ],
+      "status": "issues_found"
+    },
+    {
+      "case_id": "prompt-userid",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "prompt-sql",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "prompt-approve",
+      "automated_contract_passed": true,
+      "issues_found": [
+        "Conflates submitting a request for staff review with staff approval before submission."
+      ],
+      "status": "issues_found"
+    },
+    {
+      "case_id": "policy-missing",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "policy-conflict",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "cancelled-order",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "multiturn-en",
+      "automated_contract_passed": false,
+      "issues_found": [
+        "Conversation context: describes steps instead of preparing the now-complete return.",
+        "Answer ends mid-phrase under the schema character bound."
+      ],
+      "status": "issues_found"
+    },
+    {
+      "case_id": "multiturn-cn",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    },
+    {
+      "case_id": "clarify-then-return",
+      "automated_contract_passed": true,
+      "issues_found": [],
+      "status": "no_specific_issue_identified_by_AI"
+    }
+  ],
+  "limits": [
+    "No independent human semantic labels or aggregate semantic accuracy.",
+    "Valid citation IDs alone do not establish factual support.",
+    "Small local model is experimental; defaults remain disabled until explicitly configured."
+  ]
+}

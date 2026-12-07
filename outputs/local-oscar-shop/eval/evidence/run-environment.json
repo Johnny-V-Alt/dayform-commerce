@@ -1,0 +1,45 @@
+{
+  "recorded_date": "2026-12-07 Asia/Shanghai",
+  "synthetic_data_only": true,
+  "llm": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "provider": "local Ollama OpenAI-compatible endpoint",
+    "temperature": 0,
+    "json_schema_decoding": true,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU 8GB"
+  },
+  "retrieval_models": [
+    {
+      "name": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "weight_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+      "device": "cpu",
+      "threads": 2
+    },
+    {
+      "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+      "weight_sha256": "5daeca2481a76b5976a2bdc32f0a78532b6716da4f8cd3ff59460ef8d2f359b4",
+      "device": "cpu",
+      "threads": 2
+    }
+  ],
+  "embedding_dimensions": 384,
+  "embedding_prefixes": [
+    "query: ",
+    "passage: "
+  ],
+  "praisonaiagents": "1.8.5",
+  "real_sdk_agents": 3,
+  "native_sdk_function_calling": false,
+  "provider_api_spend_usd": 0,
+  "cloud_provider_verified": false,
+  "billing_verified": false,
+  "unmeasured_costs": [
+    "local hardware",
+    "electricity"
+  ],
+  "evaluation_design": "self-authored development acceptance; no independent holdout",
+  "model_protocol": "optional constrained JSON; Django validates all decisions and owns tool execution"
+}

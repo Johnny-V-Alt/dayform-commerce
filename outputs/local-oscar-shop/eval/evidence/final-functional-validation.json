@@ -1,0 +1,29 @@
+{
+  "source_code_commit": "8ca43e3e38ea0041a9b7b9e8d8e794604fedf404",
+  "date": "2026-12-07 Asia/Shanghai",
+  "native_regression": {
+    "total": 242,
+    "passed": 238,
+    "skipped_pg": 4,
+    "failed": 0
+  },
+  "actual_pg_tests": {
+    "passed": 4,
+    "failed": 0,
+    "runtime_seconds": 2.016
+  },
+  "bounded_smoke": {
+    "sdk_success_tests": 1,
+    "boundary_tests": 5,
+    "passed_tests": 6,
+    "budget_seconds": 300,
+    "pg_launcher_empty_observation": "not_passed",
+    "pg_exploratory_replay": "deadline_timeout"
+  },
+  "pg_explicit_verification_after_smoke": "4/4 passed; timed-out capture remains incomplete",
+  "machine_qa_materialization": "refused incomplete capture; retained manual report and raw receipts privately",
+  "limits": [
+    "Protocol fixtures are not model quality evidence.",
+    "Two-thread PG regression is not production load testing."
+  ]
+}
