@@ -1,3 +1,5 @@
+> 本文件记录原 2026-11-26 交付包的历史验收。当前分支另增加商品内容 Agent 试点；最终 162 项测试通过，5 个商品通过真实 SDK + 本机接口夹具验证，独立进程确认任务和草稿保留。真实 New API、真实模型内容质量及账单尚未验收；新增依赖不包含在原离线 wheelhouse 中。详见 outputs/local-oscar-shop/AGENT_PILOT.md。本分支订单与售后 Agent 的当前验收另见 [AFTERCARE_ACCEPTANCE.md](outputs/local-oscar-shop/AFTERCARE_ACCEPTANCE.md)。
+
 # Windows 交付包验证
 
 验证日期：2026-11-26，Asia/Shanghai。

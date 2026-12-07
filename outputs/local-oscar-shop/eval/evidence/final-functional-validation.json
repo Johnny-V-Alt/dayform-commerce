@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-08 Asia/Shanghai",
+  "native_regression": {
+    "total": 245,
+    "passed": 241,
+    "skipped_pg": 4,
+    "failed": 0
+  },
+  "actual_pg_tests": {
+    "passed": 4,
+    "failed": 0,
+    "runtime_seconds": 2.016
+  },
+  "bounded_smoke": {
+    "sdk_success_tests": 1,
+    "boundary_tests": 5,
+    "passed_tests": 6,
+    "budget_seconds": 300,
+    "pg_launcher_empty_observation": "not_passed",
+    "pg_exploratory_replay": "deadline_timeout"
+  },
+  "pg_explicit_verification_after_smoke": "4/4 passed; timed-out capture remains incomplete",
+  "machine_qa_materialization": "refused incomplete capture; retained manual report and raw receipts privately",
+  "limits": [
+    "Protocol fixtures are not model quality evidence.",
+    "Two-thread PG regression is not production load testing."
+  ],
+  "workflow": "Owner explicitly ended gstack after its STOP; four findings repaired and verified by normal workflow.",
+  "repaired_source_sha256": {
+    "shop/settings.py": "8eeefa0fa8ba13a0841d24dd379e6f6abd401e601e250c8fb74414873827d07f",
+    "store/aftercare_agent.py": "05d90673be79a33a8ec9208de09c15eb5de5bd722875d992f5c3549ea98d6239",
+    "store/aftercare_evaluation.py": "db02528e0beef190adbda29ac1f73c5877e27fff98b9d2f173480b7dc6c987d4",
+    "store/management/commands/seed_aftercare_demo.py": "e1a1183e979dd1f7ece5bfaa7124ea7ebcfc8e179b9fdbf8969e6bc3ce45a104"
+  }
+}

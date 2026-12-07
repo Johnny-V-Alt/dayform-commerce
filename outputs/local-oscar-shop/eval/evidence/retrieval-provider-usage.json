@@ -1,0 +1,911 @@
+{
+  "records": [
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 49,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 348.912
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 45,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 61.569
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 39,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 53.196
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 43,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 58.148
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 43,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 58.438
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 40,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 52.434
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 36,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 42.912
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 37,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 45.942
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 38,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 55.127
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 37,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 51.821
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 36,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 55.083
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 37,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 51.716
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 36,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 48.916
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 33,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 48.007
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 49,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 56.743
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 32,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 47.938
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 39,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 48.733
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 84,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 54.308
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 56,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 47.364
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 39,
+      "items": 1,
+      "purpose": "passage",
+      "elapsed_ms": 42.021
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 20,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 35.24
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 18,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 43.253
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 40.097
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 41.693
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 33.661
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 18,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 35.1
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 39.369
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 14,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 37.07
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 13,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 31.042
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 15,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 31.857
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 14,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 34.839
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 22,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 35.728
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 13,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 36.154
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 16,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 36.704
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 16,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 39.314
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 20,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 44.321
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 18,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 42.091
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 18,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 41.74
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 43.899
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 23,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 45.839
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 15,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 41.587
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 23,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 44.712
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 15,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 39.698
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 24,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 45.996
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 20,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 45.936
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 18,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 41.007
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 41.929
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 39.743
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 39.828
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 18,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 49.769
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 39.094
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 14,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 36.187
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 13,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 33.26
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 15,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 40.079
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 14,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 35.884
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 22,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 41.841
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 13,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 33.39
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 16,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 39.779
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 16,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 40.861
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 20,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 41.083
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 18,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 31.957
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 18,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 35.663
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 44.561
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 23,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 46.433
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 15,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 33.491
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 23,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 43.037
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 15,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 35.948
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 24,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 45.919
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 20,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 46.599
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 684,
+      "items": 12,
+      "elapsed_ms": 728.712
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 18,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 39.779
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 664,
+      "items": 12,
+      "elapsed_ms": 561.164
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 36.569
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 634,
+      "items": 12,
+      "elapsed_ms": 511.847
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 44.557
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 685,
+      "items": 12,
+      "elapsed_ms": 580.321
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 41.638
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 671,
+      "items": 12,
+      "elapsed_ms": 515.771
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 18,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 40.767
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 655,
+      "items": 12,
+      "elapsed_ms": 589.49
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 37.669
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 664,
+      "items": 12,
+      "elapsed_ms": 499.082
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 14,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 34.283
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 617,
+      "items": 12,
+      "elapsed_ms": 427.161
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 13,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 35.458
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 622,
+      "items": 12,
+      "elapsed_ms": 469.568
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 15,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 33.798
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 631,
+      "items": 12,
+      "elapsed_ms": 449.286
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 14,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 40.409
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 611,
+      "items": 12,
+      "elapsed_ms": 479.08
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 22,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 37.02
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 710,
+      "items": 12,
+      "elapsed_ms": 547.98
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 13,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 35.151
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 619,
+      "items": 12,
+      "elapsed_ms": 498.242
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 16,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 38.547
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 643,
+      "items": 12,
+      "elapsed_ms": 559.575
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 16,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 35.66
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 613,
+      "items": 12,
+      "elapsed_ms": 457.505
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 20,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 41.032
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 662,
+      "items": 12,
+      "elapsed_ms": 487.849
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 18,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 36.052
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 670,
+      "items": 12,
+      "elapsed_ms": 489.886
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 18,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 40.262
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 687,
+      "items": 12,
+      "elapsed_ms": 516.101
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 17,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 39.958
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 611,
+      "items": 12,
+      "elapsed_ms": 448.114
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 23,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 45.281
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 725,
+      "items": 12,
+      "elapsed_ms": 648.449
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 15,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 43.106
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 618,
+      "items": 12,
+      "elapsed_ms": 521.369
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 23,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 38.375
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 746,
+      "items": 12,
+      "elapsed_ms": 613.286
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 15,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 40.445
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 647,
+      "items": 12,
+      "elapsed_ms": 471.35
+    },
+    {
+      "kind": "embedding",
+      "model": "intfloat/multilingual-e5-small",
+      "input_tokens": 24,
+      "items": 1,
+      "purpose": "query",
+      "elapsed_ms": 38.314
+    },
+    {
+      "kind": "rerank",
+      "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "input_tokens": 741,
+      "items": 12,
+      "elapsed_ms": 591.168
+    }
+  ],
+  "includes_indexing": true,
+  "contains_inputs": false,
+  "billing_verified": false
+}

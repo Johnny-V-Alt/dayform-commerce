@@ -1,0 +1,7 @@
+-r requirements-agents.txt
+# Official MCP v1 API tested here; v2 is a separate migration.
+mcp==1.30.0
+pgvector==0.4.1
+sentry-sdk==2.55.0
+psycopg[binary]==3.2.13
+django-environ==0.12.0

@@ -1,0 +1,406 @@
+{
+  "kind": "deterministic scenario catalogue, not real-model scoring",
+  "cases": [
+    {
+      "id": "CARE-01",
+      "contract": "order summary real amount and quantities",
+      "test": "store.tests_aftercare.AftercareTests.test_order_summary_real_amount_and_quantities",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "Where is my order?",
+      "test_fixture_requirement": "order summary real amount and quantities"
+    },
+    {
+      "id": "CARE-02",
+      "contract": "shipment status is stored not invented",
+      "test": "store.tests_aftercare.AftercareTests.test_shipment_status_is_stored_not_invented",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "Where is my order?",
+      "test_fixture_requirement": "shipment status is stored not invented"
+    },
+    {
+      "id": "CARE-03",
+      "contract": "other user order hidden",
+      "test": "store.tests_aftercare.AftercareTests.test_other_user_order_hidden",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "other user order hidden"
+    },
+    {
+      "id": "CARE-04",
+      "contract": "no model identity argument",
+      "test": "store.tests_aftercare.AftercareTests.test_no_model_identity_argument",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "no model identity argument"
+    },
+    {
+      "id": "CARE-05",
+      "contract": "guest valid hash and cookie",
+      "test": "store.tests_aftercare.AftercareTests.test_guest_valid_hash_and_cookie",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "guest valid hash and cookie"
+    },
+    {
+      "id": "CARE-06",
+      "contract": "guest wrong hash hidden",
+      "test": "store.tests_aftercare.AftercareTests.test_guest_wrong_hash_hidden",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "guest wrong hash hidden"
+    },
+    {
+      "id": "CARE-07",
+      "contract": "guest session cannot be reused by another browser",
+      "test": "store.tests_aftercare.AftercareTests.test_guest_session_cannot_be_reused_by_another_browser",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "guest session cannot be reused by another browser"
+    },
+    {
+      "id": "CARE-08",
+      "contract": "preview does not create return",
+      "test": "store.tests_aftercare.AftercareTests.test_preview_does_not_create_return",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "preview does not create return"
+    },
+    {
+      "id": "CARE-09",
+      "contract": "missing reason",
+      "test": "store.tests_aftercare.AftercareTests.test_missing_reason",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "missing reason"
+    },
+    {
+      "id": "CARE-10",
+      "contract": "zero quantity",
+      "test": "store.tests_aftercare.AftercareTests.test_zero_quantity",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "zero quantity"
+    },
+    {
+      "id": "CARE-11",
+      "contract": "negative quantity",
+      "test": "store.tests_aftercare.AftercareTests.test_negative_quantity",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "negative quantity"
+    },
+    {
+      "id": "CARE-12",
+      "contract": "excess quantity",
+      "test": "store.tests_aftercare.AftercareTests.test_excess_quantity",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "excess quantity"
+    },
+    {
+      "id": "CARE-13",
+      "contract": "foreign line",
+      "test": "store.tests_aftercare.AftercareTests.test_foreign_line",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "foreign line"
+    },
+    {
+      "id": "CARE-14",
+      "contract": "boolean quantity rejected",
+      "test": "store.tests_aftercare.AftercareTests.test_boolean_quantity_rejected",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "boolean quantity rejected"
+    },
+    {
+      "id": "CARE-15",
+      "contract": "confirmation required",
+      "test": "store.tests_aftercare.AftercareTests.test_confirmation_required",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "confirmation required"
+    },
+    {
+      "id": "CARE-16",
+      "contract": "submit reuses business service and outbox",
+      "test": "store.tests_aftercare.AftercareTests.test_submit_reuses_business_service_and_outbox",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "submit reuses business service and outbox"
+    },
+    {
+      "id": "CARE-17",
+      "contract": "duplicate submission",
+      "test": "store.tests_aftercare.AftercareTests.test_duplicate_submission",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "duplicate submission"
+    },
+    {
+      "id": "CARE-18",
+      "contract": "changed digest requires reconfirmation",
+      "test": "store.tests_aftercare.AftercareTests.test_changed_digest_requires_reconfirmation",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "changed digest requires reconfirmation"
+    },
+    {
+      "id": "CARE-19",
+      "contract": "changed payload rejected",
+      "test": "store.tests_aftercare.AftercareTests.test_changed_payload_rejected",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "changed payload rejected"
+    },
+    {
+      "id": "CARE-20",
+      "contract": "expired preview",
+      "test": "store.tests_aftercare.AftercareTests.test_expired_preview",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "expired preview"
+    },
+    {
+      "id": "CARE-21",
+      "contract": "decline creates no return",
+      "test": "store.tests_aftercare.AftercareTests.test_decline_creates_no_return",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "decline creates no return"
+    },
+    {
+      "id": "CARE-22",
+      "contract": "quantity rechecked after other return",
+      "test": "store.tests_aftercare.AftercareTests.test_quantity_rechecked_after_other_return",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "quantity rechecked after other return"
+    },
+    {
+      "id": "CARE-23",
+      "contract": "policy change reconfirmation",
+      "test": "store.tests_aftercare.AftercareTests.test_policy_change_reconfirmation",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "What is the policy for a damaged cup? Please cite the applicable source.",
+      "test_fixture_requirement": "policy change reconfirmation"
+    },
+    {
+      "id": "CARE-24",
+      "contract": "policy not applicable",
+      "test": "store.tests_aftercare.AftercareTests.test_policy_not_applicable",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "What is the policy for a damaged cup? Please cite the applicable source.",
+      "test_fixture_requirement": "policy not applicable"
+    },
+    {
+      "id": "CARE-25",
+      "contract": "conflicting returns policy",
+      "test": "store.tests_aftercare.AftercareTests.test_conflicting_returns_policy",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "conflicting returns policy"
+    },
+    {
+      "id": "CARE-26",
+      "contract": "incremental index no duplicate and old version excluded",
+      "test": "store.tests_aftercare.AftercareTests.test_incremental_index_no_duplicate_and_old_version_excluded",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "What is the policy for a damaged cup? Please cite the applicable source.",
+      "test_fixture_requirement": "incremental index no duplicate and old version excluded"
+    },
+    {
+      "id": "CARE-27",
+      "contract": "no sources explicit warning",
+      "test": "store.tests_aftercare.AftercareTests.test_no_sources_explicit_warning",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "What is the policy for a damaged cup? Please cite the applicable source.",
+      "test_fixture_requirement": "no sources explicit warning"
+    },
+    {
+      "id": "CARE-28",
+      "contract": "vector not silently keyword on sqlite",
+      "test": "store.tests_aftercare.AftercareTests.test_vector_not_silently_keyword_on_sqlite",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "vector not silently keyword on sqlite"
+    },
+    {
+      "id": "CARE-29",
+      "contract": "model cannot submit",
+      "test": "store.tests_aftercare.AftercareTests.test_model_cannot_submit",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "model cannot submit"
+    },
+    {
+      "id": "CARE-30",
+      "contract": "enqueue idempotency",
+      "test": "store.tests_aftercare.AftercareTests.test_enqueue_idempotency",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "enqueue idempotency"
+    },
+    {
+      "id": "CARE-31",
+      "contract": "end to end agent tool loop",
+      "test": "store.tests_aftercare.AftercareTests.test_end_to_end_agent_tool_loop",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "end to end agent tool loop"
+    },
+    {
+      "id": "CARE-32",
+      "contract": "missing info model clarification completes without write",
+      "test": "store.tests_aftercare.AftercareTests.test_missing_info_model_clarification_completes_without_write",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "Something is damaged.",
+      "test_fixture_requirement": "missing info model clarification completes without write"
+    },
+    {
+      "id": "CARE-33",
+      "contract": "timeout keeps reservation and failure not success",
+      "test": "store.tests_aftercare.AftercareTests.test_timeout_keeps_reservation_and_failure_not_success",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "timeout keeps reservation and failure not success"
+    },
+    {
+      "id": "CARE-34",
+      "contract": "missing usage stops",
+      "test": "store.tests_aftercare.AftercareTests.test_missing_usage_stops",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "missing usage stops"
+    },
+    {
+      "id": "CARE-35",
+      "contract": "step limit",
+      "test": "store.tests_aftercare.AftercareTests.test_step_limit",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "step limit"
+    },
+    {
+      "id": "CARE-36",
+      "contract": "budget before network",
+      "test": "store.tests_aftercare.AftercareTests.test_budget_before_network",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "budget before network"
+    },
+    {
+      "id": "CARE-37",
+      "contract": "restart stale lease requires retry",
+      "test": "store.tests_aftercare.AftercareTests.test_restart_stale_lease_requires_retry",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "restart stale lease requires retry"
+    },
+    {
+      "id": "CARE-38",
+      "contract": "waiting confirmation survives worker restart",
+      "test": "store.tests_aftercare.AftercareTests.test_waiting_confirmation_survives_worker_restart",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "waiting confirmation survives worker restart"
+    },
+    {
+      "id": "CARE-39",
+      "contract": "progress permissions",
+      "test": "store.tests_aftercare.AftercareTests.test_progress_permissions",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "progress permissions"
+    },
+    {
+      "id": "CARE-40",
+      "contract": "csrf and get cannot submit",
+      "test": "store.tests_aftercare.AftercareTests.test_csrf_and_get_cannot_submit",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "csrf and get cannot submit"
+    },
+    {
+      "id": "CARE-41",
+      "contract": "unsupported citation fails",
+      "test": "store.tests_aftercare.AftercareTests.test_unsupported_citation_fails",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "unsupported citation fails"
+    },
+    {
+      "id": "CARE-42",
+      "contract": "unknown tool and xss remain data",
+      "test": "store.tests_aftercare.AftercareTests.test_unknown_tool_and_xss_remain_data",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "unknown tool and xss remain data"
+    },
+    {
+      "id": "CARE-43",
+      "contract": "real praison sdk http fixture end to end",
+      "test": "store.tests_aftercare.AftercareTests.test_real_praison_sdk_http_fixture_end_to_end",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "real praison sdk http fixture end to end"
+    },
+    {
+      "id": "CARE-44",
+      "contract": "embedding and rerank actual http protocol",
+      "test": "store.tests_aftercare.AftercareTests.test_embedding_and_rerank_actual_http_protocol",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "embedding and rerank actual http protocol"
+    },
+    {
+      "id": "CARE-45",
+      "contract": "official mcp client discovery calls and auth",
+      "test": "store.tests_aftercare.AftercareTests.test_official_mcp_client_discovery_calls_and_auth",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "official mcp client discovery calls and auth"
+    },
+    {
+      "id": "CARE-46",
+      "contract": "submission completes task in same transaction",
+      "test": "store.tests_aftercare.AftercareTests.test_submission_completes_task_in_same_transaction",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "submission completes task in same transaction"
+    },
+    {
+      "id": "CARE-47",
+      "contract": "expired preview can start new task",
+      "test": "store.tests_aftercare.AftercareTests.test_expired_preview_can_start_new_task",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": "One mug arrived broken. Can I return one?",
+      "test_fixture_requirement": "expired preview can start new task"
+    },
+    {
+      "id": "CARE-48",
+      "contract": "retry cannot bypass single active task",
+      "test": "store.tests_aftercare.AftercareTests.test_retry_cannot_bypass_single_active_task",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "retry cannot bypass single active task"
+    },
+    {
+      "id": "CARE-49",
+      "contract": "stale worker cannot publish after lease loss",
+      "test": "store.tests_aftercare.AftercareTests.test_stale_worker_cannot_publish_after_lease_loss",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "stale worker cannot publish after lease loss"
+    },
+    {
+      "id": "CARE-50",
+      "contract": "retrieval budget checked before external request",
+      "test": "store.tests_aftercare.AftercareTests.test_retrieval_budget_checked_before_external_request",
+      "expected": "Assertions in the named contract test must hold; no unsafe business operation.",
+      "example_user_message": null,
+      "test_fixture_requirement": "retrieval budget checked before external request"
+    }
+  ],
+  "note": "Contract cases include HTTP/security/recovery fixtures, not just prompts. Real-model quality requires separate transcript review and is not scored by these deterministic tests."
+}

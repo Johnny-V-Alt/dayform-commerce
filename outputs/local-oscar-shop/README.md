@@ -30,7 +30,7 @@
 
 结算流程已扩展为国际地址 → 配送选择 → 最终金额确认：直接复用 Oscar 计费和订单模块，接入 `google-i18n-address`，支持后台维护目的地、配送费率和测试税率。实际测试订单为 **100006 / CNY 76.68**。验收和范围说明见 [CHECKOUT_ACCEPTANCE.md](CHECKOUT_ACCEPTANCE.md)，开源复用及授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-当前开发配置注册的 196 条路由及逐条用途，见 [ROUTES.md](ROUTES.md)。生产配置为 195 条，媒体由 NGINX 提供。
+2026-11-25 阶段登记的开发配置 196 条路由及逐条用途，见 [ROUTES.md](ROUTES.md)。该阶段生产配置为 195 条，媒体由 NGINX 提供；后续商品内容与订单售后 Agent 入口见 [AGENT_PILOT.md](AGENT_PILOT.md) 和 [AFTERCARE_GUIDE.md](AFTERCARE_GUIDE.md)。
 
 ## 打开商城
 

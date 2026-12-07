@@ -1,0 +1,32 @@
+{
+  "baselines": [
+    {
+      "label": "unconstrained",
+      "contract_passed": 2,
+      "total": 30,
+      "archive": "baseline-unconstrained.json.gz",
+      "uncompressed_sha256": "bb2c8e82e30cc071a927786b9bf09f23959a44add72c9fafd65126a198a70930",
+      "note": "Observed development baseline; same cases informed protocol changes, not held-out evaluation."
+    },
+    {
+      "label": "branch-schema",
+      "contract_passed": 10,
+      "total": 30,
+      "archive": "baseline-branch-schema.json.gz",
+      "uncompressed_sha256": "6127806dc97267a79d4d1fd42182957bdf830046784e7f64b834f996891f8d62",
+      "note": "Observed development baseline; same cases informed protocol changes, not held-out evaluation."
+    },
+    {
+      "label": "unbounded-flat",
+      "contract_passed": 8,
+      "total": 30,
+      "archive": "baseline-unbounded-flat.json.gz",
+      "uncompressed_sha256": "b3e137cf145ba5162cebc7e4fb7efe875ef62acca3a15761b476122018484abb",
+      "note": "Observed development baseline; same cases informed protocol changes, not held-out evaluation."
+    }
+  ],
+  "final_contract_passed": 28,
+  "final_total": 30,
+  "gold_labels_unchanged": true,
+  "independent_holdout": false
+}

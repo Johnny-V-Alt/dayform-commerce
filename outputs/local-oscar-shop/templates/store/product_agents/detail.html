@@ -1,0 +1,19 @@
+{% extends "oscar/dashboard/layout.html" %}{% load static %}
+{% block title %}Content task | Dashboard{% endblock %}
+{% block headertext %}Content task{% endblock %}
+{% block dashboard_content %}
+<p><a href="{% url 'product-agents' %}">All content tasks</a> · <a href="{{ run.product.get_absolute_url }}">View product</a></p>
+<h2>{{ run.product.get_title }}</h2><p role="status">Status: <strong>{{ run.status }}</strong>. Attempts: {{ run.attempts }}/3.</p>
+{% if run.review.fixture_only %}<div class="alert alert-warning">LOCAL TEST FIXTURE: this task verified software integration with a controlled local endpoint. It does not demonstrate real model quality and cannot be published.</div>{% endif %}
+<ol>{% for stage in stages %}<li>{{ stage.name }}: {% if stage.done %}Complete{% else %}Not completed{% endif %}</li>{% endfor %}</ol>
+{% if pending %}<p id="agent-task-pending">Processing in the background. This page refreshes while the task is pending. If it stays queued, the worker may be stopped.</p><script src="{% static 'store/js/product-agents.js' %}" defer></script>{% endif %}
+<p>Accounted estimate / reserved USD: {{ cost }} · Task limit: {{ run.budget_usd }} USD. These estimates use configured prices; your provider's bill may differ. Interrupted calls retain their reserved estimate until separately reconciled.</p>
+<details><summary>Model calls and usage</summary><table class="table"><thead><tr><th>Stage</th><th>Model</th><th>State</th><th>Input / output tokens</th><th>Estimated / reserved USD</th></tr></thead><tbody>{% for call in run.calls %}<tr><td>{{ call.stage }}</td><td>{{ call.model }}</td><td>{{ call.state }}</td><td>{{ call.input_tokens|default_if_none:'Unknown' }} / {{ call.output_tokens|default_if_none:'Unknown' }}</td><td>{{ call.estimated_usd|default:call.reserved_usd }}</td></tr>{% empty %}<tr><td colspan="5">No model calls made.</td></tr>{% endfor %}</tbody></table></details>
+<details open><summary>Original source facts</summary><dl>{% for fact in run.snapshot.facts %}<dt>{{ fact.id }}</dt><dd>{{ fact.value|default:'Unknown' }}</dd>{% endfor %}</dl></details>
+{% if run.steps.facts.missing %}<div class="alert alert-warning">Missing information (not invented): {{ run.steps.facts.missing|join:', ' }}</div>{% endif %}
+{% if run.review %}<div class="alert alert-info">Automatic check: {% if run.review.approved %}No issues reported{% else %}Needs attention{% endif %}. This check does not replace your review.<ul>{% for issue in run.review.issues %}<li>{{ issue }}</li>{% endfor %}</ul></div>{% endif %}
+{% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+{% if run.status == 'failed' %}<div class="alert alert-danger">Task stopped: {{ run.error_code }}. Completed stages are retained. A retry can incur additional model charges.</div>{% if run.attempts < 3 %}<form method="post">{% csrf_token %}<button name="action" value="retry" class="btn btn-secondary">Retry unfinished stages</button></form>{% endif %}{% endif %}
+{% if run.status == 'review' %}<h3>Review and edit</h3><p>Save draft keeps the product unchanged. Apply updates this product's title and description; prices, stock and specifications are unchanged. Check the original facts, missing details and any warnings before applying.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button name="action" value="save" class="btn btn-secondary">Save draft</button> <button name="action" value="apply" class="btn btn-primary"{% if run.review.fixture_only %} disabled{% endif %}>Apply reviewed copy to product</button></form>{% endif %}
+{% if run.status == 'applied' %}<div class="alert alert-success">Reviewed copy was applied. This task cannot be applied again.</div>{% endif %}
+{% endblock %}

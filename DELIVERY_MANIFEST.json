@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-26",
+  "version": "2026-12-06-aftercare-agent",
   "target": "Windows x64 / Python 3.11 x64",
   "catalogue": {
     "models": [
@@ -37,5 +37,50 @@
     "original_data_preserved": true,
     "recipient_machine_tested": false,
     "offline_package_install": true
+  },
+  "agent_pilot": {
+    "branch": "feature/praisonai-product-pilot",
+    "django_tests_final": 162,
+    "five_product_sdk_fixture_calls": 15,
+    "restart_tasks_retained": 5,
+    "real_model_verified": false,
+    "new_api_billing_verified": false,
+    "agent_dependencies_in_offline_wheelhouse": false,
+    "framework": "praisonaiagents[llm]==1.8.5",
+    "instructions": "outputs/local-oscar-shop/AGENT_PILOT.md"
+  },
+  "aftercare_agent": {
+    "branch": "feature/order-aftercare-agent",
+    "base_commit": "58d8987",
+    "source_distribution": "feature branch; runtime data and credentials excluded",
+    "agents": [
+      "Order_query_agent",
+      "Policy_retrieval_agent",
+      "Aftercare_coordinator_agent"
+    ],
+    "passed_tests": 241,
+    "aftercare_tests": 59,
+    "local_fixture_only": false,
+    "real_model_quality_verified": false,
+    "pgvector_runtime_verified": true,
+    "new_migrations": [
+      "0006_order_aftercare",
+      "0007_aftercare_pgvector",
+      "0008_aftercare_specialists"
+    ],
+    "validation": "outputs/local-oscar-shop/eval/evidence/evaluation-harness-acceptance.json",
+    "skipped_pg_tests": 4,
+    "total_tests": 245,
+    "real_model_evaluated": true,
+    "live_contract": {
+      "passed": 28,
+      "total": 30,
+      "not_semantic_accuracy": true
+    },
+    "evaluation_guide": "outputs/local-oscar-shop/AFTERCARE_EVALUATION.md",
+    "evaluation_date": "2026-12-07",
+    "video": "outputs/local-oscar-shop/eval/evidence/aftercare-live-demo.webm",
+    "release_validation_date": "2026-12-08",
+    "release_workflow": "owner-authorized normal repair/test/review; gstack STOP retained"
   }
 }

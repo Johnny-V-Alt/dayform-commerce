@@ -4,6 +4,33 @@ import uuid
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
+from .aftercare_models import CareSession, CareMessage, CareTask, CareEvent, CareCall, CareApproval, CareDocument  # noqa: F401
+
+
+class ProductAgentRun(models.Model):
+    """Durable, staff-owned three-stage draft; no automatic publishing."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    request_key = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    product = models.ForeignKey("catalogue.Product", on_delete=models.PROTECT)
+    owner = models.ForeignKey("auth.User", on_delete=models.PROTECT)
+    status = models.CharField(max_length=16, default="queued", choices=[(s, s) for s in ("queued", "running", "review", "failed", "applied")])
+    snapshot = models.JSONField(default=dict)
+    steps = models.JSONField(default=dict)
+    calls = models.JSONField(default=list)
+    draft = models.JSONField(default=dict)
+    review = models.JSONField(default=dict)
+    budget_usd = models.DecimalField(max_digits=9, decimal_places=6, default=0.1)
+    attempts = models.PositiveIntegerField(default=0)
+    error_code = models.CharField(max_length=64, blank=True)
+    lease = models.UUIDField(null=True, blank=True)
+    lease_until = models.DateTimeField(null=True, blank=True)
+    revision = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["status", "created_at"], name="agent_queue_idx")]
 
 
 class OrderNotification(models.Model):

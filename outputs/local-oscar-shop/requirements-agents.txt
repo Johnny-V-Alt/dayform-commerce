@@ -1,0 +1,5 @@
+# Optional worker dependencies; install in a separate development environment.
+praisonaiagents[llm]==1.8.5
+# Tested gateway adapter versions; keep API behaviour stable for the pilot.
+litellm==1.105.7
+openai==2.54.0

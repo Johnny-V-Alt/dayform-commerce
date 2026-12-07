@@ -13,6 +13,30 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 load_dotenv(DATA_DIR / "paypal.env", override=False)
 load_dotenv(DATA_DIR / "logistics.env", override=False)
 load_dotenv(DATA_DIR / "email.env", override=False)
+load_dotenv(DATA_DIR / "product-agents.env", override=False)
+load_dotenv(DATA_DIR / "aftercare.env", override=False)
+AFTERCARE = {
+    'structured_decisions': os.environ.get('AFTERCARE_STRUCTURED_DECISIONS','0') == '1',
+    'local_fixture': os.environ.get('AFTERCARE_LOCAL_FIXTURE', '0') == '1',
+    'enabled': os.environ.get('AFTERCARE_ENABLED', '0') == '1',
+    'base_url': os.environ.get('AFTERCARE_BASE_URL', ''),
+    'model': os.environ.get('AFTERCARE_MODEL', ''),
+    'api_key': os.environ.get('AFTERCARE_API_KEY', ''),
+    'input_price': os.environ.get('AFTERCARE_INPUT_PRICE'),
+    'output_price': os.environ.get('AFTERCARE_OUTPUT_PRICE'),
+    'budget': os.environ.get('AFTERCARE_TASK_BUDGET', '0.10'),
+    'strategy': os.environ.get('AFTERCARE_SEARCH', 'keyword'),
+    'embedding_url': os.environ.get('AFTERCARE_EMBEDDING_URL', ''),
+    'embedding_key': os.environ.get('AFTERCARE_EMBEDDING_KEY', ''),
+    'embedding_model': os.environ.get('AFTERCARE_EMBEDDING_MODEL', ''),
+    'embedding_input_price': os.environ.get('AFTERCARE_EMBEDDING_INPUT_PRICE', '0.02'),
+    'dimensions': int(os.environ.get('AFTERCARE_EMBEDDING_DIMENSIONS', '1536')),
+    'rerank': os.environ.get('AFTERCARE_RERANK', '0') == '1',
+    'rerank_url': os.environ.get('AFTERCARE_RERANK_URL', ''),
+    'rerank_key': os.environ.get('AFTERCARE_RERANK_KEY', ''),
+    'rerank_model': os.environ.get('AFTERCARE_RERANK_MODEL', ''),
+    'rerank_request_price': os.environ.get('AFTERCARE_RERANK_REQUEST_PRICE', '0.001'),
+}
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
 if not SECRET_KEY:
     if os.environ.get("DJANGO_SETTINGS_MODULE") == "shop.settings_production":
@@ -196,3 +220,17 @@ from store.dashboard_access import fulfilment_access
 OSCAR_DASHBOARD_NAVIGATION += [{"label": "Fulfilment & returns", "icon": "fas fa-box", "url_name": "fulfilment-dashboard", "access_fn": fulfilment_access}]
 from store.dashboard_access import notifications_access
 OSCAR_DASHBOARD_NAVIGATION += [{"label": "Email notifications", "icon": "fas fa-envelope", "url_name": "email-dashboard", "access_fn": notifications_access}]
+
+# Optional feature: model credentials stay server-side, outside Git.
+PRODUCT_AGENT_CONFIG = {
+    "enabled": os.environ.get("PRODUCT_AGENTS_ENABLED", "0") == "1",
+    "base_url": os.environ.get("PRODUCT_AGENTS_BASE_URL", ""),
+    "agents": {stage: {
+        "model": os.environ.get("PRODUCT_AGENT_" + stage.upper() + "_MODEL", ""),
+        "api_key": os.environ.get("PRODUCT_AGENT_" + stage.upper() + "_KEY", ""),
+        "input_usd_per_million": os.environ.get("PRODUCT_AGENT_" + stage.upper() + "_INPUT_PRICE"),
+        "output_usd_per_million": os.environ.get("PRODUCT_AGENT_" + stage.upper() + "_OUTPUT_PRICE"),
+    } for stage in ("facts", "writer", "checker")},
+}
+from store.dashboard_access import product_agents_access
+OSCAR_DASHBOARD_NAVIGATION += [{"label": "AI product assistant", "icon": "fas fa-robot", "url_name": "product-agents", "access_fn": product_agents_access}]

@@ -1,0 +1,21 @@
+{
+  "kind": "actual PostgreSQL SQL and two-thread concurrency regression",
+  "executed_at": "2026-12-07 Asia/Shanghai",
+  "tests": 4,
+  "passed": 4,
+  "failed": 0,
+  "test_runtime_seconds": 2.016,
+  "pgvector_extension": "0.8.7",
+  "container_image": "pgvector/pgvector:pg16",
+  "image_digest": "sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f",
+  "coverage": [
+    "cosine ordering and inactive filter",
+    "embedding model isolation",
+    "actual SQL RRF",
+    "older indexer cannot reactivate stale product text"
+  ],
+  "limitations": [
+    "Fixed vectors in SQL tests are not semantic quality evidence.",
+    "Two-thread regression is not production load testing."
+  ]
+}

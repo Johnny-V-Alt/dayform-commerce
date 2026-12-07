@@ -1,0 +1,23 @@
+{
+  "recorded_date": "2026-12-07 Asia/Shanghai",
+  "video": "aftercare-live-demo.webm",
+  "video_duration_seconds": 208.88,
+  "video_bytes": 16624586,
+  "model": "qwen2.5:7b",
+  "protocol_fixture": false,
+  "synthetic_business_data": true,
+  "model_preview_observed_at_ms": 60883,
+  "explicit_confirmation_observed_at_ms": 128423,
+  "page_reload_retained_preview": true,
+  "web_process_restart_shown": false,
+  "final_return_request_count": 1,
+  "final_refund_rows": 0,
+  "final_local_notification_rows": 1,
+  "login_recorded": false,
+  "keyframes_visually_reviewed_seconds": [70, 137, 170],
+  "limits": [
+    "Captions explain the observed actions; they are not model responses.",
+    "The final metrics slide is rendered directly from the actual retrieval report.",
+    "This single demonstration is not an independent model quality evaluation."
+  ]
+}

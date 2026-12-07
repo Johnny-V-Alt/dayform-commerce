@@ -1,0 +1,5 @@
+[
+  {"key":"returns","title":"Demo returns review policy","text":"DEMO ONLY: A damaged dispatched item can be submitted for store review, up to the shipped quantity not already claimed. Specify the item, quantity and damage. A request is not approval. Wait for approval and return instructions before posting. No automatic refund or payment is made. Formal production terms are not published; refer production cases to staff.","source":"/store-information/#demo-returns","conditions":{"mode":"demo","kind":"policy"}},
+  {"key":"delivery","title":"Demo delivery information","text":"DEMO ONLY: Parcels and tracking events are test records. Stored carrier or staff updates can lag. No guaranteed arrival date. For an exception or missing update contact staff. No physical parcels are shipped in this demo.","source":"/store-information/#demo-delivery","conditions":{"mode":"demo","kind":"policy"}},
+  {"key":"faq","title":"Demo FAQ","text":"This is a local demonstration store. No real payment or automatic refund. Return requests are reviewed by store staff. Send only fictional data in the demonstration.","source":"/faq/","conditions":{"mode":"demo","kind":"faq"}}
+]
