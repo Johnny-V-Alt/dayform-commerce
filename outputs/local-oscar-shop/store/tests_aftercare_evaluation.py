@@ -87,6 +87,23 @@ class AftercareEvaluationTests(IsolatedStoreTestCase):
                     command.handle()
                 self.assertEqual(post.call_count,knowledge.BATCH_PROVIDER_CALL_LIMIT)
 
+    def test_index_preflight_rejects_201_products_without_paid_calls(self):
+        from io import StringIO
+        from django.core.management import call_command
+        from django.core.management.base import CommandError
+        from oscar.core.loading import get_model
+        from . import aftercare_knowledge as knowledge
+        Product,Kind=get_model('catalogue','Product'),get_model('catalogue','ProductClass')
+        kind=Kind.objects.create(name='Budget test',slug='budget-test')
+        Product.objects.bulk_create([Product(title=f'Budget product {i}',slug=f'budget-{i}',
+            is_public=True,product_class=kind) for i in range(201)])
+        before=CareDocument.objects.count()
+        with override_settings(AFTERCARE={**self.cfg,'strategy':'vector'}),patch.object(knowledge.requests,'post') as post:
+            with self.assertRaisesRegex(CommandError,'at most 200'):
+                call_command('index_aftercare',stdout=StringIO())
+            self.assertEqual(post.call_count,0)
+        self.assertEqual(CareDocument.objects.count(),before)
+
     def test_retrieval_preflight_rejects_oversized_inputs(self):
         original=json.loads((settings.BASE_DIR/'eval/retrieval-benchmark.json').read_text(encoding='utf-8'))
         path=self.workspace/'retrieval.json'

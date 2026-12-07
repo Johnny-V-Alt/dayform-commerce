@@ -1,7 +1,9 @@
 import json
 from pathlib import Path
+from django.conf import settings
+from oscar.core.loading import get_model
 from django.core.management.base import BaseCommand, CommandError
-from store.aftercare_knowledge import sync_products, upsert, provider_call_budget, ProviderCallLimit
+from store.aftercare_knowledge import sync_products, upsert, provider_call_budget, ProviderCallLimit, BATCH_PROVIDER_CALL_LIMIT
 
 class Command(BaseCommand):
     help = 'Incrementally index public products and an explicitly supplied policy JSON file.'
@@ -24,6 +26,12 @@ class Command(BaseCommand):
             rows=json.loads(options['policies'].read_text(encoding='utf-8'))
             if not isinstance(rows,list) or len(rows)>100:
                 raise CommandError('Policy file must contain at most 100 sources')
+        # The product scan commits atomically. Refuse an oversized vector batch
+        # BEFORE paid calls, so reaching the cap cannot roll back paid progress.
+        if settings.AFTERCARE['strategy'] != 'keyword':
+            products=get_model('catalogue','Product').objects.filter(is_public=True).count()
+            if products+len(rows)>BATCH_PROVIDER_CALL_LIMIT:
+                raise CommandError('Vector indexing supports at most 200 public products and policy sources per command; no provider calls made.')
         changed = sync_products()
         for row in rows:
             _, updated = upsert(**row)
