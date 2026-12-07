@@ -3,6 +3,8 @@ import json
 import math
 import re
 import time
+from contextlib import contextmanager
+from contextvars import ContextVar
 from decimal import Decimal
 from urllib.parse import urlparse
 import requests
@@ -12,6 +14,28 @@ from django.utils.html import strip_tags
 from oscar.core.loading import get_model
 from .models import CareDocument
 from .fulfilment_service import fingerprint
+
+BATCH_PROVIDER_CALL_LIMIT = 200
+_provider_budget = ContextVar('aftercare_provider_budget', default=None)
+
+
+class ProviderCallLimit(ValueError):
+    pass
+
+
+@contextmanager
+def provider_call_budget(limit=BATCH_PROVIDER_CALL_LIMIT):
+    """One synchronous command budget; failed HTTP attempts also consume it."""
+    if type(limit) is not int or not 1 <= limit <= BATCH_PROVIDER_CALL_LIMIT:
+        raise ValueError('invalid_provider_call_limit')
+    if _provider_budget.get() is not None:
+        raise ValueError('nested_provider_budget_forbidden')
+    budget = {'limit': limit, 'attempted': 0}
+    token = _provider_budget.set(budget)
+    try:
+        yield budget
+    finally:
+        _provider_budget.reset(token)
 
 
 def endpoint(url):
@@ -24,7 +48,13 @@ def endpoint(url):
 
 
 def provider_post(url, key, body):
-    response = requests.post(endpoint(url), headers={'Authorization': 'Bearer ' + key},
+    url = endpoint(url)
+    budget = _provider_budget.get()
+    if budget is not None:
+        if budget['attempted'] >= budget['limit']:
+            raise ProviderCallLimit('batch_provider_call_limit')
+        budget['attempted'] += 1
+    response = requests.post(url, headers={'Authorization': 'Bearer ' + key},
         json=body, timeout=(5, 20), allow_redirects=False)
     response.raise_for_status()
     if len(response.content) > 2000000:
@@ -60,8 +90,10 @@ def metered_post(task, label, url, key, body, reserve, token_price=None):
     return data
 
 
-def embed(text, task=None):
+def embed(text, task=None, purpose='query'):
     cfg = settings.AFTERCARE
+    if cfg['embedding_model'].startswith('intfloat/multilingual-e5-'):
+        text=('passage: ' if purpose=='passage' else 'query: ')+text
     body = {'model': cfg['embedding_model'], 'input': text, 'dimensions': cfg['dimensions']}
     if task:
         price = Decimal(cfg['embedding_input_price'])
@@ -82,7 +114,7 @@ def vector_text(vector):
 def write_vector(doc):
     if connection.vendor != 'postgresql':
         raise ValueError('vector_search_requires_postgresql_pgvector')
-    vector = embed(doc.text)
+    vector = embed(doc.text, purpose='passage')
     with connection.cursor() as cur:
         cur.execute('INSERT INTO store_carevector(document_id, embedding, model) VALUES (%s,%s::vector,%s) '
             'ON CONFLICT(document_id) DO UPDATE SET embedding=EXCLUDED.embedding, model=EXCLUDED.model',
@@ -116,7 +148,14 @@ def upsert(key, title, text, source, conditions):
     return doc, True
 
 
+@transaction.atomic
 def sync_products():
+    # Acquire the same writer lock BEFORE reading products. Per-document locks
+    # alone let an older snapshot overwrite a newer indexer's active content.
+    from django.contrib.sites.models import Site
+    from django.db.models import F
+    Site.objects.filter(pk=settings.SITE_ID).update(name=F('name'))
+    Site.objects.select_for_update().get(pk=settings.SITE_ID)
     active = []
     changed = 0
     for p in get_model('catalogue', 'Product').objects.filter(is_public=True).select_related('parent'):

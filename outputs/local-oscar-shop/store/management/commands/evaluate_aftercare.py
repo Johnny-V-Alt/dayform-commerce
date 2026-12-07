@@ -27,6 +27,9 @@ class Command(BaseCommand):
             def addError(self, test, err):
                 rows.append({'test': test.id(), 'outcome': 'error'})
                 super().addError(test, err)
+            def addSkip(self, test, reason):
+                rows.append({'test': test.id(), 'outcome': 'skipped', 'reason': str(reason)[:200]})
+                super().addSkip(test, reason)
         class Runner(DiscoverRunner):
             def get_resultclass(self):
                 return Result
@@ -36,7 +39,8 @@ class Command(BaseCommand):
         result = {'kind': 'deterministic contracts + local HTTP SDK fixtures',
             'real_model_quality_evaluated': False, 'external_billing_verified': False,
             'elapsed_seconds': round(time.monotonic()-tick, 3), 'tests': rows,
-            'failures': failures, 'passed': sum(r['outcome']=='passed' for r in rows)}
+            'failures': failures, 'passed': sum(r['outcome']=='passed' for r in rows),
+            'skipped': sum(r['outcome']=='skipped' for r in rows), 'total': len(rows)}
         options['output'].parent.mkdir(parents=True, exist_ok=True)
         options['output'].write_text(json.dumps(result, indent=2), encoding='utf-8')
         if failures:

@@ -16,6 +16,7 @@ load_dotenv(DATA_DIR / "email.env", override=False)
 load_dotenv(DATA_DIR / "product-agents.env", override=False)
 load_dotenv(DATA_DIR / "aftercare.env", override=False)
 AFTERCARE = {
+    'structured_decisions': os.environ.get('AFTERCARE_STRUCTURED_DECISIONS','0') == '1',
     'local_fixture': os.environ.get('AFTERCARE_LOCAL_FIXTURE', '0') == '1',
     'enabled': os.environ.get('AFTERCARE_ENABLED', '0') == '1',
     'base_url': os.environ.get('AFTERCARE_BASE_URL', ''),

@@ -30,7 +30,7 @@ class ProtocolFixture(BaseHTTPRequestHandler):
         pass
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
-        self.server.calls.append({'path': self.path, 'model': body.get('model')})
+        self.server.calls.append({'path': self.path, 'model': body.get('model'), 'response_format': body.get('response_format')})
         if self.path.endswith('/embeddings'):
             result = {'data': [{'embedding': [0.1, 0.2, 0.3]}], 'usage': {'prompt_tokens': 4, 'total_tokens': 4}}
         elif self.path.endswith('/rerank'):
@@ -58,6 +58,10 @@ class ProtocolFixture(BaseHTTPRequestHandler):
             else:
                 line = payload['handoffs']['order_facts']['order_summary']['lines'][0]['line_id']
                 command = {'tool': 'preview_return', 'arguments': {'line_id': line, 'quantity': 1, 'reason': 'One mug is broken'}}
+                schema=(body.get('response_format') or {}).get('json_schema',{}).get('schema',{})
+                if 'action' in schema.get('properties',{}):
+                    command={'action':'preview_return','answer':'','citations':[],
+                        'line_id':line,'quantity':1,'reason':'One mug is broken'}
             content = json.dumps(command)
             result = {'id': 'fixture-chat', 'object': 'chat.completion', 'created': 1, 'model': body['model'],
                 'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': content}, 'finish_reason': 'stop'}],
@@ -67,6 +71,8 @@ class ProtocolFixture(BaseHTTPRequestHandler):
                     'status': 'completed', 'error': None, 'output': [{'id': 'msg_fixture', 'type': 'message',
                     'role': 'assistant', 'status': 'completed', 'content': [{'type': 'output_text', 'text': content, 'annotations': []}]}],
                     'usage': {'input_tokens': 100, 'output_tokens': 30, 'total_tokens': 130}}
+        if getattr(self.server, 'omit_usage', False):
+            result.pop('usage', None)
         encoded = json.dumps(result).encode()
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
@@ -218,9 +224,19 @@ class AftercareTests(IsolatedStoreTestCase):
 
     def test_decline_creates_no_return(self):
         p = self.preview()
+        CareTask.objects.filter(pk=p.task_id).update(status='awaiting_confirmation')
+        counts=(ReturnRequest.objects.count(),PayPalRefund.objects.count(),OrderNotification.objects.count())
+        self.order.refresh_from_db(); self.line.refresh_from_db()
+        before_order=(self.order.status,self.order.total_incl_tax)
+        before_line=(self.line.quantity,self.line.line_price_incl_tax)
         self.client.post(f'/assistant/sessions/{self.session.pk}/', {'action': 'decline', 'approval_id': p.pk})
         p.refresh_from_db()
         self.assertEqual(p.status, 'declined')
+        self.assertEqual(CareTask.objects.get(pk=p.task_id).status,'declined')
+        self.assertEqual((ReturnRequest.objects.count(),PayPalRefund.objects.count(),OrderNotification.objects.count()),counts)
+        self.order.refresh_from_db(); self.line.refresh_from_db()
+        self.assertEqual((self.order.status,self.order.total_incl_tax),before_order)
+        self.assertEqual((self.line.quantity,self.line.line_price_incl_tax),before_line)
         with self.assertRaises(ValueError):
             t.submit_return(self.request, p.pk, p.digest, True)
 
@@ -317,6 +333,23 @@ class AftercareTests(IsolatedStoreTestCase):
         task.refresh_from_db()
         self.assertEqual(task.error, 'provider_usage_missing')
 
+    def test_sdk_omitted_usage_keeps_reservation_and_stops(self):
+        server = fixture_server()
+        server.omit_usage = True
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        cfg = {**self.cfg, 'base_url': f'http://127.0.0.1:{server.server_port}/v1'}
+        task = self.task()
+        with override_settings(AFTERCARE=cfg):
+            a.run_one()
+        task.refresh_from_db()
+        call = task.model_calls.get()
+        self.assertEqual((task.status, task.error), ('failed', 'provider_usage_missing'))
+        self.assertEqual(call.state, 'usage_unknown')
+        self.assertIsNone(call.input_tokens)
+        self.assertIsNone(call.estimated_usd)
+        self.assertGreater(call.reserved_usd, 0)
+
     def test_step_limit(self):
         task = self.task()
         with patch.object(a, 'decision', return_value=(json.dumps({'tool': 'get_order_summary', 'arguments': {}}), 10, 5)), patch.object(t, 'summary', wraps=t.summary) as query:
@@ -384,6 +417,7 @@ class AftercareTests(IsolatedStoreTestCase):
         server = fixture_server()
         try:
             self.cfg['base_url'] = f'http://127.0.0.1:{server.server_port}/v1'
+            self.cfg['structured_decisions'] = True
             task = self.task()
             from praisonaiagents import Agent as SDKAgent
             with patch('praisonaiagents.Agent', wraps=SDKAgent) as constructors:
@@ -395,6 +429,9 @@ class AftercareTests(IsolatedStoreTestCase):
             self.assertEqual(task.status, 'awaiting_confirmation', task.error)
             self.assertEqual(len(server.calls), 6)
             self.assertEqual([c['agent_role'] for c in server.calls], ['order','order','order','policy','policy','coordinator'])
+            schema=server.calls[2]['response_format']['json_schema']['schema']
+            self.assertEqual(schema['properties']['handoff']['enum'],['policy'])
+            self.assertNotIn('handoff',server.calls[0]['response_format']['json_schema']['schema']['properties'])
             self.assertEqual(list(task.events.filter(kind='agent_handoff').values_list('data__to',flat=True)), ['policy','coordinator'])
             self.assertTrue(all(c.input_tokens == 100 and c.output_tokens == 30 for c in task.model_calls.all()))
             p = CareApproval.objects.get(task=task)
