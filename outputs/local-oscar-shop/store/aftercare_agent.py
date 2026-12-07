@@ -9,7 +9,7 @@ import os
 import time
 import uuid
 from datetime import timedelta
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from django.conf import settings
 from django.db import transaction
 from django.db.models import F
@@ -139,7 +139,10 @@ def configured():
         raise ValueError('model_not_configured')
     endpoint(cfg['base_url'])
     for key in ('input_price', 'output_price', 'budget', 'embedding_input_price', 'rerank_request_price'):
-        n = Decimal(cfg[key])
+        try:
+            n = Decimal(cfg[key])
+        except (InvalidOperation, TypeError, ValueError):
+            raise ValueError('invalid_budget') from None
         if not n.is_finite() or n < 0:
             raise ValueError('invalid_budget')
     return cfg

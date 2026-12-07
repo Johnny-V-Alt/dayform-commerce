@@ -6,7 +6,7 @@
 
 `feature/order-aftercare-agent` 在本地商品内容试点 `58d8987` 上增加三个独立 PraisonAI Agent 的订单/包裹查询、政策检索、人工确认退货、持久恢复和只读 MCP。使用现有 Oscar 订单与退货服务。
 
-2026-12-07 实测：本地 Qwen2.5:7B 在固定30题上通过 **28项业务状态检查**，这不是语义准确率；两例操作意图失败及回答问题均保留。真实 PostgreSQL/pgvector、E5-small、多语言 CrossEncoder 的24题检索对照，Recall@3 从关键词 **62.50%** 到混合＋重排 **97.92%**，P95从15.5ms增加到732.8ms。自建开发集参与了调试，不是独立盲测。完整回归238通过、4项PG专用测试跳过，这4项在实际PG另行全部通过。逐题数据、失败基线及AI辅助复核见[评测指南](outputs/local-oscar-shop/AFTERCARE_EVALUATION.md)。云模型、生产数据和供应商账单未验证。
+2026-12-07 实测：本地 Qwen2.5:7B 在固定30题上通过 **28项业务状态检查**，这不是语义准确率；两例操作意图失败及回答问题均保留。真实 PostgreSQL/pgvector、E5-small、多语言 CrossEncoder 的24题检索对照，Recall@3 从关键词 **62.50%** 到混合＋重排 **97.92%**，P95从15.5ms增加到732.8ms。自建开发集参与了调试，不是独立盲测。12/08发布复测完整回归241通过、4项PG专用测试跳过，这4项在实际PG另行全部通过。逐题数据、失败基线及AI辅助复核见[评测指南](outputs/local-oscar-shop/AFTERCARE_EVALUATION.md)。云模型、生产数据和供应商账单未验证。
 
 [观看3分29秒真实流程演示](outputs/local-oscar-shop/eval/evidence/aftercare-live-demo.webm)：真实Qwen生成预览、刷新保留状态、页面明确确认与检索对照。全部为隔离虚构订单，录像不含登录凭据。
 

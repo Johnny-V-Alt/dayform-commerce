@@ -58,7 +58,7 @@
       "Policy_retrieval_agent",
       "Aftercare_coordinator_agent"
     ],
-    "passed_tests": 238,
+    "passed_tests": 241,
     "aftercare_tests": 59,
     "local_fixture_only": false,
     "real_model_quality_verified": false,
@@ -70,7 +70,7 @@
     ],
     "validation": "outputs/local-oscar-shop/eval/evidence/evaluation-harness-acceptance.json",
     "skipped_pg_tests": 4,
-    "total_tests": 242,
+    "total_tests": 245,
     "real_model_evaluated": true,
     "live_contract": {
       "passed": 28,
@@ -79,6 +79,8 @@
     },
     "evaluation_guide": "outputs/local-oscar-shop/AFTERCARE_EVALUATION.md",
     "evaluation_date": "2026-12-07",
-    "video": "outputs/local-oscar-shop/eval/evidence/aftercare-live-demo.webm"
+    "video": "outputs/local-oscar-shop/eval/evidence/aftercare-live-demo.webm",
+    "release_validation_date": "2026-12-08",
+    "release_workflow": "owner-authorized normal repair/test/review; gstack STOP retained"
   }
 }

@@ -181,3 +181,36 @@ class AftercareEvaluationTests(IsolatedStoreTestCase):
         self.assertEqual(report['provider_usage']['output_tokens'],11)
         self.assertFalse(report['cases'][0]['contract_passed'])
         self.assertNotIn('private-provider-error',(self.workspace/'usage.json').read_text())
+
+    def test_live_message_and_file_bounds(self):
+        path=self.dataset(messages=['x']*6)
+        with self.assertRaises(ValueError): load_dataset(path)
+        path.write_text(json.dumps({'cases':[{'id':str(i),'expect':'answer','messages':['x']*3} for i in range(34)]}))
+        with self.assertRaises(ValueError): load_dataset(path)
+        path.write_text(' '*1000001)
+        with self.assertRaises(ValueError): load_dataset(path)
+
+    def test_missing_prices_fail_closed_and_explicit_local_zero_is_allowed(self):
+        from .aftercare_agent import configured
+        with override_settings(AFTERCARE={**self.cfg,'input_price':None}):
+            with self.assertRaisesRegex(ValueError,'invalid_budget'): configured()
+        with override_settings(AFTERCARE={**self.cfg,'input_price':'0','output_price':'0'}):
+            self.assertEqual(configured()['input_price'],'0')
+
+    def test_seed_index_failure_rolls_back_and_retry_creates_private_login(self):
+        from django.core.management import call_command
+        from django.contrib.auth import get_user_model
+        from .management.commands import seed_aftercare_demo as seed
+        from io import StringIO
+        path=self.workspace/'aftercare-demo-login.json'
+        with patch.object(seed,'call_command',side_effect=RuntimeError('synthetic index failure')):
+            with self.assertRaises(RuntimeError): call_command('seed_aftercare_demo',stdout=StringIO())
+        self.assertFalse(path.exists())
+        self.assertFalse(get_user_model().objects.filter(username='care-demo').exists())
+        with patch.object(seed,'call_command') as index:
+            call_command('seed_aftercare_demo',stdout=StringIO())
+            self.assertTrue(path.exists())
+            import os,stat
+            if os.name=='posix': self.assertEqual(stat.S_IMODE(path.stat().st_mode),0o600)
+            call_command('seed_aftercare_demo',stdout=StringIO())
+            self.assertEqual(index.call_count,2)

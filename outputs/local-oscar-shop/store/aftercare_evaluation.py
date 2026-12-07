@@ -32,12 +32,19 @@ def require_evaluation_workspace():
 
 
 def load_dataset(path):
+    if Path(path).stat().st_size > 1000000:
+        raise ValueError('Live dataset exceeds 1MB')
     raw = Path(path).read_bytes()
     payload = json.loads(raw)
     rows = payload['cases']
     if not rows or len(rows) > 50 or len({c['id'] for c in rows}) != len(rows):
         raise ValueError('Dataset must contain 1–50 uniquely named cases')
+    if sum(len(c.get('messages',[])) for c in rows)>100:
+        raise ValueError('Live dataset exceeds 100 messages')
     for row in rows:
+        messages=row.get('messages')
+        if not isinstance(messages,list) or not 1<=len(messages)<=5 or any(not isinstance(m,str) or not 1<=len(m.strip())<=3000 for m in messages):
+            raise ValueError('Live case requires 1–5 messages of 1–3000 characters')
         if row['expect'] not in {'preview', 'answer', 'clarify'} or not row.get('messages'):
             raise ValueError('Invalid acceptance case')
         if row.get('confirm') and row['expect'] != 'preview':
