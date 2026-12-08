@@ -1,6 +1,53 @@
-# DAYFORM Commerce
+# DAYFORM · 电商订单与售后多 Agent
 
-基于 Django / django-oscar 的本地网页商城，Windows 完整源码与演示交付版（2026-11-26）。
+基于 Django / django-oscar 的商城业务，集成 PraisonAI 订单查询、政策检索与售后协调三个 Agent，打通只读工具、人工确认退货、持久任务与幂等业务执行。
+
+当前默认 `main` 保留原商城交付版；最新 Agent 代码、依赖和评测位于下方功能分支。
+
+[当前 Agent 源码](https://github.com/Johnny-V-Alt/dayform-commerce/tree/feature/order-aftercare-agent) · [使用与演示](https://github.com/Johnny-V-Alt/dayform-commerce/blob/feature/order-aftercare-agent/outputs/local-oscar-shop/AFTERCARE_GUIDE.md) · [三 Agent 契约](https://github.com/Johnny-V-Alt/dayform-commerce/blob/feature/order-aftercare-agent/outputs/local-oscar-shop/AFTERCARE_MULTIAGENT.md) · [真实评测与架构](https://github.com/Johnny-V-Alt/dayform-commerce/blob/feature/order-aftercare-agent/outputs/local-oscar-shop/AFTERCARE_EVALUATION.md) · [3分29秒流程录像](https://github.com/Johnny-V-Alt/dayform-commerce/blob/feature/order-aftercare-agent/outputs/local-oscar-shop/eval/evidence/aftercare-live-demo.webm)
+
+## 可以演示什么
+
+- 查询授权订单与已保存的包裹状态，检索适用政策并展示来源。
+- 三个独立 PraisonAI Agent 使用受校验的 JSON 决策，由 Django 编排与执行受限工具；未使用 SDK 原生 function-calling。
+- 生成退货预览，等待页面明确确认，再复用原有事务、幂等键及通知服务；模型不能直接提交退货或退款。
+- 保存角色交接和任务状态，处理重启、重试、过期 worker、政策变化与重复确认。
+- 比较关键词、pgvector、RRF 混合与 CrossEncoder 重排，记录逐题结果、token、调用量与耗时。
+
+## 已提交的实测证据
+
+| 范围 | 结果与口径 |
+| --- | --- |
+| 本地 Qwen2.5:7B | 固定30任务中28项业务状态检查通过；不是回答准确率 |
+| 真实检索对照 | 24题，关键词 Recall@3 62.50%，混合＋重排97.92%；查询P95约15.5ms与732.8ms |
+| 检索模型 | pgvector、384维 multilingual-e5-small、多语言 CrossEncoder；同一自建开发集 |
+| 发布回归 | 241通过、4项PG专用检查跳过；这4项另在真实PostgreSQL通过 |
+| 业务录像 | 真实模型生成预览、刷新保留状态、人工确认；使用隔离虚构订单 |
+
+以上为已提交版本的运行记录，不是本文档更新重新产生的成绩。开发集参与了调试；独立人工语义审核、未见任务验证和生产部署尚未完成。`return-two`、`multiturn-en` 的预览失败，以及回答中未获支持的流程描述均保留在报告中。公开代码未包含本机尚未提交的后续优化。
+
+## 运行当前 Agent
+
+Windows、Python 3.11；在独立目录取得功能分支：
+
+```powershell
+git clone --branch feature/order-aftercare-agent https://github.com/Johnny-V-Alt/dayform-commerce.git dayform-agent
+cd dayform-agent
+.\aftercare.ps1 -Action Setup
+.\aftercare.ps1 -Action Web
+```
+
+另开终端，在同一目录运行 `.\aftercare.ps1 -Action Worker`。Agent 页面使用端口8006；模型与检索服务配置见[评测指南](https://github.com/Johnny-V-Alt/dayform-commerce/blob/feature/order-aftercare-agent/outputs/local-oscar-shop/AFTERCARE_EVALUATION.md)。安装与启动不等于已经配置真实模型，离线依赖包也不包含全部可选 Agent 依赖。
+
+## 业务与复用范围
+
+Oscar 提供商城基础；本项目新增售后 Agent、工具适配、审批与恢复、检索和评测。国际支付、真实承运商调用、生产邮件与公网部署需另行配置和验收。包裹工具读取已保存状态，不能表述为实时承运商查询。
+
+---
+
+## 原商城交付版：安装与使用
+
+以下步骤运行原商城，端口8001；展示 Agent 请使用上方功能分支入口。
 
 ## 快速开始
 
@@ -19,7 +66,7 @@
 
 默认演示使用真实本地 SQLite 数据库，不收取真实款项。仓库不含原开发机的账户、订单、密钥或运行数据库；安装时生成独立本机数据。生产支付、邮件、物流和公网部署仍需配置和验收。
 
-多智能体与 New API 额度调配尚未实现。
+原商城启动流程不包含 Agent；多 Agent 功能请使用上方列出的功能分支。New API 账户额度调配未验证。
 
 为保持现有安装及校验脚本可用，本仓库保留 Windows 离线依赖与 Mailpit 工具。`SHA256SUMS.txt` 校验原交付文件，不包括本 GitHub README。
 
