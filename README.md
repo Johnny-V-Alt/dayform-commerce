@@ -1,18 +1,53 @@
-# DAYFORM Commerce
+# DAYFORM · 电商订单与售后多 Agent
 
-## 电商订单与售后 Agent
+基于 Django / django-oscar 的商城业务，集成 PraisonAI 订单查询、政策检索与售后协调三个 Agent，打通只读工具、人工确认退货、持久任务与幂等业务执行。
 
-[真实模型与检索评测指南](outputs/local-oscar-shop/AFTERCARE_EVALUATION.md)：30个任务、24题四种检索策略对照、架构与3—5分钟演示。真实服务配置和运行状态以报告为准，不把协议fixture测试当作模型准确率。
+本分支包含订单与售后 Agent 和原商城源码；Agent 与原商城启动入口分开列出。
 
-`feature/order-aftercare-agent` 在本地商品内容试点 `58d8987` 上增加三个独立 PraisonAI Agent 的订单/包裹查询、政策检索、人工确认退货、持久恢复和只读 MCP。使用现有 Oscar 订单与退货服务。
+[当前 Agent 源码](https://github.com/Johnny-V-Alt/dayform-commerce/tree/feature/order-aftercare-agent) · [使用与演示](https://github.com/Johnny-V-Alt/dayform-commerce/blob/feature/order-aftercare-agent/outputs/local-oscar-shop/AFTERCARE_GUIDE.md) · [三 Agent 契约](https://github.com/Johnny-V-Alt/dayform-commerce/blob/feature/order-aftercare-agent/outputs/local-oscar-shop/AFTERCARE_MULTIAGENT.md) · [真实评测与架构](https://github.com/Johnny-V-Alt/dayform-commerce/blob/feature/order-aftercare-agent/outputs/local-oscar-shop/AFTERCARE_EVALUATION.md) · [3分29秒流程录像](https://github.com/Johnny-V-Alt/dayform-commerce/blob/feature/order-aftercare-agent/outputs/local-oscar-shop/eval/evidence/aftercare-live-demo.webm)
 
-2026-12-07 实测：本地 Qwen2.5:7B 在固定30题上通过 **28项业务状态检查**，这不是语义准确率；两例操作意图失败及回答问题均保留。真实 PostgreSQL/pgvector、E5-small、多语言 CrossEncoder 的24题检索对照，Recall@3 从关键词 **62.50%** 到混合＋重排 **97.92%**，P95从15.5ms增加到732.8ms。自建开发集参与了调试，不是独立盲测。12/08发布复测完整回归241通过、4项PG专用测试跳过，这4项在实际PG另行全部通过。逐题数据、失败基线及AI辅助复核见[评测指南](outputs/local-oscar-shop/AFTERCARE_EVALUATION.md)。云模型、生产数据和供应商账单未验证。
+## 可以演示什么
 
-[观看3分29秒真实流程演示](outputs/local-oscar-shop/eval/evidence/aftercare-live-demo.webm)：真实Qwen生成预览、刷新保留状态、页面明确确认与检索对照。全部为隔离虚构订单，录像不含登录凭据。
+- 查询授权订单与已保存的包裹状态，检索适用政策并展示来源。
+- 三个独立 PraisonAI Agent 使用受校验的 JSON 决策，由 Django 编排与执行受限工具；未使用 SDK 原生 function-calling。
+- 生成退货预览，等待页面明确确认，再复用原有事务、幂等键及通知服务；模型不能直接提交退货或退款。
+- 保存角色交接和任务状态，处理重启、重试、过期 worker、政策变化与重复确认。
+- 比较关键词、pgvector、RRF 混合与 CrossEncoder 重排，记录逐题结果、token、调用量与耗时。
 
-Windows 隔离安装：`./aftercare.ps1 -Action Setup`，Web：`./aftercare.ps1 -Action Web`，worker：`./aftercare.ps1 -Action Worker`。端口 8006。说明与实际证据：[使用及演示](outputs/local-oscar-shop/AFTERCARE_GUIDE.md)、[多 Agent 契约](outputs/local-oscar-shop/AFTERCARE_MULTIAGENT.md)、[ask-matt 设计比较](outputs/local-oscar-shop/AFTERCARE_DESIGN.md)、[验收边界](outputs/local-oscar-shop/AFTERCARE_ACCEPTANCE.md)。本分支包含商品内容试点及订单售后功能源码；下方原 Windows 交付说明仍保留，D 盘旧交付 ZIP 未更新。
+## 已提交的实测证据
 
-基于 Django / django-oscar 的本地网页商城，Windows 完整源码与演示交付版（2026-11-26）。
+| 范围 | 结果与口径 |
+| --- | --- |
+| 本地 Qwen2.5:7B | 固定30任务中28项业务状态检查通过；不是回答准确率 |
+| 真实检索对照 | 24题，关键词 Recall@3 62.50%，混合＋重排97.92%；查询P95约15.5ms与732.8ms |
+| 检索模型 | pgvector、384维 multilingual-e5-small、多语言 CrossEncoder；同一自建开发集 |
+| 发布回归 | 241通过、4项PG专用检查跳过；这4项另在真实PostgreSQL通过 |
+| 业务录像 | 真实模型生成预览、刷新保留状态、人工确认；使用隔离虚构订单 |
+
+以上为已提交版本的运行记录，不是本文档更新重新产生的成绩。开发集参与了调试；独立人工语义审核、未见任务验证和生产部署尚未完成。`return-two`、`multiturn-en` 的预览失败，以及回答中未获支持的流程描述均保留在报告中。公开代码未包含本机尚未提交的后续优化。
+
+## 运行当前 Agent
+
+Windows、Python 3.11；在独立目录取得功能分支：
+
+```powershell
+git clone --branch feature/order-aftercare-agent https://github.com/Johnny-V-Alt/dayform-commerce.git dayform-agent
+cd dayform-agent
+.\aftercare.ps1 -Action Setup
+.\aftercare.ps1 -Action Web
+```
+
+另开终端，在同一目录运行 `.\aftercare.ps1 -Action Worker`。Agent 页面使用端口8006；模型与检索服务配置见[评测指南](https://github.com/Johnny-V-Alt/dayform-commerce/blob/feature/order-aftercare-agent/outputs/local-oscar-shop/AFTERCARE_EVALUATION.md)。安装与启动不等于已经配置真实模型，离线依赖包也不包含全部可选 Agent 依赖。
+
+## 业务与复用范围
+
+Oscar 提供商城基础；本项目新增售后 Agent、工具适配、审批与恢复、检索和评测。国际支付、真实承运商调用、生产邮件与公网部署需另行配置和验收。包裹工具读取已保存状态，不能表述为实时承运商查询。
+
+---
+
+## 原商城交付版：安装与使用
+
+以下步骤运行原商城，端口8001；展示 Agent 请使用上方功能分支入口。
 
 ## 快速开始
 
@@ -31,7 +66,6 @@ Windows 隔离安装：`./aftercare.ps1 -Action Setup`，Web：`./aftercare.ps1 
 
 默认演示使用真实本地 SQLite 数据库，不收取真实款项。仓库不含原开发机的账户、订单、密钥或运行数据库；安装时生成独立本机数据。生产支付、邮件、物流和公网部署仍需配置和验收。
 
-`feature/praisonai-product-pilot` 分支加入可选的商品内容三 Agent 试点，安装及验收边界见 [AGENT_PILOT.md](outputs/local-oscar-shop/AGENT_PILOT.md)。真实 New API 账户联调尚待本机配置；默认安装不会调用模型。
 
 为保持现有安装及校验脚本可用，本仓库保留 Windows 离线依赖与 Mailpit 工具。此分支的 `SHA256SUMS.txt` 覆盖当前源码和交付文件；可选 Agent 依赖需要额外联网安装。
 
