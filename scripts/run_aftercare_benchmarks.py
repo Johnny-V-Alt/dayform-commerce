@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--mode',choices=['live','retrieval'],required=True)
     parser.add_argument('--allow-live',action='store_true')
     parser.add_argument('--limit',type=int)
+    parser.add_argument('--dataset',type=Path,help='Explicit live dataset; original gold set remains unchanged')
     args=parser.parse_args()
     if not args.config.is_file() or (args.database_config and not args.database_config.is_file()):
         parser.error('Private configuration file does not exist')
@@ -60,7 +61,7 @@ def main():
     manage('seed_aftercare_demo')
     report=workspace/('live-model-report.json' if args.mode=='live' else 'retrieval-report.json')
     if args.mode=='live':
-        command=['evaluate_aftercare_live','--dataset',APP/'eval/live-agent-cases.json','--output',report]
+        command=['evaluate_aftercare_live','--dataset',args.dataset.resolve() if args.dataset else APP/'eval/live-agent-cases.json','--output',report]
         if args.limit is not None: command+=['--limit',args.limit]
     else:
         manage('provision_aftercare_vectors')

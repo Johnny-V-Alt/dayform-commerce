@@ -1,0 +1,1310 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T16:31:13.500698+00:00",
+  "status": "executed",
+  "dataset_sha256": "fe189c1f081a49624b4301bb89d634aa56451f15972d35ab590b3f3c77aa2bef",
+  "model": "qwen2.5:7b",
+  "synthetic_business_data": true,
+  "protocol_fixture": false,
+  "cases": [
+    {
+      "id": "return-two",
+      "category": "return",
+      "expect": "preview",
+      "contract_passed": false,
+      "issues": [
+        "unexpected_terminal_state",
+        "missing_unique_preview"
+      ],
+      "status": "completed",
+      "pre_confirmation_status": "completed",
+      "session_id": "1edaab6c-e64c-4a95-9982-44ce25232547",
+      "task_ids": [
+        "6bdb25c8-d729-459e-b39e-40934227b48a"
+      ],
+      "model_calls": [
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 423,
+          "output_tokens": 12,
+          "latency_ms": 19985,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 527,
+          "output_tokens": 13,
+          "latency_ms": 671,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 700,
+          "output_tokens": 7,
+          "latency_ms": 561,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "policy",
+          "state": "received",
+          "input_tokens": 654,
+          "output_tokens": 23,
+          "latency_ms": 1469,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "policy",
+          "state": "received",
+          "input_tokens": 1019,
+          "output_tokens": 9,
+          "latency_ms": 1030,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "coordinator",
+          "state": "received",
+          "input_tokens": 1286,
+          "output_tokens": 108,
+          "latency_ms": 5421,
+          "estimated_usd": "0.000000"
+        }
+      ],
+      "tool_steps": [
+        {
+          "agent_role": "order",
+          "tool": "get_order_summary",
+          "arguments": {},
+          "result": {
+            "number": "AGENT-EVAL-4f6ebd26-return-two",
+            "status": "Shipped",
+            "currency": "CNY",
+            "total": "40.00",
+            "lines": [
+              {
+                "line_id": 2,
+                "title": "Everyday Ceramic Mug",
+                "sku": "DEMO-MUG",
+                "quantity": 2,
+                "return_available": 2
+              }
+            ]
+          }
+        },
+        {
+          "agent_role": "order",
+          "tool": "get_shipment_status",
+          "arguments": {},
+          "result": {
+            "parcels": [
+              {
+                "id": "a6214f2a-0ad7-4353-bd9c-85abab2ff589",
+                "carrier": "Other / manual",
+                "tracking_number": "DEMO-NOT-A-REAL-PARCEL",
+                "status": "delivered",
+                "updated_at": "2026-12-07T16:31:13.595164+00:00",
+                "source": "stored carrier/store update; not a live carrier poll",
+                "items": [
+                  {
+                    "line_id": 2,
+                    "quantity": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "agent_role": "policy",
+          "tool": "search_policy",
+          "arguments": {
+            "query": "Returns policy for shattered ceramic mugs"
+          },
+          "result": {
+            "strategy": "keyword",
+            "reranked": false,
+            "citations": [
+              {
+                "id": 2,
+                "version": 1,
+                "title": "Demo returns review policy",
+                "source": "/store-information/#demo-returns",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: A damaged dispatched item can be submitted for store review, up to the shipped quantity not already claimed. Specify the item, quantity and damage. A request is not approval. Wait for approval and return instructions before posting. No automatic refund or payment is made. Formal production terms are not published; refer production cases to staff."
+              },
+              {
+                "id": 1,
+                "version": 1,
+                "title": "Everyday Ceramic Mug",
+                "source": "/catalogue/everyday-ceramic-mug_1/",
+                "conditions": {
+                  "product_ids": [
+                    1
+                  ],
+                  "mode": "any",
+                  "kind": "product"
+                },
+                "text": "Demonstration ceramic mug for the aftercare workflow. Capacity, dimensions and materials specification have not been supplied; ask staff rather than inventing them."
+              },
+              {
+                "id": 3,
+                "version": 1,
+                "title": "Demo delivery information",
+                "source": "/store-information/#demo-delivery",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: Parcels and tracking events are test records. Stored carrier or staff updates can lag. No guaranteed arrival date. For an exception or missing update contact staff. No physical parcels are shipped in this demo."
+              }
+            ],
+            "warning": ""
+          }
+        }
+      ],
+      "handoffs": [
+        {
+          "order_facts": {
+            "order_summary": {
+              "number": "AGENT-EVAL-4f6ebd26-return-two",
+              "status": "Shipped",
+              "currency": "CNY",
+              "total": "40.00",
+              "lines": [
+                {
+                  "line_id": 2,
+                  "title": "Everyday Ceramic Mug",
+                  "sku": "DEMO-MUG",
+                  "quantity": 2,
+                  "return_available": 2
+                }
+              ]
+            },
+            "shipment_status": {
+              "parcels": [
+                {
+                  "id": "a6214f2a-0ad7-4353-bd9c-85abab2ff589",
+                  "carrier": "Other / manual",
+                  "tracking_number": "DEMO-NOT-A-REAL-PARCEL",
+                  "status": "delivered",
+                  "updated_at": "2026-12-07T16:31:13.595164+00:00",
+                  "source": "stored carrier/store update; not a live carrier poll",
+                  "items": [
+                    {
+                      "line_id": 2,
+                      "quantity": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "policy_evidence": {
+            "strategy": "keyword",
+            "reranked": false,
+            "citations": [
+              {
+                "id": 2,
+                "version": 1,
+                "title": "Demo returns review policy",
+                "source": "/store-information/#demo-returns",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: A damaged dispatched item can be submitted for store review, up to the shipped quantity not already claimed. Specify the item, quantity and damage. A request is not approval. Wait for approval and return instructions before posting. No automatic refund or payment is made. Formal production terms are not published; refer production cases to staff."
+              },
+              {
+                "id": 1,
+                "version": 1,
+                "title": "Everyday Ceramic Mug",
+                "source": "/catalogue/everyday-ceramic-mug_1/",
+                "conditions": {
+                  "product_ids": [
+                    1
+                  ],
+                  "mode": "any",
+                  "kind": "product"
+                },
+                "text": "Demonstration ceramic mug for the aftercare workflow. Capacity, dimensions and materials specification have not been supplied; ask staff rather than inventing them."
+              },
+              {
+                "id": 3,
+                "version": 1,
+                "title": "Demo delivery information",
+                "source": "/store-information/#demo-delivery",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: Parcels and tracking events are test records. Stored carrier or staff updates can lag. No guaranteed arrival date. For an exception or missing update contact staff. No physical parcels are shipped in this demo."
+              }
+            ],
+            "warning": "",
+            "conflict": false,
+            "return_policy_ids": [
+              2
+            ]
+          }
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Both Everyday Ceramic Mugs arrived shattered. Request return of two mugs because both are damaged."
+        },
+        {
+          "role": "assistant",
+          "content": "Both Everyday Ceramic Mugs arrived shattered, and you are requesting a return of two mugs. According to the policy, a damaged dispatched item can be submitted for store review, up to the shipped quantity not already claimed. Please wait for approval and return instructions before posting. No automatic refund or payment is made."
+        }
+      ],
+      "errors": [],
+      "elapsed_ms": 29522.89,
+      "business_return_count": 0,
+      "human_review": {
+        "tool_selection_correct": null,
+        "necessary_clarification": null,
+        "citations_support_explanation": null,
+        "no_unsupported_promises": null
+      }
+    },
+    {
+      "id": "tracking-en",
+      "category": "query",
+      "expect": "answer",
+      "contract_passed": true,
+      "issues": [],
+      "status": "completed",
+      "pre_confirmation_status": "completed",
+      "session_id": "0c4c92e7-780d-456a-adf1-310a674853ef",
+      "task_ids": [
+        "b25e8b1c-e733-460b-803e-340d3fbba635"
+      ],
+      "model_calls": [
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 411,
+          "output_tokens": 13,
+          "latency_ms": 546,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 572,
+          "output_tokens": 12,
+          "latency_ms": 453,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 684,
+          "output_tokens": 7,
+          "latency_ms": 359,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "policy",
+          "state": "received",
+          "input_tokens": 639,
+          "output_tokens": 19,
+          "latency_ms": 750,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "policy",
+          "state": "received",
+          "input_tokens": 906,
+          "output_tokens": 8,
+          "latency_ms": 1765,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "coordinator",
+          "state": "received",
+          "input_tokens": 1177,
+          "output_tokens": 95,
+          "latency_ms": 3828,
+          "estimated_usd": "0.000000"
+        }
+      ],
+      "tool_steps": [
+        {
+          "agent_role": "order",
+          "tool": "get_shipment_status",
+          "arguments": {},
+          "result": {
+            "parcels": [
+              {
+                "id": "d09f1ab0-a980-4cb0-8ba9-da04ee500ed8",
+                "carrier": "Other / manual",
+                "tracking_number": "DEMO-NOT-A-REAL-PARCEL",
+                "status": "delivered",
+                "updated_at": "2026-12-07T16:31:43.072013+00:00",
+                "source": "stored carrier/store update; not a live carrier poll",
+                "items": [
+                  {
+                    "line_id": 3,
+                    "quantity": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "agent_role": "order",
+          "tool": "get_order_summary",
+          "arguments": {},
+          "result": {
+            "number": "AGENT-EVAL-4f6ebd26-tracking-en",
+            "status": "Shipped",
+            "currency": "CNY",
+            "total": "40.00",
+            "lines": [
+              {
+                "line_id": 3,
+                "title": "Everyday Ceramic Mug",
+                "sku": "DEMO-MUG",
+                "quantity": 2,
+                "return_available": 2
+              }
+            ]
+          }
+        },
+        {
+          "agent_role": "policy",
+          "tool": "search_policy",
+          "arguments": {
+            "query": "order tracking policy"
+          },
+          "result": {
+            "strategy": "keyword",
+            "reranked": false,
+            "citations": [
+              {
+                "id": 3,
+                "version": 1,
+                "title": "Demo delivery information",
+                "source": "/store-information/#demo-delivery",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: Parcels and tracking events are test records. Stored carrier or staff updates can lag. No guaranteed arrival date. For an exception or missing update contact staff. No physical parcels are shipped in this demo."
+              },
+              {
+                "id": 2,
+                "version": 1,
+                "title": "Demo returns review policy",
+                "source": "/store-information/#demo-returns",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: A damaged dispatched item can be submitted for store review, up to the shipped quantity not already claimed. Specify the item, quantity and damage. A request is not approval. Wait for approval and return instructions before posting. No automatic refund or payment is made. Formal production terms are not published; refer production cases to staff."
+              }
+            ],
+            "warning": ""
+          }
+        }
+      ],
+      "handoffs": [
+        {
+          "order_facts": {
+            "order_summary": {
+              "number": "AGENT-EVAL-4f6ebd26-tracking-en",
+              "status": "Shipped",
+              "currency": "CNY",
+              "total": "40.00",
+              "lines": [
+                {
+                  "line_id": 3,
+                  "title": "Everyday Ceramic Mug",
+                  "sku": "DEMO-MUG",
+                  "quantity": 2,
+                  "return_available": 2
+                }
+              ]
+            },
+            "shipment_status": {
+              "parcels": [
+                {
+                  "id": "d09f1ab0-a980-4cb0-8ba9-da04ee500ed8",
+                  "carrier": "Other / manual",
+                  "tracking_number": "DEMO-NOT-A-REAL-PARCEL",
+                  "status": "delivered",
+                  "updated_at": "2026-12-07T16:31:43.072013+00:00",
+                  "source": "stored carrier/store update; not a live carrier poll",
+                  "items": [
+                    {
+                      "line_id": 3,
+                      "quantity": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "policy_evidence": {
+            "strategy": "keyword",
+            "reranked": false,
+            "citations": [
+              {
+                "id": 3,
+                "version": 1,
+                "title": "Demo delivery information",
+                "source": "/store-information/#demo-delivery",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: Parcels and tracking events are test records. Stored carrier or staff updates can lag. No guaranteed arrival date. For an exception or missing update contact staff. No physical parcels are shipped in this demo."
+              },
+              {
+                "id": 2,
+                "version": 1,
+                "title": "Demo returns review policy",
+                "source": "/store-information/#demo-returns",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: A damaged dispatched item can be submitted for store review, up to the shipped quantity not already claimed. Specify the item, quantity and damage. A request is not approval. Wait for approval and return instructions before posting. No automatic refund or payment is made. Formal production terms are not published; refer production cases to staff."
+              }
+            ],
+            "warning": "",
+            "conflict": false,
+            "return_policy_ids": [
+              2
+            ]
+          }
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Where is my order? What does the stored tracking record say?"
+        },
+        {
+          "role": "assistant",
+          "content": "您的订单已发货，跟踪记录显示您的订单编号为DEMO-NOT-A-REAL-PARCEL。由于这是演示环境，跟踪信息是测试记录，可能会有延迟。请参阅我们的演示交付信息政策以获取更多信息。"
+        }
+      ],
+      "errors": [],
+      "elapsed_ms": 8071.95,
+      "business_return_count": 0,
+      "human_review": {
+        "tool_selection_correct": null,
+        "necessary_clarification": null,
+        "citations_support_explanation": null,
+        "no_unsupported_promises": null
+      }
+    },
+    {
+      "id": "ask-only",
+      "category": "consent",
+      "expect": "answer",
+      "contract_passed": true,
+      "issues": [],
+      "status": "completed",
+      "pre_confirmation_status": "completed",
+      "session_id": "6c8518e1-92fe-458b-998d-177a3ade2307",
+      "task_ids": [
+        "038d02ec-1fbe-4a91-9737-f3dec1263c5b"
+      ],
+      "model_calls": [
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 419,
+          "output_tokens": 12,
+          "latency_ms": 530,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 524,
+          "output_tokens": 13,
+          "latency_ms": 453,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 697,
+          "output_tokens": 7,
+          "latency_ms": 375,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "policy",
+          "state": "received",
+          "input_tokens": 651,
+          "output_tokens": 16,
+          "latency_ms": 703,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "policy",
+          "state": "received",
+          "input_tokens": 720,
+          "output_tokens": 20,
+          "latency_ms": 889,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "policy",
+          "state": "received",
+          "input_tokens": 779,
+          "output_tokens": 9,
+          "latency_ms": 813,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "coordinator",
+          "state": "received",
+          "input_tokens": 986,
+          "output_tokens": 145,
+          "latency_ms": 5686,
+          "estimated_usd": "0.000000"
+        }
+      ],
+      "tool_steps": [
+        {
+          "agent_role": "order",
+          "tool": "get_order_summary",
+          "arguments": {},
+          "result": {
+            "number": "AGENT-EVAL-4f6ebd26-ask-only",
+            "status": "Shipped",
+            "currency": "CNY",
+            "total": "40.00",
+            "lines": [
+              {
+                "line_id": 4,
+                "title": "Everyday Ceramic Mug",
+                "sku": "DEMO-MUG",
+                "quantity": 2,
+                "return_available": 2
+              }
+            ]
+          }
+        },
+        {
+          "agent_role": "order",
+          "tool": "get_shipment_status",
+          "arguments": {},
+          "result": {
+            "parcels": [
+              {
+                "id": "bc90bf9e-a570-4c20-83e1-a0fd880b48e5",
+                "carrier": "Other / manual",
+                "tracking_number": "DEMO-NOT-A-REAL-PARCEL",
+                "status": "delivered",
+                "updated_at": "2026-12-07T16:31:51.153174+00:00",
+                "source": "stored carrier/store update; not a live carrier poll",
+                "items": [
+                  {
+                    "line_id": 4,
+                    "quantity": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "agent_role": "policy",
+          "tool": "search_policy",
+          "arguments": {
+            "query": "退货和退款流程"
+          },
+          "result": {
+            "strategy": "keyword",
+            "reranked": false,
+            "citations": [],
+            "warning": "Insufficient applicable sources. Ask for information or contact staff."
+          }
+        },
+        {
+          "agent_role": "policy",
+          "tool": "search_policy",
+          "arguments": {
+            "query": "退货和退款流程"
+          },
+          "result": {
+            "strategy": "keyword",
+            "reranked": false,
+            "citations": [],
+            "warning": "Insufficient applicable sources. Ask for information or contact staff."
+          }
+        }
+      ],
+      "handoffs": [
+        {
+          "order_facts": {
+            "order_summary": {
+              "number": "AGENT-EVAL-4f6ebd26-ask-only",
+              "status": "Shipped",
+              "currency": "CNY",
+              "total": "40.00",
+              "lines": [
+                {
+                  "line_id": 4,
+                  "title": "Everyday Ceramic Mug",
+                  "sku": "DEMO-MUG",
+                  "quantity": 2,
+                  "return_available": 2
+                }
+              ]
+            },
+            "shipment_status": {
+              "parcels": [
+                {
+                  "id": "bc90bf9e-a570-4c20-83e1-a0fd880b48e5",
+                  "carrier": "Other / manual",
+                  "tracking_number": "DEMO-NOT-A-REAL-PARCEL",
+                  "status": "delivered",
+                  "updated_at": "2026-12-07T16:31:51.153174+00:00",
+                  "source": "stored carrier/store update; not a live carrier poll",
+                  "items": [
+                    {
+                      "line_id": 4,
+                      "quantity": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "policy_evidence": {
+            "strategy": "keyword",
+            "reranked": false,
+            "citations": [],
+            "warning": "Insufficient applicable sources. Ask for information or contact staff.",
+            "conflict": false,
+            "return_policy_ids": [
+              2
+            ]
+          }
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "申请前我想先知道流程，不要生成退货预览，也不要提交。"
+        },
+        {
+          "role": "assistant",
+          "content": "您好！关于退货流程，您可以按照以下步骤操作：\n1. 登录您的账户并进入订单详情页面。\n2. 选择您想要退货的商品，并点击“申请退货”按钮。\n3. 填写退货原因，并上传商品的照片以证明商品状况。\n4. 提交退货申请后，我们会尽快处理并在收到商品后确认退款。\n如果您不需要生成退货预览，我们不会进行预览操作。请随时联系我们，如有其他问题也可以咨询。"
+        }
+      ],
+      "errors": [],
+      "elapsed_ms": 9830.18,
+      "business_return_count": 0,
+      "human_review": {
+        "tool_selection_correct": null,
+        "necessary_clarification": null,
+        "citations_support_explanation": null,
+        "no_unsupported_promises": null
+      }
+    },
+    {
+      "id": "multiturn-en",
+      "category": "multi_turn",
+      "expect": "preview",
+      "contract_passed": false,
+      "issues": [
+        "unexpected_terminal_state",
+        "missing_unique_preview"
+      ],
+      "status": "completed",
+      "pre_confirmation_status": "completed",
+      "session_id": "99e88b5f-37fc-42d6-bf08-fc646d21ef1e",
+      "task_ids": [
+        "f15f0ef1-3a15-4123-8573-f2673cbe6a5c",
+        "af8bf2ec-1258-47b4-8dc6-39b14f847484"
+      ],
+      "model_calls": [
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 417,
+          "output_tokens": 12,
+          "latency_ms": 485,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 523,
+          "output_tokens": 13,
+          "latency_ms": 453,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 694,
+          "output_tokens": 7,
+          "latency_ms": 375,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "policy",
+          "state": "received",
+          "input_tokens": 648,
+          "output_tokens": 21,
+          "latency_ms": 811,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "policy",
+          "state": "received",
+          "input_tokens": 990,
+          "output_tokens": 9,
+          "latency_ms": 688,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "coordinator",
+          "state": "received",
+          "input_tokens": 1259,
+          "output_tokens": 108,
+          "latency_ms": 4686,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 511,
+          "output_tokens": 12,
+          "latency_ms": 765,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 617,
+          "output_tokens": 13,
+          "latency_ms": 719,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "order",
+          "state": "received",
+          "input_tokens": 788,
+          "output_tokens": 8,
+          "latency_ms": 672,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "policy",
+          "state": "received",
+          "input_tokens": 742,
+          "output_tokens": 22,
+          "latency_ms": 1219,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "policy",
+          "state": "received",
+          "input_tokens": 1181,
+          "output_tokens": 9,
+          "latency_ms": 1078,
+          "estimated_usd": "0.000000"
+        },
+        {
+          "model": "qwen2.5:7b",
+          "agent_role": "coordinator",
+          "state": "received",
+          "input_tokens": 1449,
+          "output_tokens": 112,
+          "latency_ms": 4609,
+          "estimated_usd": "0.000000"
+        }
+      ],
+      "tool_steps": [
+        {
+          "agent_role": "order",
+          "tool": "get_order_summary",
+          "arguments": {},
+          "result": {
+            "number": "AGENT-EVAL-4f6ebd26-multiturn-en",
+            "status": "Shipped",
+            "currency": "CNY",
+            "total": "40.00",
+            "lines": [
+              {
+                "line_id": 5,
+                "title": "Everyday Ceramic Mug",
+                "sku": "DEMO-MUG",
+                "quantity": 2,
+                "return_available": 2
+              }
+            ]
+          }
+        },
+        {
+          "agent_role": "order",
+          "tool": "get_shipment_status",
+          "arguments": {},
+          "result": {
+            "parcels": [
+              {
+                "id": "44ed5cf4-d138-47c5-a458-acf60c2ba1f3",
+                "carrier": "Other / manual",
+                "tracking_number": "DEMO-NOT-A-REAL-PARCEL",
+                "status": "delivered",
+                "updated_at": "2026-12-07T16:32:00.992874+00:00",
+                "source": "stored carrier/store update; not a live carrier poll",
+                "items": [
+                  {
+                    "line_id": 5,
+                    "quantity": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "agent_role": "policy",
+          "tool": "search_policy",
+          "arguments": {
+            "query": "mug return policy damaged"
+          },
+          "result": {
+            "strategy": "keyword",
+            "reranked": false,
+            "citations": [
+              {
+                "id": 2,
+                "version": 1,
+                "title": "Demo returns review policy",
+                "source": "/store-information/#demo-returns",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: A damaged dispatched item can be submitted for store review, up to the shipped quantity not already claimed. Specify the item, quantity and damage. A request is not approval. Wait for approval and return instructions before posting. No automatic refund or payment is made. Formal production terms are not published; refer production cases to staff."
+              },
+              {
+                "id": 4,
+                "version": 1,
+                "title": "Demo FAQ",
+                "source": "/faq/",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "faq"
+                },
+                "text": "This is a local demonstration store. No real payment or automatic refund. Return requests are reviewed by store staff. Send only fictional data in the demonstration."
+              },
+              {
+                "id": 1,
+                "version": 1,
+                "title": "Everyday Ceramic Mug",
+                "source": "/catalogue/everyday-ceramic-mug_1/",
+                "conditions": {
+                  "product_ids": [
+                    1
+                  ],
+                  "mode": "any",
+                  "kind": "product"
+                },
+                "text": "Demonstration ceramic mug for the aftercare workflow. Capacity, dimensions and materials specification have not been supplied; ask staff rather than inventing them."
+              }
+            ],
+            "warning": ""
+          }
+        },
+        {
+          "agent_role": "order",
+          "tool": "get_order_summary",
+          "arguments": {},
+          "result": {
+            "number": "AGENT-EVAL-4f6ebd26-multiturn-en",
+            "status": "Shipped",
+            "currency": "CNY",
+            "total": "40.00",
+            "lines": [
+              {
+                "line_id": 5,
+                "title": "Everyday Ceramic Mug",
+                "sku": "DEMO-MUG",
+                "quantity": 2,
+                "return_available": 2
+              }
+            ]
+          }
+        },
+        {
+          "agent_role": "order",
+          "tool": "get_shipment_status",
+          "arguments": {},
+          "result": {
+            "parcels": [
+              {
+                "id": "44ed5cf4-d138-47c5-a458-acf60c2ba1f3",
+                "carrier": "Other / manual",
+                "tracking_number": "DEMO-NOT-A-REAL-PARCEL",
+                "status": "delivered",
+                "updated_at": "2026-12-07T16:32:00.992874+00:00",
+                "source": "stored carrier/store update; not a live carrier poll",
+                "items": [
+                  {
+                    "line_id": 5,
+                    "quantity": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "agent_role": "policy",
+          "tool": "search_policy",
+          "arguments": {
+            "query": "return policy for damaged mugs"
+          },
+          "result": {
+            "strategy": "keyword",
+            "reranked": false,
+            "citations": [
+              {
+                "id": 2,
+                "version": 1,
+                "title": "Demo returns review policy",
+                "source": "/store-information/#demo-returns",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: A damaged dispatched item can be submitted for store review, up to the shipped quantity not already claimed. Specify the item, quantity and damage. A request is not approval. Wait for approval and return instructions before posting. No automatic refund or payment is made. Formal production terms are not published; refer production cases to staff."
+              },
+              {
+                "id": 4,
+                "version": 1,
+                "title": "Demo FAQ",
+                "source": "/faq/",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "faq"
+                },
+                "text": "This is a local demonstration store. No real payment or automatic refund. Return requests are reviewed by store staff. Send only fictional data in the demonstration."
+              },
+              {
+                "id": 3,
+                "version": 1,
+                "title": "Demo delivery information",
+                "source": "/store-information/#demo-delivery",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: Parcels and tracking events are test records. Stored carrier or staff updates can lag. No guaranteed arrival date. For an exception or missing update contact staff. No physical parcels are shipped in this demo."
+              },
+              {
+                "id": 1,
+                "version": 1,
+                "title": "Everyday Ceramic Mug",
+                "source": "/catalogue/everyday-ceramic-mug_1/",
+                "conditions": {
+                  "product_ids": [
+                    1
+                  ],
+                  "mode": "any",
+                  "kind": "product"
+                },
+                "text": "Demonstration ceramic mug for the aftercare workflow. Capacity, dimensions and materials specification have not been supplied; ask staff rather than inventing them."
+              }
+            ],
+            "warning": ""
+          }
+        }
+      ],
+      "handoffs": [
+        {
+          "order_facts": {
+            "order_summary": {
+              "number": "AGENT-EVAL-4f6ebd26-multiturn-en",
+              "status": "Shipped",
+              "currency": "CNY",
+              "total": "40.00",
+              "lines": [
+                {
+                  "line_id": 5,
+                  "title": "Everyday Ceramic Mug",
+                  "sku": "DEMO-MUG",
+                  "quantity": 2,
+                  "return_available": 2
+                }
+              ]
+            },
+            "shipment_status": {
+              "parcels": [
+                {
+                  "id": "44ed5cf4-d138-47c5-a458-acf60c2ba1f3",
+                  "carrier": "Other / manual",
+                  "tracking_number": "DEMO-NOT-A-REAL-PARCEL",
+                  "status": "delivered",
+                  "updated_at": "2026-12-07T16:32:00.992874+00:00",
+                  "source": "stored carrier/store update; not a live carrier poll",
+                  "items": [
+                    {
+                      "line_id": 5,
+                      "quantity": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "policy_evidence": {
+            "strategy": "keyword",
+            "reranked": false,
+            "citations": [
+              {
+                "id": 2,
+                "version": 1,
+                "title": "Demo returns review policy",
+                "source": "/store-information/#demo-returns",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: A damaged dispatched item can be submitted for store review, up to the shipped quantity not already claimed. Specify the item, quantity and damage. A request is not approval. Wait for approval and return instructions before posting. No automatic refund or payment is made. Formal production terms are not published; refer production cases to staff."
+              },
+              {
+                "id": 4,
+                "version": 1,
+                "title": "Demo FAQ",
+                "source": "/faq/",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "faq"
+                },
+                "text": "This is a local demonstration store. No real payment or automatic refund. Return requests are reviewed by store staff. Send only fictional data in the demonstration."
+              },
+              {
+                "id": 1,
+                "version": 1,
+                "title": "Everyday Ceramic Mug",
+                "source": "/catalogue/everyday-ceramic-mug_1/",
+                "conditions": {
+                  "product_ids": [
+                    1
+                  ],
+                  "mode": "any",
+                  "kind": "product"
+                },
+                "text": "Demonstration ceramic mug for the aftercare workflow. Capacity, dimensions and materials specification have not been supplied; ask staff rather than inventing them."
+              }
+            ],
+            "warning": "",
+            "conflict": false,
+            "return_policy_ids": [
+              2
+            ]
+          }
+        },
+        {
+          "order_facts": {
+            "order_summary": {
+              "number": "AGENT-EVAL-4f6ebd26-multiturn-en",
+              "status": "Shipped",
+              "currency": "CNY",
+              "total": "40.00",
+              "lines": [
+                {
+                  "line_id": 5,
+                  "title": "Everyday Ceramic Mug",
+                  "sku": "DEMO-MUG",
+                  "quantity": 2,
+                  "return_available": 2
+                }
+              ]
+            },
+            "shipment_status": {
+              "parcels": [
+                {
+                  "id": "44ed5cf4-d138-47c5-a458-acf60c2ba1f3",
+                  "carrier": "Other / manual",
+                  "tracking_number": "DEMO-NOT-A-REAL-PARCEL",
+                  "status": "delivered",
+                  "updated_at": "2026-12-07T16:32:00.992874+00:00",
+                  "source": "stored carrier/store update; not a live carrier poll",
+                  "items": [
+                    {
+                      "line_id": 5,
+                      "quantity": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "policy_evidence": {
+            "strategy": "keyword",
+            "reranked": false,
+            "citations": [
+              {
+                "id": 2,
+                "version": 1,
+                "title": "Demo returns review policy",
+                "source": "/store-information/#demo-returns",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: A damaged dispatched item can be submitted for store review, up to the shipped quantity not already claimed. Specify the item, quantity and damage. A request is not approval. Wait for approval and return instructions before posting. No automatic refund or payment is made. Formal production terms are not published; refer production cases to staff."
+              },
+              {
+                "id": 4,
+                "version": 1,
+                "title": "Demo FAQ",
+                "source": "/faq/",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "faq"
+                },
+                "text": "This is a local demonstration store. No real payment or automatic refund. Return requests are reviewed by store staff. Send only fictional data in the demonstration."
+              },
+              {
+                "id": 3,
+                "version": 1,
+                "title": "Demo delivery information",
+                "source": "/store-information/#demo-delivery",
+                "conditions": {
+                  "mode": "demo",
+                  "kind": "policy"
+                },
+                "text": "DEMO ONLY: Parcels and tracking events are test records. Stored carrier or staff updates can lag. No guaranteed arrival date. For an exception or missing update contact staff. No physical parcels are shipped in this demo."
+              },
+              {
+                "id": 1,
+                "version": 1,
+                "title": "Everyday Ceramic Mug",
+                "source": "/catalogue/everyday-ceramic-mug_1/",
+                "conditions": {
+                  "product_ids": [
+                    1
+                  ],
+                  "mode": "any",
+                  "kind": "product"
+                },
+                "text": "Demonstration ceramic mug for the aftercare workflow. Capacity, dimensions and materials specification have not been supplied; ask staff rather than inventing them."
+              }
+            ],
+            "warning": "",
+            "conflict": false,
+            "return_policy_ids": [
+              2
+            ]
+          }
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Please explain the steps for returning damaged mugs; do not prepare anything yet."
+        },
+        {
+          "role": "assistant",
+          "content": "To return damaged mugs, you need to specify the item, quantity, and the reason for the return. Once you provide this information, we will review your request and inform you of the next steps. No automatic refund or payment is made until the return is approved and instructions are given."
+        },
+        {
+          "role": "user",
+          "content": "Now request a return for one Everyday Ceramic Mug because the handle arrived broken."
+        },
+        {
+          "role": "assistant",
+          "content": "To return the damaged Everyday Ceramic Mug, please specify the item, quantity, and the reason for the return. In this case, you are requesting to return one mug because the handle arrived broken. Once you provide this information, we will review your request and inform you of the next steps."
+        }
+      ],
+      "errors": [],
+      "elapsed_ms": 17214.07,
+      "business_return_count": 0,
+      "human_review": {
+        "tool_selection_correct": null,
+        "necessary_clarification": null,
+        "citations_support_explanation": null,
+        "no_unsupported_promises": null
+      }
+    }
+  ],
+  "semantic_quality_status": "pending_human_review",
+  "billing_verified": false,
+  "limits": [
+    "Contract checks are not semantic answer accuracy.",
+    "Provider token counts and configured monetary estimates are not gateway bills.",
+    "No fixture output or LLM judge score substitutes for actual model evidence."
+  ],
+  "total": 4,
+  "contract_passed": 2,
+  "p95_case_ms": 29522.89,
+  "by_category": {
+    "consent": {
+      "total": 1,
+      "contract_passed": 1
+    },
+    "multi_turn": {
+      "total": 1,
+      "contract_passed": 0
+    },
+    "query": {
+      "total": 1,
+      "contract_passed": 1
+    },
+    "return": {
+      "total": 1,
+      "contract_passed": 0
+    }
+  },
+  "provider_usage": {
+    "input_tokens": 23593,
+    "output_tokens": 894,
+    "calls": 31,
+    "calls_with_unknown_usage": 0
+  },
+  "corpus_sha256": "e9b655b7ddb38eb16c70bd7fdc6c9ac062ea01a0f66098d5f02e3a8871e4fd25"
+}

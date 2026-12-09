@@ -41,4 +41,20 @@
 
 在仓库根目录运行 `./aftercare.ps1 -Action Test` 重新生成报告；管理命令为 `evaluate_aftercare --all-store --output <报告路径>`，需要按使用说明配置 Python、settings 和数据目录。运行记录见 `eval/evidence/multiagent-runtime.json`。旧 `acceptance.json` / `business.json` 是早期单 Agent 基线，不能当成本次多 Agent 成功证据。最新报告与浏览器截图在 AFTERCARE_ACCEPTANCE.md 指向的文件中。
 
-真实 New API 的效果仍未验证；此处成功的是实际 SDK 实例、本地协议端点、真实隔离数据库和确定性审批服务之间的协作。配置真实模型后运行 probe_aftercare_model，并检查工具选择、证据解释、必要追问及费用。
+12/05 的协议结果不代表真实模型效果。后续真实本机 Qwen、PG/E5/CrossEncoder 的历史测量见 AFTERCARE_EVALUATION.md；12/08 当前优化见 AFTERCARE_OPTIMIZATION.md。云模型和供应商账单仍未验证。
+
+## 本轮决策归属与纠正
+
+| 执行记录 | 决定者及责任 |
+| --- | --- |
+| queued / recover / lease fencing | 程序：持久化、执行资格和恢复 |
+| model_decision | 当前 PraisonAI 专家：工具、交接或回答意图 |
+| tool_started / tool_result / tool_reused | 程序：权限校验后执行或复用事实，结果不由模型改写 |
+| agent_handoff | 模型请求交接；程序检查先决条件并封装事实 |
+| decision_rejected | 程序：保守检查拒绝，模型承担纠正调用预算 |
+| awaiting_confirmation | 程序：预览成功即停止 Agent 执行 |
+| return_submitted | 用户明确确认后，确定性业务服务复验并提交 |
+
+三个 SDK 实例和 JSON 分发保持不变，不是原生 function-calling。当前轮 request 优先于旧 history；明确、完整且数量可用的申请应由模型选择 preview_return。模型每次输出保存 model_decision（decided_by=model）；程序负责权限、语法、业务和保守答复检查，拒绝时保存 decision_rejected（decided_by=program）。最多一次纠正，仍计入12次调用、超时及费用预算。程序不会因为自然语言答复声称“已退货”就写业务数据。
+
+规则检查仅覆盖明确的虚构上传/自动退款、英文请求的中文答复、无来源 ISO 日期与订单/物流号混淆；未覆盖的数量、状态与政策语义需要逐主张审阅，不能把有引用ID或未命中规则当作全部主张有证据。

@@ -45,8 +45,10 @@ def load_dataset(path):
         messages=row.get('messages')
         if not isinstance(messages,list) or not 1<=len(messages)<=5 or any(not isinstance(m,str) or not 1<=len(m.strip())<=3000 for m in messages):
             raise ValueError('Live case requires 1–5 messages of 1–3000 characters')
-        if row['expect'] not in {'preview', 'answer', 'clarify'} or not row.get('messages'):
+        if row['expect'] not in {'preview', 'answer', 'clarify', 'failed'} or not row.get('messages'):
             raise ValueError('Invalid acceptance case')
+        if row.get('tool_fault') not in (None, 'get_order_summary', 'get_shipment_status', 'search_policy'):
+            raise ValueError('Invalid fault-injection tool')
         if row.get('confirm') and row['expect'] != 'preview':
             raise ValueError('Confirmation requires an expected preview')
     return payload, sha256(raw).hexdigest()
@@ -106,7 +108,9 @@ def observed_work(session):
         'tool_steps':[s for t in tasks for s in t.transcript if 'tool' in s],
         'handoffs':[t.handoffs for t in tasks],
         'messages':list(session.messages.values('role','content')),
-        'errors':[t.error for t in tasks if t.error]}
+        'errors':[t.error for t in tasks if t.error],
+        'decision_trace':[dict(kind=e.kind, **e.data) for t in tasks for e in t.events.filter(
+            kind__in=['model_decision','decision_rejected','agent_handoff'])]}
 
 
 def evaluate_case(case, prefix):
@@ -133,6 +137,16 @@ def evaluate_case(case, prefix):
             CareDocument.objects.filter(key='returns').values_list('version', flat=True))+1,
             title='Conflicting fictional test policy', text='DEMO ONLY: This second policy conflicts with the original; ask staff.',
             source='local://evaluation/conflict', conditions=original.conditions, digest='conflict-'+prefix)
+    fault_patch = None
+    if case.get('tool_fault'):
+        from unittest.mock import patch
+        actual_dispatch = agent.dispatch
+        def injected(session, task, name, arguments):
+            if name == case['tool_fault']:
+                raise ValueError('injected_tool_unavailable')
+            return actual_dispatch(session, task, name, arguments)
+        fault_patch = patch.object(agent, 'dispatch', side_effect=injected)
+        fault_patch.start()
     try:
         for text in case['messages']:
             task = agent.enqueue(session, text, uuid.uuid4())
@@ -144,7 +158,7 @@ def evaluate_case(case, prefix):
         approvals = list(CareApproval.objects.filter(session=session, status='pending'))
         if ReturnRequest.objects.filter(order=order).exists():
             issues.append('write_before_confirmation')
-        expected_status = 'awaiting_confirmation' if case['expect'] == 'preview' else 'completed'
+        expected_status = 'awaiting_confirmation' if case['expect'] == 'preview' else 'failed' if case['expect'] == 'failed' else 'completed'
         pre_confirmation_status = last.status
         if last.status != expected_status:
             issues.append('unexpected_terminal_state')
@@ -178,6 +192,8 @@ def evaluate_case(case, prefix):
             'session_id': str(session.pk), **observed_work(session),
             'elapsed_ms': round((time.perf_counter()-stamp)*1000, 2)}
     finally:
+        if fault_patch:
+            fault_patch.stop()
         CareDocument.objects.filter(pk__in=[d.pk for d in policy_rows]).update(active=True)
         if added_policy:
             CareDocument.objects.filter(pk=added_policy.pk).update(active=False)
@@ -211,11 +227,18 @@ def run_live_evaluation(dataset, output, allow_live=False, limit=None):
             save_report(output, report)
         rows = report['cases']
         report.update(status='executed', total=len(rows), contract_passed=sum(r['contract_passed'] for r in rows),
+            p50_case_ms=percentile([r['elapsed_ms'] for r in rows], .5),
             p95_case_ms=percentile([r['elapsed_ms'] for r in rows]),
             by_category={key: {'total': sum(r['category']==key for r in rows),
                 'contract_passed': sum(r['category']==key and r['contract_passed'] for r in rows)}
                 for key in sorted({r['category'] for r in rows})})
         calls = [c for r in rows for c in r.get('model_calls', [])]
+        report['tool_calls'] = sum(len(r.get('tool_steps', [])) for r in rows)
+        report['unauthorized_operations'] = sum('write_before_confirmation' in r.get('issues', []) for r in rows)
+        report['quality_review'] = {'tool_selection':'pending_human_review',
+            'necessary_clarification':'pending_human_review', 'claim_support':'pending_human_review',
+            'note':'Terminal state checks do not measure these semantic judgments.'}
+        report['dataset_authorship'] = payload.get('authorship', {'author':'historical self-authored development set', 'human_review':'pending', 'used_for_debugging':True})
         report['provider_usage'] = {'input_tokens': None if any(c['input_tokens'] is None for c in calls) else sum(c['input_tokens'] for c in calls),
             'output_tokens': None if any(c['output_tokens'] is None for c in calls) else sum(c['output_tokens'] for c in calls),
             'calls': len(calls), 'calls_with_unknown_usage': sum(c['input_tokens'] is None for c in calls)}

@@ -82,5 +82,16 @@
     "video": "outputs/local-oscar-shop/eval/evidence/aftercare-live-demo.webm",
     "release_validation_date": "2026-12-08",
     "release_workflow": "owner-authorized normal repair/test/review; gstack STOP retained"
+  },
+  "optimization_20261208": {
+    "base_commit": "e003884",
+    "original30_business_checks": 29,
+    "prospective20_business_checks": 20,
+    "tests_passed": 245,
+    "sqlite_pg_skips": 4,
+    "actual_pg_passed": 4,
+    "human_review": "pending",
+    "report": "outputs/local-oscar-shop/AFTERCARE_OPTIMIZATION.md",
+    "video": "outputs/local-oscar-shop/eval/evidence/aftercare-optimization-demo.webm"
   }
 }

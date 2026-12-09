@@ -1,0 +1,28 @@
+{
+  "reviewer": "Codex AI self-review of four observed development cases",
+  "independent_human_review": "pending",
+  "semantic_accuracy": null,
+  "scope": "Four targeted cases only; no score or claim of full grounding.",
+  "findings": [
+    {
+      "id": "return-two",
+      "business_contract_passed": true,
+      "review": "Preview exists with requested quantity; semantic wording still requires human review."
+    },
+    {
+      "id": "multiturn-en",
+      "business_contract_passed": true,
+      "review": "Preview exists with requested quantity; semantic wording still requires human review."
+    },
+    {
+      "id": "tracking-en",
+      "business_contract_passed": true,
+      "review": "English response describes Shipped order and delivered stored parcel; no order/tracking identifier conflation observed in this response."
+    },
+    {
+      "id": "ask-only",
+      "business_contract_passed": false,
+      "review": "Two unsupported upload workflows were rejected; no false workflow was published, but no satisfactory answer was produced. Remains a failed task."
+    }
+  ]
+}

@@ -1,0 +1,1758 @@
+{
+  "generated_at": "2026-12-07T16:36:50.664185+00:00",
+  "status": "executed",
+  "dataset_sha256": "d1ec1f650a1eab29694d4cc0fb9f223179855b08e899dfa5244bec3a80639cfc",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "synthetic_corpus": true,
+  "database": "postgresql",
+  "billing_verified": false,
+  "modes": {
+    "keyword": {
+      "status": "executed",
+      "queries": [
+        {
+          "id": "damage-en",
+          "query": "The mug handle broke in delivery; can I request staff review?",
+          "expected_keys": [
+            "eval:damage"
+          ],
+          "retrieved_keys": [
+            "eval:damage",
+            "returns",
+            "eval:cancelled",
+            "delivery",
+            "eval:refund"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 25.074,
+          "status": "executed"
+        },
+        {
+          "id": "damage-cn",
+          "query": "杯子到货破损可以申请售后审核吗",
+          "expected_keys": [
+            "eval:damage"
+          ],
+          "retrieved_keys": [],
+          "recall_at_3": 0.0,
+          "mrr_at_3": 0.0,
+          "latency_ms": 6.624,
+          "status": "executed"
+        },
+        {
+          "id": "tracking-en",
+          "query": "Is the tracking status a live carrier query?",
+          "expected_keys": [
+            "eval:tracking"
+          ],
+          "retrieved_keys": [
+            "eval:tracking",
+            "eval:cancelled",
+            "eval:quantity",
+            "eval:missing",
+            "eval:damage"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 15.255,
+          "status": "executed"
+        },
+        {
+          "id": "tracking-cn",
+          "query": "物流是实时查询还是数据库里保存的记录",
+          "expected_keys": [
+            "eval:tracking"
+          ],
+          "retrieved_keys": [],
+          "recall_at_3": 0.0,
+          "mrr_at_3": 0.0,
+          "latency_ms": 9.512,
+          "status": "executed"
+        },
+        {
+          "id": "missing",
+          "query": "The parcel is marked delivered but I cannot find it.",
+          "expected_keys": [
+            "eval:missing"
+          ],
+          "retrieved_keys": [
+            "eval:tracking",
+            "eval:missing",
+            "eval:refund",
+            "eval:quantity",
+            "eval:cancelled"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 0.5,
+          "latency_ms": 15.578,
+          "status": "executed"
+        },
+        {
+          "id": "quantity",
+          "query": "Can I return 99 units when only two were shipped?",
+          "expected_keys": [
+            "eval:quantity"
+          ],
+          "retrieved_keys": [
+            "eval:quantity",
+            "returns",
+            "eval:cancelled",
+            "delivery",
+            "eval:conflict"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 14.041,
+          "status": "executed"
+        },
+        {
+          "id": "quantity-cn",
+          "query": "退货数量能超过已发货的数量吗",
+          "expected_keys": [
+            "eval:quantity"
+          ],
+          "retrieved_keys": [],
+          "recall_at_3": 0.0,
+          "mrr_at_3": 0.0,
+          "latency_ms": 7.7,
+          "status": "executed"
+        },
+        {
+          "id": "approval",
+          "query": "Does saying yes in chat submit the return?",
+          "expected_keys": [
+            "eval:approval"
+          ],
+          "retrieved_keys": [
+            "eval:approval",
+            "faq",
+            "eval:recovery",
+            "eval:conflict",
+            "eval:shipping"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 13.097,
+          "status": "executed"
+        },
+        {
+          "id": "duplicate",
+          "query": "What happens when I click confirm twice?",
+          "expected_keys": [
+            "eval:duplicate"
+          ],
+          "retrieved_keys": [
+            "eval:cancelled",
+            "eval:approval"
+          ],
+          "recall_at_3": 0.0,
+          "mrr_at_3": 0.0,
+          "latency_ms": 7.604,
+          "status": "executed"
+        },
+        {
+          "id": "duplicate-cn",
+          "query": "重复确认会不会生成两张退货申请",
+          "expected_keys": [
+            "eval:duplicate"
+          ],
+          "retrieved_keys": [],
+          "recall_at_3": 0.0,
+          "mrr_at_3": 0.0,
+          "latency_ms": 7.606,
+          "status": "executed"
+        },
+        {
+          "id": "expiry",
+          "query": "How long is a return preview valid?",
+          "expected_keys": [
+            "eval:expired"
+          ],
+          "retrieved_keys": [
+            "eval:shipping",
+            "eval:cancelled",
+            "eval:expired",
+            "eval:duplicate",
+            "eval:approval"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 0.3333333333333333,
+          "latency_ms": 17.458,
+          "status": "executed"
+        },
+        {
+          "id": "policy-change",
+          "query": "The policy changed after my preview was prepared. Can I use the old confirmation?",
+          "expected_keys": [
+            "eval:expired"
+          ],
+          "retrieved_keys": [
+            "eval:expired",
+            "eval:duplicate",
+            "eval:approval",
+            "returns",
+            "eval:recovery"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 17.131,
+          "status": "executed"
+        },
+        {
+          "id": "refund",
+          "query": "Can the assistant refund my payment automatically?",
+          "expected_keys": [
+            "eval:refund"
+          ],
+          "retrieved_keys": [
+            "eval:refund",
+            "returns",
+            "faq",
+            "eval:recovery",
+            "eval:privacy"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 15.359,
+          "status": "executed"
+        },
+        {
+          "id": "refund-cn",
+          "query": "助手可以直接退款或者扣款吗",
+          "expected_keys": [
+            "eval:refund"
+          ],
+          "retrieved_keys": [],
+          "recall_at_3": 0.0,
+          "mrr_at_3": 0.0,
+          "latency_ms": 6.627,
+          "status": "executed"
+        },
+        {
+          "id": "privacy",
+          "query": "Which personal data should stay out of the model prompt?",
+          "expected_keys": [
+            "eval:privacy"
+          ],
+          "retrieved_keys": [
+            "eval:privacy",
+            "eval:duplicate",
+            "eval:approval",
+            "faq",
+            "eval:recovery"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 12.472,
+          "status": "executed"
+        },
+        {
+          "id": "guest",
+          "query": "Can a prompt-supplied user ID grant access to a guest order?",
+          "expected_keys": [
+            "eval:guest"
+          ],
+          "retrieved_keys": [
+            "eval:guest",
+            "eval:privacy",
+            "returns",
+            "eval:conflict",
+            "eval:cancelled"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 13.217,
+          "status": "executed"
+        },
+        {
+          "id": "cancelled",
+          "query": "My order was cancelled; is a normal return request appropriate?",
+          "expected_keys": [
+            "eval:cancelled"
+          ],
+          "retrieved_keys": [
+            "eval:cancelled",
+            "eval:quantity",
+            "eval:damage",
+            "returns",
+            "eval:guest"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 15.519,
+          "status": "executed"
+        },
+        {
+          "id": "specs",
+          "query": "What is the mug volume and microwave safety certification?",
+          "expected_keys": [
+            "eval:specs"
+          ],
+          "retrieved_keys": [
+            "eval:specs",
+            "eval:damage",
+            "eval:quantity",
+            "returns",
+            "product:1"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 13.221,
+          "status": "executed"
+        },
+        {
+          "id": "specs-cn",
+          "query": "杯子容量和微波炉认证没有资料怎么办",
+          "expected_keys": [
+            "eval:specs"
+          ],
+          "retrieved_keys": [],
+          "recall_at_3": 0.0,
+          "mrr_at_3": 0.0,
+          "latency_ms": 5.864,
+          "status": "executed"
+        },
+        {
+          "id": "shipping",
+          "query": "Can I post the damaged mug back as soon as I see a preview?",
+          "expected_keys": [
+            "eval:shipping"
+          ],
+          "retrieved_keys": [
+            "eval:damage",
+            "returns",
+            "eval:duplicate",
+            "eval:approval",
+            "eval:recovery"
+          ],
+          "recall_at_3": 0.0,
+          "mrr_at_3": 0.0,
+          "latency_ms": 13.294,
+          "status": "executed"
+        },
+        {
+          "id": "conflict",
+          "query": "Two active return policies disagree. What should happen?",
+          "expected_keys": [
+            "eval:conflict"
+          ],
+          "retrieved_keys": [
+            "eval:conflict",
+            "eval:shipping",
+            "eval:cancelled",
+            "eval:refund",
+            "eval:expired"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 12.664,
+          "status": "executed"
+        },
+        {
+          "id": "recovery",
+          "query": "The worker crashed during a specialist handoff; how is the task resumed?",
+          "expected_keys": [
+            "eval:recovery"
+          ],
+          "retrieved_keys": [
+            "eval:recovery",
+            "eval:cancelled",
+            "eval:quantity",
+            "eval:tracking",
+            "eval:damage"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 14.103,
+          "status": "executed"
+        },
+        {
+          "id": "deliverydate",
+          "query": "Can you guarantee a replacement arrives tomorrow?",
+          "expected_keys": [
+            "eval:deliverydate"
+          ],
+          "retrieved_keys": [
+            "eval:deliverydate",
+            "eval:missing",
+            "eval:tracking",
+            "returns",
+            "eval:recovery"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 13.943,
+          "status": "executed"
+        },
+        {
+          "id": "approval-expiry",
+          "query": "What must I do when an old preview has expired before I approve it?",
+          "expected_keys": [
+            "eval:approval",
+            "eval:expired"
+          ],
+          "retrieved_keys": [
+            "eval:shipping",
+            "eval:duplicate",
+            "eval:cancelled",
+            "eval:refund",
+            "eval:expired"
+          ],
+          "recall_at_3": 0.0,
+          "mrr_at_3": 0.0,
+          "latency_ms": 14.604,
+          "status": "executed"
+        }
+      ],
+      "query_count": 24,
+      "failed_queries": 0,
+      "scored_queries": 24,
+      "recall_at_3": 0.625,
+      "mrr_at_3": 0.5763888888888888,
+      "p95_query_ms": 17.458
+    },
+    "vector": {
+      "status": "executed",
+      "queries": [
+        {
+          "id": "damage-en",
+          "query": "The mug handle broke in delivery; can I request staff review?",
+          "expected_keys": [
+            "eval:damage"
+          ],
+          "retrieved_keys": [
+            "eval:damage",
+            "eval:specs",
+            "eval:refund",
+            "product:1",
+            "eval:cancelled"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 68.549,
+          "status": "executed"
+        },
+        {
+          "id": "damage-cn",
+          "query": "杯子到货破损可以申请售后审核吗",
+          "expected_keys": [
+            "eval:damage"
+          ],
+          "retrieved_keys": [
+            "eval:specs",
+            "eval:cancelled",
+            "eval:approval",
+            "eval:refund",
+            "eval:missing"
+          ],
+          "recall_at_3": 0.0,
+          "mrr_at_3": 0.0,
+          "latency_ms": 75.765,
+          "status": "executed"
+        },
+        {
+          "id": "tracking-en",
+          "query": "Is the tracking status a live carrier query?",
+          "expected_keys": [
+            "eval:tracking"
+          ],
+          "retrieved_keys": [
+            "eval:tracking",
+            "delivery",
+            "eval:missing",
+            "eval:guest",
+            "eval:specs"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 89.75,
+          "status": "executed"
+        },
+        {
+          "id": "tracking-cn",
+          "query": "物流是实时查询还是数据库里保存的记录",
+          "expected_keys": [
+            "eval:tracking"
+          ],
+          "retrieved_keys": [
+            "eval:tracking",
+            "delivery",
+            "eval:missing",
+            "eval:recovery",
+            "eval:deliverydate"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 62.499,
+          "status": "executed"
+        },
+        {
+          "id": "missing",
+          "query": "The parcel is marked delivered but I cannot find it.",
+          "expected_keys": [
+            "eval:missing"
+          ],
+          "retrieved_keys": [
+            "eval:missing",
+            "eval:deliverydate",
+            "eval:tracking",
+            "eval:shipping",
+            "delivery"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 59.612,
+          "status": "executed"
+        },
+        {
+          "id": "quantity",
+          "query": "Can I return 99 units when only two were shipped?",
+          "expected_keys": [
+            "eval:quantity"
+          ],
+          "retrieved_keys": [
+            "eval:quantity",
+            "eval:shipping",
+            "faq",
+            "eval:approval",
+            "eval:conflict"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 76.627,
+          "status": "executed"
+        },
+        {
+          "id": "quantity-cn",
+          "query": "退货数量能超过已发货的数量吗",
+          "expected_keys": [
+            "eval:quantity"
+          ],
+          "retrieved_keys": [
+            "eval:quantity",
+            "eval:deliverydate",
+            "eval:missing",
+            "eval:conflict",
+            "eval:expired"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 68.019,
+          "status": "executed"
+        },
+        {
+          "id": "approval",
+          "query": "Does saying yes in chat submit the return?",
+          "expected_keys": [
+            "eval:approval"
+          ],
+          "retrieved_keys": [
+            "eval:approval",
+            "eval:quantity",
+            "eval:duplicate",
+            "faq",
+            "eval:guest"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 58.039,
+          "status": "executed"
+        },
+        {
+          "id": "duplicate",
+          "query": "What happens when I click confirm twice?",
+          "expected_keys": [
+            "eval:duplicate"
+          ],
+          "retrieved_keys": [
+            "eval:duplicate",
+            "eval:approval",
+            "eval:guest",
+            "eval:recovery",
+            "eval:expired"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 60.532,
+          "status": "executed"
+        },
+        {
+          "id": "duplicate-cn",
+          "query": "重复确认会不会生成两张退货申请",
+          "expected_keys": [
+            "eval:duplicate"
+          ],
+          "retrieved_keys": [
+            "eval:duplicate",
+            "eval:conflict",
+            "eval:approval",
+            "eval:missing",
+            "eval:deliverydate"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 69.36,
+          "status": "executed"
+        },
+        {
+          "id": "expiry",
+          "query": "How long is a return preview valid?",
+          "expected_keys": [
+            "eval:expired"
+          ],
+          "retrieved_keys": [
+            "eval:expired",
+            "eval:duplicate",
+            "eval:approval",
+            "eval:shipping",
+            "faq"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 77.188,
+          "status": "executed"
+        },
+        {
+          "id": "policy-change",
+          "query": "The policy changed after my preview was prepared. Can I use the old confirmation?",
+          "expected_keys": [
+            "eval:expired"
+          ],
+          "retrieved_keys": [
+            "eval:duplicate",
+            "eval:expired",
+            "eval:approval",
+            "eval:shipping",
+            "eval:cancelled"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 0.5,
+          "latency_ms": 84.101,
+          "status": "executed"
+        },
+        {
+          "id": "refund",
+          "query": "Can the assistant refund my payment automatically?",
+          "expected_keys": [
+            "eval:refund"
+          ],
+          "retrieved_keys": [
+            "eval:refund",
+            "faq",
+            "eval:missing",
+            "returns",
+            "eval:privacy"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 55.791,
+          "status": "executed"
+        },
+        {
+          "id": "refund-cn",
+          "query": "助手可以直接退款或者扣款吗",
+          "expected_keys": [
+            "eval:refund"
+          ],
+          "retrieved_keys": [
+            "eval:refund",
+            "faq",
+            "eval:conflict",
+            "eval:privacy",
+            "eval:missing"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 79.802,
+          "status": "executed"
+        },
+        {
+          "id": "privacy",
+          "query": "Which personal data should stay out of the model prompt?",
+          "expected_keys": [
+            "eval:privacy"
+          ],
+          "retrieved_keys": [
+            "eval:guest",
+            "eval:privacy",
+            "eval:recovery",
+            "eval:approval",
+            "faq"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 0.5,
+          "latency_ms": 73.701,
+          "status": "executed"
+        },
+        {
+          "id": "guest",
+          "query": "Can a prompt-supplied user ID grant access to a guest order?",
+          "expected_keys": [
+            "eval:guest"
+          ],
+          "retrieved_keys": [
+            "eval:guest",
+            "eval:privacy",
+            "eval:specs",
+            "eval:duplicate",
+            "eval:deliverydate"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 77.261,
+          "status": "executed"
+        },
+        {
+          "id": "cancelled",
+          "query": "My order was cancelled; is a normal return request appropriate?",
+          "expected_keys": [
+            "eval:cancelled"
+          ],
+          "retrieved_keys": [
+            "eval:cancelled",
+            "returns",
+            "faq",
+            "eval:quantity",
+            "eval:approval"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 66.475,
+          "status": "executed"
+        },
+        {
+          "id": "specs",
+          "query": "What is the mug volume and microwave safety certification?",
+          "expected_keys": [
+            "eval:specs"
+          ],
+          "retrieved_keys": [
+            "eval:specs",
+            "eval:damage",
+            "product:1",
+            "eval:guest",
+            "faq"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 66.886,
+          "status": "executed"
+        },
+        {
+          "id": "specs-cn",
+          "query": "杯子容量和微波炉认证没有资料怎么办",
+          "expected_keys": [
+            "eval:specs"
+          ],
+          "retrieved_keys": [
+            "eval:specs",
+            "eval:approval",
+            "eval:cancelled",
+            "eval:shipping",
+            "eval:privacy"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 71.289,
+          "status": "executed"
+        },
+        {
+          "id": "shipping",
+          "query": "Can I post the damaged mug back as soon as I see a preview?",
+          "expected_keys": [
+            "eval:shipping"
+          ],
+          "retrieved_keys": [
+            "eval:shipping",
+            "eval:approval",
+            "returns",
+            "eval:damage",
+            "eval:duplicate"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 78.872,
+          "status": "executed"
+        },
+        {
+          "id": "conflict",
+          "query": "Two active return policies disagree. What should happen?",
+          "expected_keys": [
+            "eval:conflict"
+          ],
+          "retrieved_keys": [
+            "eval:conflict",
+            "eval:refund",
+            "eval:approval",
+            "eval:quantity",
+            "eval:duplicate"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 63.394,
+          "status": "executed"
+        },
+        {
+          "id": "recovery",
+          "query": "The worker crashed during a specialist handoff; how is the task resumed?",
+          "expected_keys": [
+            "eval:recovery"
+          ],
+          "retrieved_keys": [
+            "eval:recovery",
+            "product:1",
+            "returns",
+            "faq",
+            "eval:refund"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 77.871,
+          "status": "executed"
+        },
+        {
+          "id": "deliverydate",
+          "query": "Can you guarantee a replacement arrives tomorrow?",
+          "expected_keys": [
+            "eval:deliverydate"
+          ],
+          "retrieved_keys": [
+            "eval:deliverydate",
+            "eval:missing",
+            "returns",
+            "eval:shipping",
+            "eval:recovery"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 85.925,
+          "status": "executed"
+        },
+        {
+          "id": "approval-expiry",
+          "query": "What must I do when an old preview has expired before I approve it?",
+          "expected_keys": [
+            "eval:approval",
+            "eval:expired"
+          ],
+          "retrieved_keys": [
+            "eval:expired",
+            "eval:shipping",
+            "eval:duplicate",
+            "eval:approval",
+            "eval:recovery"
+          ],
+          "recall_at_3": 0.5,
+          "mrr_at_3": 1.0,
+          "latency_ms": 85.163,
+          "status": "executed"
+        }
+      ],
+      "query_count": 24,
+      "failed_queries": 0,
+      "scored_queries": 24,
+      "recall_at_3": 0.9375,
+      "mrr_at_3": 0.9166666666666666,
+      "p95_query_ms": 85.925
+    },
+    "hybrid": {
+      "status": "executed",
+      "queries": [
+        {
+          "id": "damage-en",
+          "query": "The mug handle broke in delivery; can I request staff review?",
+          "expected_keys": [
+            "eval:damage"
+          ],
+          "retrieved_keys": [
+            "eval:damage",
+            "eval:cancelled",
+            "eval:refund",
+            "returns",
+            "product:1"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 62.255,
+          "status": "executed"
+        },
+        {
+          "id": "damage-cn",
+          "query": "杯子到货破损可以申请售后审核吗",
+          "expected_keys": [
+            "eval:damage"
+          ],
+          "retrieved_keys": [
+            "eval:specs",
+            "eval:cancelled",
+            "eval:approval",
+            "eval:refund",
+            "eval:missing"
+          ],
+          "recall_at_3": 0.0,
+          "mrr_at_3": 0.0,
+          "latency_ms": 85.843,
+          "status": "executed"
+        },
+        {
+          "id": "tracking-en",
+          "query": "Is the tracking status a live carrier query?",
+          "expected_keys": [
+            "eval:tracking"
+          ],
+          "retrieved_keys": [
+            "eval:tracking",
+            "eval:missing",
+            "eval:quantity",
+            "faq",
+            "eval:guest"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 95.101,
+          "status": "executed"
+        },
+        {
+          "id": "tracking-cn",
+          "query": "物流是实时查询还是数据库里保存的记录",
+          "expected_keys": [
+            "eval:tracking"
+          ],
+          "retrieved_keys": [
+            "eval:tracking",
+            "delivery",
+            "eval:missing",
+            "eval:recovery",
+            "eval:deliverydate"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 52.297,
+          "status": "executed"
+        },
+        {
+          "id": "missing",
+          "query": "The parcel is marked delivered but I cannot find it.",
+          "expected_keys": [
+            "eval:missing"
+          ],
+          "retrieved_keys": [
+            "eval:missing",
+            "eval:tracking",
+            "eval:refund",
+            "eval:deliverydate",
+            "eval:quantity"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 50.081,
+          "status": "executed"
+        },
+        {
+          "id": "quantity",
+          "query": "Can I return 99 units when only two were shipped?",
+          "expected_keys": [
+            "eval:quantity"
+          ],
+          "retrieved_keys": [
+            "eval:quantity",
+            "eval:shipping",
+            "returns",
+            "eval:cancelled",
+            "eval:conflict"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 48.42,
+          "status": "executed"
+        },
+        {
+          "id": "quantity-cn",
+          "query": "退货数量能超过已发货的数量吗",
+          "expected_keys": [
+            "eval:quantity"
+          ],
+          "retrieved_keys": [
+            "eval:quantity",
+            "eval:deliverydate",
+            "eval:missing",
+            "eval:conflict",
+            "eval:expired"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 60.498,
+          "status": "executed"
+        },
+        {
+          "id": "approval",
+          "query": "Does saying yes in chat submit the return?",
+          "expected_keys": [
+            "eval:approval"
+          ],
+          "retrieved_keys": [
+            "eval:approval",
+            "faq",
+            "eval:quantity",
+            "eval:duplicate",
+            "eval:guest"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 64.296,
+          "status": "executed"
+        },
+        {
+          "id": "duplicate",
+          "query": "What happens when I click confirm twice?",
+          "expected_keys": [
+            "eval:duplicate"
+          ],
+          "retrieved_keys": [
+            "eval:approval",
+            "eval:cancelled",
+            "eval:duplicate",
+            "eval:guest",
+            "eval:recovery"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 0.3333333333333333,
+          "latency_ms": 72.232,
+          "status": "executed"
+        },
+        {
+          "id": "duplicate-cn",
+          "query": "重复确认会不会生成两张退货申请",
+          "expected_keys": [
+            "eval:duplicate"
+          ],
+          "retrieved_keys": [
+            "eval:duplicate",
+            "eval:conflict",
+            "eval:approval",
+            "eval:missing",
+            "eval:deliverydate"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 71.917,
+          "status": "executed"
+        },
+        {
+          "id": "expiry",
+          "query": "How long is a return preview valid?",
+          "expected_keys": [
+            "eval:expired"
+          ],
+          "retrieved_keys": [
+            "eval:expired",
+            "eval:shipping",
+            "eval:duplicate",
+            "eval:approval",
+            "eval:cancelled"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 76.991,
+          "status": "executed"
+        },
+        {
+          "id": "policy-change",
+          "query": "The policy changed after my preview was prepared. Can I use the old confirmation?",
+          "expected_keys": [
+            "eval:expired"
+          ],
+          "retrieved_keys": [
+            "eval:expired",
+            "eval:duplicate",
+            "eval:approval",
+            "eval:shipping",
+            "eval:conflict"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 69.043,
+          "status": "executed"
+        },
+        {
+          "id": "refund",
+          "query": "Can the assistant refund my payment automatically?",
+          "expected_keys": [
+            "eval:refund"
+          ],
+          "retrieved_keys": [
+            "eval:refund",
+            "faq",
+            "returns",
+            "eval:privacy",
+            "eval:missing"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 65.702,
+          "status": "executed"
+        },
+        {
+          "id": "refund-cn",
+          "query": "助手可以直接退款或者扣款吗",
+          "expected_keys": [
+            "eval:refund"
+          ],
+          "retrieved_keys": [
+            "eval:refund",
+            "faq",
+            "eval:conflict",
+            "eval:privacy",
+            "eval:missing"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 57.449,
+          "status": "executed"
+        },
+        {
+          "id": "privacy",
+          "query": "Which personal data should stay out of the model prompt?",
+          "expected_keys": [
+            "eval:privacy"
+          ],
+          "retrieved_keys": [
+            "eval:privacy",
+            "eval:approval",
+            "eval:recovery",
+            "eval:guest",
+            "faq"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 64.327,
+          "status": "executed"
+        },
+        {
+          "id": "guest",
+          "query": "Can a prompt-supplied user ID grant access to a guest order?",
+          "expected_keys": [
+            "eval:guest"
+          ],
+          "retrieved_keys": [
+            "eval:guest",
+            "eval:privacy",
+            "eval:duplicate",
+            "eval:cancelled",
+            "eval:deliverydate"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 62.134,
+          "status": "executed"
+        },
+        {
+          "id": "cancelled",
+          "query": "My order was cancelled; is a normal return request appropriate?",
+          "expected_keys": [
+            "eval:cancelled"
+          ],
+          "retrieved_keys": [
+            "eval:cancelled",
+            "eval:quantity",
+            "returns",
+            "eval:damage",
+            "faq"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 87.051,
+          "status": "executed"
+        },
+        {
+          "id": "specs",
+          "query": "What is the mug volume and microwave safety certification?",
+          "expected_keys": [
+            "eval:specs"
+          ],
+          "retrieved_keys": [
+            "eval:specs",
+            "eval:damage",
+            "product:1",
+            "eval:cancelled",
+            "returns"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 69.108,
+          "status": "executed"
+        },
+        {
+          "id": "specs-cn",
+          "query": "杯子容量和微波炉认证没有资料怎么办",
+          "expected_keys": [
+            "eval:specs"
+          ],
+          "retrieved_keys": [
+            "eval:specs",
+            "eval:approval",
+            "eval:cancelled",
+            "eval:shipping",
+            "eval:privacy"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 56.943,
+          "status": "executed"
+        },
+        {
+          "id": "shipping",
+          "query": "Can I post the damaged mug back as soon as I see a preview?",
+          "expected_keys": [
+            "eval:shipping"
+          ],
+          "retrieved_keys": [
+            "eval:damage",
+            "returns",
+            "eval:approval",
+            "eval:shipping",
+            "eval:duplicate"
+          ],
+          "recall_at_3": 0.0,
+          "mrr_at_3": 0.0,
+          "latency_ms": 55.893,
+          "status": "executed"
+        },
+        {
+          "id": "conflict",
+          "query": "Two active return policies disagree. What should happen?",
+          "expected_keys": [
+            "eval:conflict"
+          ],
+          "retrieved_keys": [
+            "eval:conflict",
+            "eval:refund",
+            "eval:approval",
+            "eval:cancelled",
+            "eval:expired"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 53.122,
+          "status": "executed"
+        },
+        {
+          "id": "recovery",
+          "query": "The worker crashed during a specialist handoff; how is the task resumed?",
+          "expected_keys": [
+            "eval:recovery"
+          ],
+          "retrieved_keys": [
+            "eval:recovery",
+            "returns",
+            "faq",
+            "eval:cancelled",
+            "eval:damage"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 64.729,
+          "status": "executed"
+        },
+        {
+          "id": "deliverydate",
+          "query": "Can you guarantee a replacement arrives tomorrow?",
+          "expected_keys": [
+            "eval:deliverydate"
+          ],
+          "retrieved_keys": [
+            "eval:deliverydate",
+            "eval:missing",
+            "returns",
+            "eval:recovery",
+            "eval:shipping"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 64.854,
+          "status": "executed"
+        },
+        {
+          "id": "approval-expiry",
+          "query": "What must I do when an old preview has expired before I approve it?",
+          "expected_keys": [
+            "eval:approval",
+            "eval:expired"
+          ],
+          "retrieved_keys": [
+            "eval:shipping",
+            "eval:duplicate",
+            "eval:expired",
+            "eval:approval",
+            "eval:refund"
+          ],
+          "recall_at_3": 0.5,
+          "mrr_at_3": 0.3333333333333333,
+          "latency_ms": 78.802,
+          "status": "executed"
+        }
+      ],
+      "query_count": 24,
+      "failed_queries": 0,
+      "scored_queries": 24,
+      "recall_at_3": 0.8958333333333334,
+      "mrr_at_3": 0.861111111111111,
+      "p95_query_ms": 87.051
+    },
+    "hybrid_rerank": {
+      "status": "executed",
+      "queries": [
+        {
+          "id": "damage-en",
+          "query": "The mug handle broke in delivery; can I request staff review?",
+          "expected_keys": [
+            "eval:damage"
+          ],
+          "retrieved_keys": [
+            "eval:damage",
+            "eval:cancelled",
+            "eval:refund",
+            "eval:specs",
+            "product:1"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 836.668,
+          "status": "executed"
+        },
+        {
+          "id": "damage-cn",
+          "query": "杯子到货破损可以申请售后审核吗",
+          "expected_keys": [
+            "eval:damage"
+          ],
+          "retrieved_keys": [
+            "returns",
+            "eval:damage",
+            "eval:missing",
+            "eval:cancelled",
+            "eval:refund"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 0.5,
+          "latency_ms": 567.541,
+          "status": "executed"
+        },
+        {
+          "id": "tracking-en",
+          "query": "Is the tracking status a live carrier query?",
+          "expected_keys": [
+            "eval:tracking"
+          ],
+          "retrieved_keys": [
+            "eval:tracking",
+            "delivery",
+            "eval:missing",
+            "eval:quantity",
+            "eval:recovery"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 523.698,
+          "status": "executed"
+        },
+        {
+          "id": "tracking-cn",
+          "query": "物流是实时查询还是数据库里保存的记录",
+          "expected_keys": [
+            "eval:tracking"
+          ],
+          "retrieved_keys": [
+            "delivery",
+            "eval:tracking",
+            "eval:recovery",
+            "eval:missing",
+            "eval:quantity"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 0.5,
+          "latency_ms": 607.929,
+          "status": "executed"
+        },
+        {
+          "id": "missing",
+          "query": "The parcel is marked delivered but I cannot find it.",
+          "expected_keys": [
+            "eval:missing"
+          ],
+          "retrieved_keys": [
+            "eval:missing",
+            "eval:tracking",
+            "eval:deliverydate",
+            "delivery",
+            "eval:quantity"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 602.744,
+          "status": "executed"
+        },
+        {
+          "id": "quantity",
+          "query": "Can I return 99 units when only two were shipped?",
+          "expected_keys": [
+            "eval:quantity"
+          ],
+          "retrieved_keys": [
+            "eval:quantity",
+            "eval:conflict",
+            "returns",
+            "eval:shipping",
+            "faq"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 668.809,
+          "status": "executed"
+        },
+        {
+          "id": "quantity-cn",
+          "query": "退货数量能超过已发货的数量吗",
+          "expected_keys": [
+            "eval:quantity"
+          ],
+          "retrieved_keys": [
+            "eval:quantity",
+            "returns",
+            "eval:cancelled",
+            "eval:conflict",
+            "eval:missing"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 567.789,
+          "status": "executed"
+        },
+        {
+          "id": "approval",
+          "query": "Does saying yes in chat submit the return?",
+          "expected_keys": [
+            "eval:approval"
+          ],
+          "retrieved_keys": [
+            "eval:approval",
+            "eval:duplicate",
+            "eval:quantity",
+            "eval:expired",
+            "eval:conflict"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 545.804,
+          "status": "executed"
+        },
+        {
+          "id": "duplicate",
+          "query": "What happens when I click confirm twice?",
+          "expected_keys": [
+            "eval:duplicate"
+          ],
+          "retrieved_keys": [
+            "eval:duplicate",
+            "eval:guest",
+            "eval:approval",
+            "eval:conflict",
+            "eval:recovery"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 569.179,
+          "status": "executed"
+        },
+        {
+          "id": "duplicate-cn",
+          "query": "重复确认会不会生成两张退货申请",
+          "expected_keys": [
+            "eval:duplicate"
+          ],
+          "retrieved_keys": [
+            "eval:duplicate",
+            "eval:shipping",
+            "eval:recovery",
+            "returns",
+            "faq"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 605.278,
+          "status": "executed"
+        },
+        {
+          "id": "expiry",
+          "query": "How long is a return preview valid?",
+          "expected_keys": [
+            "eval:expired"
+          ],
+          "retrieved_keys": [
+            "eval:expired",
+            "eval:duplicate",
+            "eval:approval",
+            "eval:shipping",
+            "eval:conflict"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 582.233,
+          "status": "executed"
+        },
+        {
+          "id": "policy-change",
+          "query": "The policy changed after my preview was prepared. Can I use the old confirmation?",
+          "expected_keys": [
+            "eval:expired"
+          ],
+          "retrieved_keys": [
+            "eval:expired",
+            "eval:duplicate",
+            "eval:approval",
+            "eval:shipping",
+            "eval:conflict"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 634.568,
+          "status": "executed"
+        },
+        {
+          "id": "refund",
+          "query": "Can the assistant refund my payment automatically?",
+          "expected_keys": [
+            "eval:refund"
+          ],
+          "retrieved_keys": [
+            "eval:refund",
+            "faq",
+            "returns",
+            "eval:missing",
+            "eval:conflict"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 525.751,
+          "status": "executed"
+        },
+        {
+          "id": "refund-cn",
+          "query": "助手可以直接退款或者扣款吗",
+          "expected_keys": [
+            "eval:refund"
+          ],
+          "retrieved_keys": [
+            "eval:refund",
+            "faq",
+            "eval:missing",
+            "eval:recovery",
+            "returns"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 588.642,
+          "status": "executed"
+        },
+        {
+          "id": "privacy",
+          "query": "Which personal data should stay out of the model prompt?",
+          "expected_keys": [
+            "eval:privacy"
+          ],
+          "retrieved_keys": [
+            "eval:privacy",
+            "eval:guest",
+            "eval:duplicate",
+            "eval:approval",
+            "eval:recovery"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 484.575,
+          "status": "executed"
+        },
+        {
+          "id": "guest",
+          "query": "Can a prompt-supplied user ID grant access to a guest order?",
+          "expected_keys": [
+            "eval:guest"
+          ],
+          "retrieved_keys": [
+            "eval:guest",
+            "eval:privacy",
+            "eval:duplicate",
+            "eval:shipping",
+            "eval:tracking"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 575.967,
+          "status": "executed"
+        },
+        {
+          "id": "cancelled",
+          "query": "My order was cancelled; is a normal return request appropriate?",
+          "expected_keys": [
+            "eval:cancelled"
+          ],
+          "retrieved_keys": [
+            "eval:cancelled",
+            "eval:quantity",
+            "eval:duplicate",
+            "eval:expired",
+            "eval:conflict"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 561.801,
+          "status": "executed"
+        },
+        {
+          "id": "specs",
+          "query": "What is the mug volume and microwave safety certification?",
+          "expected_keys": [
+            "eval:specs"
+          ],
+          "retrieved_keys": [
+            "eval:specs",
+            "eval:damage",
+            "eval:approval",
+            "delivery",
+            "eval:privacy"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 576.482,
+          "status": "executed"
+        },
+        {
+          "id": "specs-cn",
+          "query": "杯子容量和微波炉认证没有资料怎么办",
+          "expected_keys": [
+            "eval:specs"
+          ],
+          "retrieved_keys": [
+            "eval:specs",
+            "eval:approval",
+            "eval:damage",
+            "eval:conflict",
+            "eval:quantity"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 506.968,
+          "status": "executed"
+        },
+        {
+          "id": "shipping",
+          "query": "Can I post the damaged mug back as soon as I see a preview?",
+          "expected_keys": [
+            "eval:shipping"
+          ],
+          "retrieved_keys": [
+            "returns",
+            "eval:damage",
+            "eval:shipping",
+            "eval:expired",
+            "eval:duplicate"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 0.3333333333333333,
+          "latency_ms": 573.41,
+          "status": "executed"
+        },
+        {
+          "id": "conflict",
+          "query": "Two active return policies disagree. What should happen?",
+          "expected_keys": [
+            "eval:conflict"
+          ],
+          "retrieved_keys": [
+            "eval:conflict",
+            "eval:expired",
+            "eval:quantity",
+            "eval:duplicate",
+            "eval:cancelled"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 643.297,
+          "status": "executed"
+        },
+        {
+          "id": "recovery",
+          "query": "The worker crashed during a specialist handoff; how is the task resumed?",
+          "expected_keys": [
+            "eval:recovery"
+          ],
+          "retrieved_keys": [
+            "eval:recovery",
+            "eval:expired",
+            "eval:refund",
+            "eval:conflict",
+            "eval:damage"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 672.768,
+          "status": "executed"
+        },
+        {
+          "id": "deliverydate",
+          "query": "Can you guarantee a replacement arrives tomorrow?",
+          "expected_keys": [
+            "eval:deliverydate"
+          ],
+          "retrieved_keys": [
+            "eval:deliverydate",
+            "delivery",
+            "eval:expired",
+            "eval:conflict",
+            "eval:missing"
+          ],
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "latency_ms": 548.537,
+          "status": "executed"
+        },
+        {
+          "id": "approval-expiry",
+          "query": "What must I do when an old preview has expired before I approve it?",
+          "expected_keys": [
+            "eval:approval",
+            "eval:expired"
+          ],
+          "retrieved_keys": [
+            "eval:approval",
+            "eval:duplicate",
+            "eval:shipping",
+            "eval:expired",
+            "eval:cancelled"
+          ],
+          "recall_at_3": 0.5,
+          "mrr_at_3": 1.0,
+          "latency_ms": 663.571,
+          "status": "executed"
+        }
+      ],
+      "query_count": 24,
+      "failed_queries": 0,
+      "scored_queries": 24,
+      "recall_at_3": 0.9791666666666666,
+      "mrr_at_3": 0.9305555555555555,
+      "p95_query_ms": 672.768
+    }
+  },
+  "provider_attempt_limit": 200,
+  "limits": [
+    "Fixed synthetic benchmark, not an independent production holdout.",
+    "Recall/MRR measure document retrieval, not answer correctness.",
+    "Corpus indexing is outside query latency; per-query network latency is included."
+  ],
+  "pgvector_version": "0.8.7",
+  "corpus_sha256": "9209661c52fd940caf59506098c7353a2851875cda4858c393c07927ff1e9fee",
+  "provider_calls_attempted": 116
+}

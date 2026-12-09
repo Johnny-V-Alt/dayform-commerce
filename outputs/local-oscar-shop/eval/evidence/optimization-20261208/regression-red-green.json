@@ -1,0 +1,6 @@
+{
+  "test": "test_unsupported_photo_workflow_is_never_published",
+  "before_fix": "FAILED: completed != failed; unsupported workflow was published",
+  "after_fix": "Passed in final complete regression",
+  "protocol_test_is_not_model_quality": true
+}

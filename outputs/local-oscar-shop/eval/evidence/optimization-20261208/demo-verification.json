@@ -1,0 +1,11 @@
+{
+  "returns": 1,
+  "notifications": 1,
+  "refunds": 0,
+  "status": "recorded",
+  "replay_http_status": 200,
+  "web_process_restarted": true,
+  "isolated_snapshot": true,
+  "duration_seconds": 252.96,
+  "generation_was_prerecorded_real_model": true
+}

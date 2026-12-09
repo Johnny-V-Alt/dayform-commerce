@@ -90,6 +90,29 @@ def fixture_server():
 
 
 class AftercareTests(IsolatedStoreTestCase):
+    def test_response_lost_after_commit_replay_returns_same_application(self):
+        approval = self.preview()
+        path = '/assistant/sessions/'+str(self.session.pk)+'/'
+        payload = {'action':'confirm','approval_id':str(approval.pk),'digest':approval.digest,'confirm':'yes'}
+        with patch('store.aftercare_views.redirect', side_effect=TimeoutError('response lost after commit')):
+            with self.assertRaises(TimeoutError):
+                self.client.post(path, payload)
+        committed = CareApproval.objects.get(pk=approval.pk)
+        self.assertEqual(committed.status, 'submitted')
+        self.assertEqual(self.client.post(path, payload).status_code, 302)
+        self.assertEqual(CareApproval.objects.get(pk=approval.pk).result_id, committed.result_id)
+        self.assertEqual(ReturnRequest.objects.filter(order=self.order).count(), 1)
+        self.assertEqual(OrderNotification.objects.filter(order=self.order).count(), 1)
+        self.assertFalse(PayPalRefund.objects.exists())
+
+    def test_unsupported_photo_workflow_is_never_published(self):
+        task = self.at_coordinator(self.task('Explain the return process only.'))
+        with patch.object(a, 'decision', return_value=(json.dumps({'answer':'Upload photos and we will automatically refund you.', 'citations':[]}),10,5)):
+            a.run_one()
+        task.refresh_from_db()
+        self.assertEqual(task.status, 'failed')
+        self.assertFalse(self.session.messages.filter(role='assistant', content__contains='Upload photos').exists())
+
     def setUp(self):
         self.user = get_user_model().objects.create_user('buyer', 'buyer@example.test', 'test-only')
         self.other = get_user_model().objects.create_user('other', 'other@example.test', 'test-only')

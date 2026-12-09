@@ -1,0 +1,5 @@
+{
+  "kind": "actual PostgreSQL fixed-vector SQL and concurrency tests",
+  "passed": 4,
+  "semantic_vector_quality_proven": false
+}

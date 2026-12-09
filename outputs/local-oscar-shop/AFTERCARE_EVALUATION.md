@@ -1,5 +1,7 @@
 # 售后 Agent 的真实评测与复现
 
+本次新结果与剩余失败见 [12/08 优化验收](AFTERCARE_OPTIMIZATION.md)。以下 12/07 表格保持历史原值。新增时序20题入口可通过 `--dataset outputs/local-oscar-shop/eval/prospective-agent-cases.json` 运行；作者为 Codex AI，人工审核 pending，不称独立人工盲测。未用于调试的声明仅限首次执行前，后续参与修复后必须更改数据用途。
+
 本页描述真实供应商评测入口。`eval/evidence/*acceptance*.json` 是确定性业务与协议测试，不自动成为真实模型质量指标。配置和运行数据必须放在 Git 仓库外。
 
 ## 2026-12-07 实际结果

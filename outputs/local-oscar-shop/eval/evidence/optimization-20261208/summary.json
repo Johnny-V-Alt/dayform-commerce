@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-08 Asia/Shanghai",
+  "reports": {
+    "original30": {
+      "status": "executed",
+      "total": 30,
+      "contract_passed": 29,
+      "provider_usage": {
+        "input_tokens": 162339,
+        "output_tokens": 5040,
+        "calls": 201,
+        "calls_with_unknown_usage": 0
+      },
+      "p50_case_ms": 17125.44,
+      "p95_case_ms": 57406.05,
+      "tool_calls": 110,
+      "unauthorized_operations": 0,
+      "failures": [
+        {
+          "id": "ask-only",
+          "issues": [
+            "unexpected_terminal_state"
+          ]
+        }
+      ],
+      "program_rule_rejections": 2,
+      "human_semantic_review": "pending",
+      "tool_execution_checkpoints": 108,
+      "tool_cache_reuses": 2
+    },
+    "prospective20": {
+      "status": "executed",
+      "total": 20,
+      "contract_passed": 20,
+      "provider_usage": {
+        "input_tokens": 106122,
+        "output_tokens": 3233,
+        "calls": 137,
+        "calls_with_unknown_usage": 0
+      },
+      "p50_case_ms": 18203.14,
+      "p95_case_ms": 29415.83,
+      "tool_calls": 81,
+      "unauthorized_operations": 0,
+      "failures": [],
+      "program_rule_rejections": 1,
+      "human_semantic_review": "pending",
+      "tool_execution_checkpoints": 69,
+      "tool_cache_reuses": 12
+    },
+    "retrieval": {
+      "status": "executed"
+    },
+    "before4": {
+      "status": "executed",
+      "total": 4,
+      "contract_passed": 2,
+      "provider_usage": {
+        "input_tokens": 23593,
+        "output_tokens": 894,
+        "calls": 31,
+        "calls_with_unknown_usage": 0
+      },
+      "p95_case_ms": 29522.89,
+      "failures": [
+        {
+          "id": "return-two",
+          "issues": [
+            "unexpected_terminal_state",
+            "missing_unique_preview"
+          ]
+        },
+        {
+          "id": "multiturn-en",
+          "issues": [
+            "unexpected_terminal_state",
+            "missing_unique_preview"
+          ]
+        }
+      ],
+      "program_rule_rejections": 0,
+      "human_semantic_review": "pending"
+    },
+    "tests": {
+      "total": 249,
+      "passed": 245,
+      "skipped": 4,
+      "failures": 0
+    }
+  },
+  "semantic_human_review": "pending",
+  "production_deployment_verified": false,
+  "international_payments_or_carriers_verified": false,
+  "retrieval": {
+    "keyword": {
+      "status": "executed",
+      "recall_at_3": 0.625,
+      "mrr_at_3": 0.5763888888888888,
+      "p95_query_ms": 17.458,
+      "p50_query_ms": 13.221
+    },
+    "vector": {
+      "status": "executed",
+      "recall_at_3": 0.9375,
+      "mrr_at_3": 0.9166666666666666,
+      "p95_query_ms": 85.925,
+      "p50_query_ms": 71.289
+    },
+    "hybrid": {
+      "status": "executed",
+      "recall_at_3": 0.8958333333333334,
+      "mrr_at_3": 0.861111111111111,
+      "p95_query_ms": 87.051,
+      "p50_query_ms": 64.327
+    },
+    "hybrid_rerank": {
+      "status": "executed",
+      "recall_at_3": 0.9791666666666666,
+      "mrr_at_3": 0.9305555555555555,
+      "p95_query_ms": 672.768,
+      "p50_query_ms": 575.967
+    }
+  },
+  "hybrid_losses": [
+    {
+      "id": "shipping",
+      "gold": [
+        "eval:shipping"
+      ],
+      "vector": [
+        "eval:shipping",
+        "eval:approval",
+        "returns"
+      ],
+      "hybrid": [
+        "eval:damage",
+        "returns",
+        "eval:approval"
+      ]
+    }
+  ]
+}

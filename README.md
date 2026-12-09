@@ -1,5 +1,11 @@
 # DAYFORM · 电商订单与售后多 Agent
 
+当前开发分支：`feature/order-aftercare-agent`。本轮改动、独立运行证据与仍存在的问题见 [12/08 优化验收](outputs/local-oscar-shop/AFTERCARE_OPTIMIZATION.md)；[架构、启动、简历及面试材料](outputs/local-oscar-shop/AFTERCARE_PORTFOLIO.md)。下面的 12/07 数字是历史基线，不是本轮新结果。
+
+12/08 本轮：原30题 **29/30**、新增时序20题 **20/20** 通过业务状态检查；人工语义审阅 pending。`return-two`、`multiturn-en` 已生成预览；`ask-only` 的虚构流程被拦截，但仍未给出合格答复。249项回归中245通过、4项PG专用跳过，后者在实际PG另行4/4通过。模型调用、实际token、P50/P95及四策略检索对照均在本轮逐题报告中。
+
+[本轮4分13秒演示](outputs/local-oscar-shop/eval/evidence/aftercare-optimization-demo.webm)：展示真实 Qwen 结果的隔离数据库副本、必要追问、Web进程重启恢复、确认与相同 POST 重放，并展示历史真实失败。录像期间复用已生成的真实任务，不伪装成重新调用模型；复制环境禁用了新模型请求。
+
 基于 Django / django-oscar 的商城业务，集成 PraisonAI 订单查询、政策检索与售后协调三个 Agent，打通只读工具、人工确认退货、持久任务与幂等业务执行。
 
 本分支包含订单与售后 Agent 和原商城源码；Agent 与原商城启动入口分开列出。
@@ -14,7 +20,7 @@
 - 保存角色交接和任务状态，处理重启、重试、过期 worker、政策变化与重复确认。
 - 比较关键词、pgvector、RRF 混合与 CrossEncoder 重排，记录逐题结果、token、调用量与耗时。
 
-## 已提交的实测证据
+## 历史实测证据（12/07基线；本轮结果见上方）
 
 | 范围 | 结果与口径 |
 | --- | --- |
